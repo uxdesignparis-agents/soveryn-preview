@@ -33,7 +33,9 @@
   --micro:"Syncopate",sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+/* pas d'overflow-x sur html : clip casse position:sticky (mesuré), le débordement est corrigé à la source */
+html{scroll-behavior:smooth;overscroll-behavior-x:none}
+html.menu-open,html.menu-open body{overflow:hidden}
 body{background:var(--noir);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 img{max-width:100%;display:block}
@@ -44,7 +46,9 @@ a{color:inherit}
 .gridlines span{border-left:1px solid var(--hair-v);opacity:.5}
 .gridlines span:last-child{border-right:1px solid var(--hair-v)}
 /* faisceau lumineux global, dérivé de la ref */
-.beam{position:fixed;z-index:0;pointer-events:none;width:120vmax;height:120vmax;left:50%;top:-30vmax;transform:translateX(-30%) rotate(18deg);background:conic-gradient(from 200deg at 30% 40%, transparent 0deg, rgba(124,58,237,.16) 14deg, rgba(139,92,246,.30) 26deg, rgba(167,139,250,.16) 40deg, transparent 60deg);filter:blur(40px);opacity:.9;animation:beamdrift 26s var(--ease) infinite alternate}
+/* le faisceau déborde volontairement : il est clipé par .bgfx, sinon il crée un scroll horizontal sur iOS */
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.beam{position:absolute;z-index:0;pointer-events:none;width:120vmax;height:120vmax;left:50%;top:-30vmax;transform:translateX(-30%) rotate(18deg);background:conic-gradient(from 200deg at 30% 40%, transparent 0deg, rgba(124,58,237,.16) 14deg, rgba(139,92,246,.30) 26deg, rgba(167,139,250,.16) 40deg, transparent 60deg);filter:blur(40px);opacity:.9;animation:beamdrift 26s var(--ease) infinite alternate}
 @keyframes beamdrift{from{transform:translateX(-34%) rotate(14deg)}to{transform:translateX(-22%) rotate(24deg)}}
 /* barre de progression scroll */
 .progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:55;background:linear-gradient(90deg,var(--vio5),var(--vio3),var(--vio1))}
@@ -63,6 +67,7 @@ section{padding:120px 0;position:relative;z-index:2}
 /* ===== menu redessiné : barre pleine largeur, sombre, indicateur violet ===== */
 .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 40px;border-bottom:1px solid transparent;transition:background .5s var(--ease),border-color .5s var(--ease),padding .5s var(--ease)}
 .nav.scrolled{background:rgba(5,5,7,.72);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom-color:var(--hair);padding:11px 40px}
+.nav.open{background:rgba(5,5,7,.96);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom-color:var(--hair)}
 .nav>a:first-child{flex:0 0 auto;display:flex}
 .nav img{height:26px}
 .nav .links{display:flex;gap:6px;position:relative}
@@ -85,9 +90,11 @@ section{padding:120px 0;position:relative;z-index:2}
 .nav .burger span:nth-child(2){top:23px}
 .nav.open .burger span:nth-child(1){top:19px;transform:rotate(45deg)}
 .nav.open .burger span:nth-child(2){top:19px;transform:rotate(-45deg)}
-.sheet{position:fixed;inset:0;z-index:39;background:rgba(5,5,7,.96);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);display:flex;flex-direction:column;justify-content:center;padding:0 32px;opacity:0;pointer-events:none;transition:opacity .45s var(--ease)}
+/* le sheet réserve la hauteur de la nav fixe et scrolle : centré tant que ça tient, aligné en haut sinon */
+.sheet{position:fixed;inset:0;z-index:39;background:rgba(5,5,7,.96);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);display:flex;flex-direction:column;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:96px 32px calc(30px + env(safe-area-inset-bottom));opacity:0;pointer-events:none;transition:opacity .45s var(--ease)}
 .sheet.on{opacity:1;pointer-events:auto}
-.sheet a{font-family:var(--sans);font-weight:600;font-size:32px;letter-spacing:-.02em;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--hair);opacity:0;transform:translateY(28px);transition:opacity .6s var(--ease),transform .6s var(--ease);display:flex;align-items:baseline;gap:16px}
+.sheet a{font-family:var(--sans);font-weight:600;font-size:32px;line-height:1.15;letter-spacing:-.02em;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--hair);opacity:0;transform:translateY(28px);transition:opacity .6s var(--ease),transform .6s var(--ease);display:flex;align-items:baseline;gap:16px}
+.sheet>a:first-child{margin-top:auto}
 .sheet a i{font-style:normal;font-family:var(--micro);font-size:10px;color:var(--vio3);letter-spacing:.2em}
 .sheet.on a{opacity:1;transform:none}
 .sheet.on a:nth-child(2){transition-delay:.06s}
@@ -406,12 +413,13 @@ footer p{font-size:12px}
   .nav .links{display:none}
   .nav .burger{display:block;flex:0 0 auto}
   .nav .lang{display:none}
-  .sheet .lang{display:flex;margin-top:30px;align-self:flex-start}
+  .sheet{padding-top:88px}
+  .sheet .lang{display:flex;margin-top:30px;margin-bottom:auto;align-self:flex-start}
   .nav img{height:24px}
   .hero{padding-top:128px}
   .hero .grid{grid-template-columns:1fr;gap:40px;padding-bottom:52px}
   .emit{height:300px}
-  .emit .cone{left:90px;width:340px;height:240px}
+  .emit .cone{left:90px;width:min(340px,calc(100% - 90px));height:240px}
   .emit .pix{width:120px}
   .stats{grid-template-columns:1fr 1fr}
   .stats div{padding:20px 18px 20px 0}
@@ -462,10 +470,16 @@ footer p{font-size:12px}
   .panel{padding-bottom:48px}
   .mrow .body p{padding-left:0}
 }
+/* petit viewport (iPhone avec barres Safari, paysage) : 7 entrées doivent tenir sans scroller */
+@media(max-width:960px) and (max-height:720px){
+  .sheet{padding-top:80px}
+  .sheet a{font-size:27px;padding:11px 0}
+  .sheet .lang{margin-top:22px}
+}
 </style>
 <link href="https://soveryn.com/" hreflang="fr" rel="alternate"/><link href="https://soveryn.com/en/" hreflang="en" rel="alternate"/><link href="https://soveryn.com/zh/" hreflang="zh-Hant-HK" rel="alternate"/><link href="https://soveryn.com/" hreflang="x-default" rel="alternate"/><style>:root{--sans:"Archivo","PingFang HK","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;--micro:"Syncopate","PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif}h1,h2,h3,.sheet a,.fact h3,.steps h3{letter-spacing:0}.micro,.cap,.phead,.lang a,.mtx .r.h>div{letter-spacing:.08em}h1{font-size:clamp(28px,3.4vw,46px);line-height:1.32}h2{line-height:1.32}.statement .big{line-height:1.5}.mtx .r{grid-template-columns:1.4fr 1.2fr .9fr .8fr .95fr 1.05fr}.mtx .r>div:nth-child(2){white-space:nowrap}</style></head>
 <body>
-<div aria-hidden="true" class="beam"></div>
+<div aria-hidden="true" class="bgfx"><div class="beam"></div></div>
 <div aria-hidden="true" class="gridlines"><span></span><span></span><span></span><span></span></div>
 <div aria-hidden="true" class="progress" id="progress"></div>
 <div aria-hidden="true" class="rail" id="rail"><i id="railfill"></i></div>
@@ -597,7 +611,7 @@ footer p{font-size:12px}
 </section>
 <section class="statement" id="manifeste">
 <div class="wrap">
-<p class="big" id="manifeste-txt">一台不能<span class="hi">斷網</span>的 AI，不算私有 AI，只是一台承諾很多的 AI。</p>
+<p class="big" id="manifeste-txt">每次回答都要<span class="hi">連上互聯網</span>的 AI，不算私有 AI，只是受合約保障。</p>
 <div class="sig micro">拔網線測試，當着你團隊面前做</div>
 </div>
 </section>
@@ -1144,6 +1158,8 @@ const burger = document.getElementById("burger"), sheet = document.getElementByI
 function setMenu(open) {
   nav.classList.toggle("open", open);
   sheet.classList.toggle("on", open);
+  document.documentElement.classList.toggle("menu-open", open);
+  if (!open) sheet.scrollTop = 0;
   burger.setAttribute("aria-expanded", String(open));
   burger.setAttribute("aria-label", open ? T.menu.close : T.menu.open);
 }
