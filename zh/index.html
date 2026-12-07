@@ -102,6 +102,8 @@ section{padding:120px 0;position:relative;z-index:2}
 .sheet.on a:nth-child(4){transition-delay:.18s}
 .sheet.on a:nth-child(5){transition-delay:.24s}
 .sheet.on a:nth-child(6){transition-delay:.3s}
+.sheet.on a:nth-child(7){transition-delay:.36s}
+.sheet.on a:nth-child(8){transition-delay:.42s}
 
 /* ===== hero : statement + faisceau émetteur ===== */
 .hero{padding:168px 0 0;position:relative;z-index:2}
@@ -393,6 +395,109 @@ footer p{font-size:12px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .reveal.on{opacity:1;transform:none}
+/* ===== écrans produit : plateau qui déborde + fenêtre d'application (préfixe s- pour éviter toute collision) ===== */
+.s-split{display:grid;grid-template-columns:.78fr 1.22fr;gap:56px;align-items:center;margin-top:56px}
+.s-split+.s-split{margin-top:96px}
+.s-txt h3{font-size:clamp(21px,2.2vw,30px);letter-spacing:-.025em;max-width:16ch}
+.s-txt p{font-size:14.5px;color:var(--gris);margin-top:16px;max-width:42ch}
+.s-txt ul{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.s-txt li{font-size:13px;color:var(--gris);display:grid;grid-template-columns:16px 1fr;gap:10px}
+.s-txt li::before{content:"✦";color:var(--vio2);font-size:10px;line-height:1.9}
+.s-plate{position:relative;border-radius:28px;overflow:hidden;padding:26px 0 26px 26px;background:radial-gradient(120% 100% at 12% 0%,rgba(124,58,237,.42),transparent 62%),linear-gradient(150deg,#1A1030,#0A0A14 58%,#12081F);border:1px solid var(--hair-v)}
+.s-plate::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 62%,rgba(5,5,7,.55))}
+.s-plate .s-app{width:calc(100% + 90px)}
+.s-app{background:var(--noir2);border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);position:relative;z-index:1}
+.s-bar{display:flex;align-items:center;gap:14px;padding:11px 14px;border-bottom:1px solid var(--hair);background:rgba(255,255,255,.03)}
+.s-lights{display:flex;gap:7px}
+.s-lights i{width:10px;height:10px;border-radius:50%;display:block}
+.s-lights i:nth-child(1){background:#FF5F57}.s-lights i:nth-child(2){background:#FEBC2E}.s-lights i:nth-child(3){background:#28C840}
+.s-bar .s-t{font-size:12px;color:var(--gris);letter-spacing:-.01em}
+.s-net{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:10.5px;color:var(--vio1);border:1px solid var(--hair-v);background:rgba(124,58,237,.14);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.s-net i{width:5px;height:5px;border-radius:50%;background:var(--vio2);font-style:normal;box-shadow:0 0 8px var(--vio2)}
+.s-body{display:grid;grid-template-columns:210px 1fr;min-height:430px}
+.s-side{border-right:1px solid var(--hair);padding:16px 14px;display:flex;flex-direction:column;gap:14px;background:rgba(0,0,0,.25)}
+.s-side .s-brand{display:flex;align-items:center;gap:9px}
+.s-side .s-brand img{height:17px}
+.s-new{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:500;border:1px solid var(--hair-v);background:rgba(124,58,237,.16);border-radius:9px;padding:9px 11px;color:var(--text)}
+.s-new b{font-weight:400;color:var(--vio1);font-size:14px;line-height:1}
+.s-lbl{font-family:var(--micro);font-size:8px;letter-spacing:.2em;color:var(--gris2);text-transform:uppercase;margin-top:4px}
+.s-conv{display:flex;flex-direction:column;gap:1px}
+.s-conv a{font-size:12px;color:var(--gris);text-decoration:none;padding:8px 10px;border-radius:8px;line-height:1.35;display:block;transition:background .4s var(--ease),color .4s var(--ease)}
+.s-conv a.on{background:rgba(139,92,246,.16);color:var(--text)}
+.s-conv a:hover{background:rgba(255,255,255,.05);color:var(--text)}
+.s-who{margin-top:auto;display:flex;align-items:center;gap:9px;border-top:1px solid var(--hair);padding-top:12px;font-size:11.5px;color:var(--gris)}
+.s-who i{width:22px;height:22px;border-radius:50%;background:linear-gradient(140deg,var(--vio3),var(--vio5));display:block;flex:0 0 auto}
+.s-chat{display:flex;flex-direction:column}
+.s-modelbar{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--hair)}
+.s-sel{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:500;border:1px solid var(--hair);border-radius:9px;padding:7px 12px;background:rgba(255,255,255,.04)}
+.s-sel .s-car{color:var(--gris2);font-size:9px}
+.s-ctx{margin-left:auto;font-size:10.5px;color:var(--gris2)}
+.s-thread{padding:22px 18px;display:flex;flex-direction:column;gap:18px;flex:1}
+.s-q{align-self:flex-end;max-width:78%;background:rgba(139,92,246,.18);border:1px solid var(--hair-v);border-radius:13px 13px 3px 13px;padding:11px 15px;font-size:13px;line-height:1.55}
+.s-a{display:flex;flex-direction:column;gap:11px;max-width:94%}
+.s-a .s-who2{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--gris2)}
+.s-a .s-who2 img{height:14px;filter:brightness(0) invert(1);opacity:.85}
+.s-a p{font-size:13px;line-height:1.62;color:#E6E6EC}
+.s-a ol{margin:2px 0 0 16px;display:flex;flex-direction:column;gap:7px}
+.s-a li{font-size:12.8px;line-height:1.55;color:#E6E6EC}
+.s-a li b{font-weight:600;color:#fff}
+.s-srcs{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.s-src{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;color:var(--vio1);border:1px solid var(--hair-v);border-radius:7px;padding:5px 9px;background:rgba(124,58,237,.1)}
+.s-meta{display:flex;align-items:center;gap:12px;font-size:10px;color:var(--gris2);border-top:1px solid var(--hair);padding-top:10px;margin-top:2px}
+.s-meta b{color:var(--gris);font-weight:500}
+.s-composer{border-top:1px solid var(--hair);padding:14px 18px}
+.s-field{display:flex;align-items:center;gap:12px;border:1px solid var(--hair);border-radius:12px;padding:11px 12px 11px 15px;background:rgba(255,255,255,.03)}
+.s-ph{font-size:12.5px;color:var(--gris2);flex:1}
+.s-att{color:var(--gris2);font-size:14px}
+.s-send{width:28px;height:28px;border-radius:50%;background:var(--vio4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;flex:0 0 auto;box-shadow:0 0 18px rgba(124,58,237,.5)}
+.s-offbar{display:flex;align-items:center;gap:12px;padding:11px 18px;background:rgba(124,58,237,.16);border-bottom:1px solid var(--hair-v);font-size:11.5px;color:var(--vio1)}
+.s-offbar .s-dot{width:7px;height:7px;border-radius:50%;background:var(--vio2);box-shadow:0 0 10px var(--vio2);flex:0 0 auto}
+.s-offbar b{font-weight:600;color:#fff}
+.s-count{margin-left:auto;font-family:var(--micro);font-size:9px;letter-spacing:.14em;color:var(--vio1);white-space:nowrap}
+/* le cadre déborde du plateau, pas le contenu */
+.s-bar,.s-modelbar,.s-thread,.s-composer,.s-offbar{padding-right:122px}
+.s-cap{margin-top:14px;font-size:11.5px;color:var(--gris2);max-width:60ch}
+/* cartes modèles */
+.s-models{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:26px 0 30px}
+.s-shell{min-width:0;background:rgba(255,255,255,.04);border:1px solid var(--hair);border-radius:22px;padding:6px;transition:border-color .6s var(--ease),transform .6s var(--ease)}
+.s-core .s-head>div{min-width:0}
+.s-shell:hover{border-color:var(--hair-v);transform:translateY(-3px)}
+.s-core{background:linear-gradient(168deg,var(--noir3),var(--noir2) 62%);border-radius:17px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);padding:20px;height:100%;display:flex;flex-direction:column;gap:14px}
+.s-core .s-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.s-core h4{font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.s-core .s-sub{display:block;font-size:12px;color:var(--gris2);margin-top:5px;font-weight:400}
+.s-ed{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--gris);white-space:nowrap}
+.s-ed i{width:6px;height:6px;border-radius:50%;background:var(--vio3);font-style:normal;flex:0 0 auto}
+.s-tag{align-self:flex-start;font-family:var(--micro);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--vio1);border:1px solid var(--hair-v);border-radius:999px;padding:5px 10px}
+.s-specs{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;border-top:1px solid var(--hair);padding-top:14px;margin-top:auto}
+.s-specs div span{display:block;font-family:var(--micro);font-size:8px;letter-spacing:.18em;color:var(--gris2);text-transform:uppercase}
+.s-specs div b{display:block;font-size:16px;font-weight:600;letter-spacing:-.02em;margin-top:5px}
+.s-specs div b.v{color:var(--vio1)}
+/* la nav complète ne tient pas sous 1180 px avec 7 entrées : burger plus tôt que le reste du layout */
+@media(max-width:1179px){
+  .nav .links,.nav .lang{display:none}
+  .nav .burger{display:block;flex:0 0 auto}
+  .sheet .lang{display:flex;margin-top:30px;margin-bottom:auto;align-self:flex-start}
+}
+/* le cône du hero déborde du viewport entre 961 et 1200 px */
+@media(min-width:961px) and (max-width:1200px){
+  .emit .cone{width:calc(100% - 120px)}
+}
+.couches>*{min-width:0}
+@media(max-width:960px){
+  .s-split{grid-template-columns:1fr;gap:30px;margin-top:36px}
+  .s-split+.s-split{margin-top:64px}
+  .s-models{grid-template-columns:1fr 1fr;gap:12px}
+  .s-plate{padding:16px 0 16px 16px;border-radius:20px}
+  .s-plate .s-app{width:calc(100% + 30px)}
+  .s-bar,.s-modelbar,.s-thread,.s-composer,.s-offbar{padding-right:52px}
+  .s-body{grid-template-columns:1fr;min-height:0}
+  .s-side{display:none}
+  .s-q{max-width:92%}
+}
+@media(max-width:640px){
+  .s-models{grid-template-columns:1fr}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal{transform:none;transition:opacity .2s ease}
@@ -477,7 +582,7 @@ footer p{font-size:12px}
   .sheet .lang{margin-top:22px}
 }
 </style>
-<link href="https://soveryn.com/" hreflang="fr" rel="alternate"/><link href="https://soveryn.com/en/" hreflang="en" rel="alternate"/><link href="https://soveryn.com/zh/" hreflang="zh-Hant-HK" rel="alternate"/><link href="https://soveryn.com/" hreflang="x-default" rel="alternate"/><style>:root{--sans:"Archivo","PingFang HK","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;--micro:"Syncopate","PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif}h1,h2,h3,.sheet a,.fact h3,.steps h3{letter-spacing:0}.micro,.cap,.phead,.lang a,.mtx .r.h>div{letter-spacing:.08em}h1{font-size:clamp(28px,3.4vw,46px);line-height:1.32}h2{line-height:1.32}.statement .big{line-height:1.5}.mtx .r{grid-template-columns:1.4fr 1.2fr .9fr .8fr .95fr 1.05fr}.mtx .r>div:nth-child(2){white-space:nowrap}</style></head>
+<link href="https://soveryn.com/" hreflang="fr" rel="alternate"/><link href="https://soveryn.com/en/" hreflang="en" rel="alternate"/><link href="https://soveryn.com/zh/" hreflang="zh-Hant-HK" rel="alternate"/><link href="https://soveryn.com/" hreflang="x-default" rel="alternate"/><style>:root{--sans:"Archivo","PingFang HK","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;--micro:"Syncopate","PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif}h1,h2,h3,.sheet a,.fact h3,.steps h3{letter-spacing:0}.micro,.cap,.phead,.lang a,.mtx .r.h>div{letter-spacing:.08em}h1{font-size:clamp(28px,3.4vw,46px);line-height:1.32}h2{line-height:1.32}.statement .big{line-height:1.5}@media(min-width:961px){.mtx .r{grid-template-columns:1.4fr 1.2fr .9fr .8fr .95fr 1.05fr}.mtx .r>div:nth-child(2){white-space:nowrap}}</style></head>
 <body>
 <div aria-hidden="true" class="bgfx"><div class="beam"></div></div>
 <div aria-hidden="true" class="gridlines"><span></span><span></span><span></span><span></span></div>
@@ -489,6 +594,7 @@ footer p{font-size:12px}
 <div class="links" id="links">
 <a href="#constat">問題所在</a>
 <a href="#preuve">現場驗證</a>
+<a href="#interface">介面</a>
 <a href="#comparatif">對比</a>
 <a href="#metiers">行業</a>
 <a href="#packs">方案</a>
@@ -506,6 +612,7 @@ footer p{font-size:12px}
 <div class="sheet" id="sheet">
 <a href="#constat"><i>01</i>問題所在</a>
 <a href="#preuve"><i>02</i>現場驗證</a>
+<a href="#interface"><i>03</i>介面</a>
 <a href="#comparatif"><i>03</i>對比</a>
 <a href="#metiers"><i>04</i>行業</a>
 <a href="#packs"><i>05</i>方案</a>
@@ -615,9 +722,118 @@ footer p{font-size:12px}
 <div class="sig micro">拔網線測試，當着你團隊面前做</div>
 </div>
 </section>
+<section id="interface">
+<div class="wrap">
+<div class="sec-head reveal"><span class="n">03</span><span class="micro">操作介面</span></div>
+<h2 class="reveal">你的團隊用它，<em>就像用雲端 AI 一樣。</em></h2>
+<p class="lede reveal" style="margin-top:18px">同樣操作，同樣畫面，同樣習慣。分別看不出來：沒有任何資料離開你的電腦。</p>
+<div class="s-split">
+<div class="s-txt reveal">
+<h3>一個問題，一個答案，一個出處。</h3>
+<p>放入檔案，用日常語言發問。回答會引用條款，並指回檔案和確實頁數。</p>
+<ul>
+<li>不用終端機，不用指令列，不用開發人員。</li>
+<li>每個回答都指回來源文件和頁數。</li>
+<li>對話紀錄留在這台電腦，不會上傳到任何地方。</li>
+</ul>
+</div>
+<div class="reveal">
+<div class="s-plate">
+<div class="s-app">
+<div class="s-bar"><div class="s-lights"><i></i><i></i><i></i></div><span class="s-t">Soveryn · 本機工作站</span><span class="s-net"><i></i>本機 · 無對外連線</span></div>
+<div class="s-body">
+<aside class="s-side">
+<div class="s-brand"><img alt="Soveryn" src="../assets/logo-horizontal-white.svg"/></div>
+<div class="s-new"><b>+</b>新增對話</div>
+<div class="s-lbl">對話</div>
+<nav class="s-conv">
+<a class="on" href="#interface">終止條件</a>
+<a href="#interface">綜合摘要 · 檔案 2026-114</a>
+<a href="#interface">競業禁止條款</a>
+<a href="#interface">比較兩份報價</a>
+</nav>
+<div class="s-lbl">文件</div>
+<nav class="s-conv"><a href="#interface">文件庫 · 42 個檔案</a></nav>
+<div class="s-who"><i></i>管理層電腦</div>
+</aside>
+<div class="s-chat">
+<div class="s-modelbar"><span class="s-sel">Ministral 3 8B <span class="s-car">▾</span></span><span class="s-ctx">3 份文件在上下文</span></div>
+<div class="s-thread">
+<div class="s-q">這份合約的終止條件是甚麼？請引用條款。</div>
+<div class="s-a">
+<div class="s-who2"><img alt="" src="../assets/logo-icon.svg"/>Soveryn · 本機回答</div>
+<p>合約訂明三種終止情況：</p>
+<ol>
+<li><b>任意終止</b>：提前 90 天，以掛號信通知（第 12.1 條）。</li>
+<li><b>違約終止</b>：催告後 30 天仍未改善（第 12.3 條）。</li>
+<li><b>自動終止</b>：任何一方進入破產程序（第 12.4 條）。</li>
+</ol>
+<p>第二種情況下，若違約事實成立，無須支付任何賠償。</p>
+<div class="s-srcs"><span class="s-src">contrat-prestation-2026.pdf · p. 14</span><span class="s-src">contrat-prestation-2026.pdf · p. 15</span></div>
+<div class="s-meta"><b>Ministral 3 8B</b><span>1.8 秒</span><span>0 次對外請求</span></div>
+</div>
+</div>
+<div class="s-composer"><div class="s-field"><span class="s-att">＋</span><span class="s-ph">輸入你的問題…</span><span class="s-send">↑</span></div></div>
+</div>
+</div>
+</div>
+</div>
+<p class="s-cap">示意介面，展示用模擬畫面。實際安裝會以你的名稱和配色，裝在你的電腦上。</p>
+</div>
+</div>
+<div class="s-split">
+<div class="s-txt reveal">
+<h3>拔掉網線，答案照樣出來。</h3>
+<p>審計期間，我們切斷網絡，再問同一個問題。模型、文件索引和介面都在這台電腦上：照常運作。</p>
+<ul>
+<li>不是影片，不是截圖：你的電腦，你的文件。</li>
+<li>橫幅顯示這台電腦的真實網絡狀態。</li>
+<li>這就是 on-premise 與完全離線之間的分別，看得見。</li>
+</ul>
+</div>
+<div class="reveal">
+<div class="s-plate">
+<div class="s-app">
+<div class="s-bar"><div class="s-lights"><i></i><i></i><i></i></div><span class="s-t">Soveryn · 本機工作站</span><span class="s-net"><i></i>完全離線</span></div>
+<div class="s-offbar"><span class="s-dot"></span><span><b>網絡已切斷 00:42。</b>模型繼續回答。</span><span class="s-count">0 次對外請求</span></div>
+<div class="s-body">
+<aside class="s-side">
+<div class="s-brand"><img alt="Soveryn" src="../assets/logo-horizontal-white.svg"/></div>
+<div class="s-new"><b>+</b>新增對話</div>
+<div class="s-lbl">對話</div>
+<nav class="s-conv">
+<a class="on" href="#interface">終止條件</a>
+<a href="#interface">綜合摘要 · 檔案 2026-114</a>
+<a href="#interface">競業禁止條款</a>
+</nav>
+<div class="s-lbl">文件</div>
+<nav class="s-conv"><a href="#interface">文件庫 · 42 個檔案</a></nav>
+<div class="s-who"><i></i>管理層電腦</div>
+</aside>
+<div class="s-chat">
+<div class="s-modelbar"><span class="s-sel">Ministral 3 8B <span class="s-car">▾</span></span><span class="s-ctx">3 份文件在上下文</span></div>
+<div class="s-thread">
+<div class="s-q">如果我斷網，你還能回答嗎？</div>
+<div class="s-a">
+<div class="s-who2"><img alt="" src="../assets/logo-icon.svg"/>Soveryn · 本機回答</div>
+<p>可以。模型、你的文件索引和這個介面都在這台電腦上。斷網之後，沒有任何請求離開過這台機器。</p>
+<p>任意終止仍須提前 90 天通知（第 12.1 條）。</p>
+<div class="s-srcs"><span class="s-src">contrat-prestation-2026.pdf · p. 14</span></div>
+<div class="s-meta"><b>Ministral 3 8B</b><span>1.7 秒</span><span>0 次對外請求</span></div>
+</div>
+</div>
+<div class="s-composer"><div class="s-field"><span class="s-att">＋</span><span class="s-ph">輸入你的問題…</span><span class="s-send">↑</span></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
 <section id="comparatif">
 <div class="wrap">
-<div class="sec-head reveal"><span class="n">03</span><span class="micro">財務總監對比表</span></div>
+<div class="sec-head reveal"><span class="n">04</span><span class="micro">財務總監對比表</span></div>
 <h2 class="reveal">本地主權 AI <em>對決雲端月費。</em></h2>
 <p class="lede reveal" style="margin-top:18px">這是我們攤在財務總監、資訊科技總監和管理層面前的一張表。五個準則，不是一段說辭。</p>
 <div class="table reveal" id="table">
@@ -634,7 +850,7 @@ footer p{font-size:12px}
 </section>
 <section id="metiers">
 <div class="wrap">
-<div class="sec-head reveal"><span class="n">04</span><span class="micro">敏感行業</span></div>
+<div class="sec-head reveal"><span class="n">05</span><span class="micro">敏感行業</span></div>
 <h2 class="reveal">把執行工作交出去，<em>專業判斷留給自己。</em></h2>
 <div class="metiers">
 <div id="mrows">
@@ -663,7 +879,7 @@ footer p{font-size:12px}
 </section>
 <section id="souverainete">
 <div class="wrap">
-<div class="sec-head reveal"><span class="n">05</span><span class="micro">四層控制</span></div>
+<div class="sec-head reveal"><span class="n">06</span><span class="micro">四層控制</span></div>
 <h2 class="reveal">四條模型血統，<em>不押注單一供應商。</em></h2>
 <p class="lede reveal" style="margin-top:18px">主權是一層一層守住的：模型、你的資料、機器、日常運作。四層都由你話事。</p>
 <div class="couches">
@@ -678,19 +894,23 @@ footer p{font-size:12px}
 <div class="panel" id="c-modeles">
 <div class="phead">第一層 · 開放權重模型</div>
 <p class="reveal" style="font-size:14px;color:var(--gris);max-width:74ch">四條血統，四個開發商國家。重要的不是開發商掛哪面旗，而是模型在哪裏跑。以下是模型、最低記憶體，以及對應的機型。</p>
+<p class="micro reveal" style="color:var(--vio2);margin:26px 0 0">六種常見配置</p>
+<div class="s-models reveal">
+<div class="s-shell"><div class="s-core"><div class="s-head"><div><h4>Ministral 3 8B</h4><span class="s-sub">日常文書</span></div><span class="s-ed"><i></i>Mistral · FR</span></div><span class="s-tag">Apache 2.0</span><div class="s-specs"><div><span>Q4 權重</span><b>≈ 5 GB</b></div><div><span>最低記憶體</span><b class="v">16 GB</b></div><div><span>機器</span><b>Compact</b></div><div><span>語言</span><b>FR · EN</b></div></div></div></div>
+<div class="s-shell"><div class="s-core"><div class="s-head"><div><h4>Mistral Small 3.2 24B</h4><span class="s-sub">法律法文</span></div><span class="s-ed"><i></i>Mistral · FR</span></div><span class="s-tag">Apache 2.0</span><div class="s-specs"><div><span>Q4 權重</span><b>≈ 16 GB</b></div><div><span>最低記憶體</span><b class="v">32 GB</b></div><div><span>機器</span><b>Compact</b></div><div><span>語言</span><b>FR · EN</b></div></div></div></div>
+<div class="s-shell"><div class="s-core"><div class="s-head"><div><h4>Qwen3 14B</h4><span class="s-sub">雙語合約</span></div><span class="s-ed"><i></i>Alibaba · CN</span></div><span class="s-tag">Apache 2.0</span><div class="s-specs"><div><span>Q4 權重</span><b>9.3 GB</b></div><div><span>最低記憶體</span><b class="v">24 GB</b></div><div><span>機器</span><b>Compact</b></div><div><span>語言</span><b>EN · ZH</b></div></div></div></div>
+<div class="s-shell"><div class="s-core"><div class="s-head"><div><h4>Qwen3 32B</h4><span class="s-sub">稠密模型，跨境</span></div><span class="s-ed"><i></i>Alibaba · CN</span></div><span class="s-tag">Apache 2.0</span><div class="s-specs"><div><span>Q4 權重</span><b>20 GB</b></div><div><span>最低記憶體</span><b class="v">48 GB</b></div><div><span>機器</span><b>Compact 64 GB</b></div><div><span>語言</span><b>EN · ZH</b></div></div></div></div>
+<div class="s-shell"><div class="s-core"><div class="s-head"><div><h4>Gemma 4 12B</h4><span class="s-sub">多模態</span></div><span class="s-ed"><i></i>Google · US</span></div><span class="s-tag">Apache 2.0</span><div class="s-specs"><div><span>Q4 權重</span><b>6.7 GB</b></div><div><span>最低記憶體</span><b class="v">16 GB</b></div><div><span>機器</span><b>Compact</b></div><div><span>語言</span><b>多語言</b></div></div></div></div>
+<div class="s-shell"><div class="s-core"><div class="s-head"><div><h4>Llama 4 Scout</h4><span class="s-sub">109B MoE，17B 活躍</span></div><span class="s-ed"><i></i>Meta · US</span></div><span class="s-tag">Llama 4 Community</span><div class="s-specs"><div><span>Q4 權重</span><b>≈ 62 GB</b></div><div><span>最低記憶體</span><b class="v">128 GB</b></div><div><span>機器</span><b>Studio 128 GB</b></div><div><span>語言</span><b>多語言</b></div></div></div></div>
+</div>
+<p class="micro reveal" style="color:var(--vio2);margin:0 0 10px">其他已評估配置</p>
 <div class="mtx reveal">
 <div class="r h"><div>模型</div><div>開發商 · 國家</div><div>授權</div><div>Q4 權重</div><div>最低記憶體</div><div>機型</div></div>
 <div class="r"><div><b>Ministral 3 3B</b><span class="sub">邊緣裝置、分類</span></div><div data-k="開發商 · 國家">Mistral AI · 法國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">≈ 2 GB</div><div class="num" data-k="最低記憶體">8 GB</div><div data-k="機型">Compact</div></div>
-<div class="r"><div><b>Ministral 3 8B</b><span class="sub">日常撰寫</span></div><div data-k="開發商 · 國家">Mistral AI · 法國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">≈ 5 GB</div><div class="num" data-k="最低記憶體">16 GB</div><div data-k="機型">Compact</div></div>
 <div class="r"><div><b>Ministral 3 14B</b><span class="sub">推理、影像理解</span></div><div data-k="開發商 · 國家">Mistral AI · 法國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">≈ 9 GB</div><div class="num" data-k="最低記憶體">24 GB</div><div data-k="機型">Compact</div></div>
-<div class="r"><div><b>Mistral Small 3.2 24B</b><span class="sub">法文法律文書</span></div><div data-k="開發商 · 國家">Mistral AI · 法國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">≈ 16 GB</div><div class="num" data-k="最低記憶體">32 GB</div><div data-k="機型">Compact</div></div>
 <div class="r"><div><b>Qwen3 8B</b><span class="sub">中英雙語</span></div><div data-k="開發商 · 國家">阿里巴巴 · 中國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">5.2 GB</div><div class="num" data-k="最低記憶體">16 GB</div><div data-k="機型">Compact</div></div>
-<div class="r"><div><b>Qwen3 14B</b><span class="sub">雙語合約</span></div><div data-k="開發商 · 國家">阿里巴巴 · 中國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">9.3 GB</div><div class="num" data-k="最低記憶體">24 GB</div><div data-k="機型">Compact</div></div>
 <div class="r"><div><b>Qwen3 30B-A3B</b><span class="sub">MoE，啟動 3B</span></div><div data-k="開發商 · 國家">阿里巴巴 · 中國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">19 GB</div><div class="num" data-k="最低記憶體">48 GB</div><div data-k="機型">Compact 64 GB</div></div>
-<div class="r"><div><b>Qwen3 32B</b><span class="sub">稠密、跨境業務</span></div><div data-k="開發商 · 國家">阿里巴巴 · 中國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">20 GB</div><div class="num" data-k="最低記憶體">48 GB</div><div data-k="機型">Compact 64 GB</div></div>
-<div class="r"><div><b>Gemma 4 12B</b><span class="sub">多模態</span></div><div data-k="開發商 · 國家">Google · 美國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">6.7 GB</div><div class="num" data-k="最低記憶體">16 GB</div><div data-k="機型">Compact</div></div>
 <div class="r"><div><b>Gemma 4 31B</b><span class="sub">稠密、通用</span></div><div data-k="開發商 · 國家">Google · 美國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">17.5 GB</div><div class="num" data-k="最低記憶體">48 GB</div><div data-k="機型">Compact 64 GB</div></div>
-<div class="r"><div><b>Llama 4 Scout</b><span class="sub">109B MoE，啟動 17B</span></div><div data-k="開發商 · 國家">Meta · 美國</div><div data-k="授權">Llama 4 Community</div><div class="num" data-k="Q4 權重">≈ 62 GB</div><div class="num" data-k="最低記憶體">128 GB</div><div data-k="機型">Studio 128 GB</div></div>
 <div class="r out"><div><b>Mistral Small 4</b><span class="sub">119B MoE</span></div><div data-k="開發商 · 國家">Mistral AI · 法國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">≈ 111 GB</div><div class="num" data-k="最低記憶體">141 GB 以上</div><div data-k="機型">方案以外 · H200／B200</div></div>
 <div class="r out"><div><b>Qwen3 235B-A22B</b><span class="sub">MoE，啟動 22B</span></div><div data-k="開發商 · 國家">阿里巴巴 · 中國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">142 GB</div><div class="num" data-k="最低記憶體">192 GB 以上</div><div data-k="機型">方案以外 · 多 GPU 伺服器</div></div>
 </div>
@@ -727,7 +947,7 @@ footer p{font-size:12px}
 </section>
 <section id="packs">
 <div class="wrap">
-<div class="sec-head reveal"><span class="n">06</span><span class="micro">機型方案</span></div>
+<div class="sec-head reveal"><span class="n">07</span><span class="micro">機型方案</span></div>
 <h2 class="reveal">三款機型，<em>一次付清，沒有月費。</em></h2>
 <p class="lede reveal" style="margin-top:18px">配置在評估時決定：用戶人數、文件量、工作語言。硬件屬於你。</p>
 <div class="packs">
@@ -757,7 +977,7 @@ footer p{font-size:12px}
 </section>
 <section id="faq">
 <div class="wrap">
-<div class="sec-head reveal"><span class="n">07</span><span class="micro">常見問題</span></div>
+<div class="sec-head reveal"><span class="n">08</span><span class="micro">常見問題</span></div>
 <h2 class="reveal">簽約之前，客戶都會問<em>這些問題。</em></h2>
 <p class="lede reveal" style="margin-top:18px">本地 AI、本地部署、離網隔離、開放權重：這些詞是甚麼意思，我們又承諾甚麼。</p>
 <div id="faqrows" style="margin-top:44px;max-width:880px">
@@ -774,7 +994,7 @@ footer p{font-size:12px}
 </section>
 <section id="contact">
 <div class="wrap">
-<div class="sec-head reveal"><span class="n">08</span><span class="micro">安裝及評估</span></div>
+<div class="sec-head reveal"><span class="n">09</span><span class="micro">安裝及評估</span></div>
 <div class="install">
 <div>
 <h2 class="reveal">安裝、設定、培訓，<em>半日搞定。</em></h2>
@@ -1048,7 +1268,7 @@ const sio = new IntersectionObserver(es => es.forEach(e => {
   linkEls.forEach(x => x.classList.toggle("on", x === a));
   moveInd(a);
 }), { rootMargin: "-45% 0px -50% 0px" });
-["constat", "preuve", "comparatif", "metiers", "packs", "faq"].forEach(id => { const n = document.getElementById(id); if (n) sio.observe(n); });
+["constat", "preuve", "interface", "comparatif", "metiers", "packs", "faq"].forEach(id => { const n = document.getElementById(id); if (n) sio.observe(n); });
 linkEls.forEach(a => a.addEventListener("mouseenter", () => moveInd(a)));
 document.getElementById("links").addEventListener("mouseleave", () => moveInd(linkEls.find(x => x.classList.contains("on"))));
 
@@ -1100,7 +1320,7 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
 
 /* rail continu : progression + jalons de chapitre */
 const rail = document.getElementById("rail"), railfill = document.getElementById("railfill");
-const chapters = ["constat", "preuve", "manifeste", "comparatif", "metiers", "souverainete", "packs", "faq", "contact"]
+const chapters = ["constat", "preuve", "manifeste", "interface", "comparatif", "metiers", "souverainete", "packs", "faq", "contact"]
   .map(id => document.getElementById(id)).filter(Boolean);
 chapters.forEach(s => { const b = document.createElement("b"); rail.appendChild(b); s._dot = b; });
 function placeDots() {

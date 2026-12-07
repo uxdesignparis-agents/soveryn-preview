@@ -102,6 +102,8 @@ section{padding:120px 0;position:relative;z-index:2}
 .sheet.on a:nth-child(4){transition-delay:.18s}
 .sheet.on a:nth-child(5){transition-delay:.24s}
 .sheet.on a:nth-child(6){transition-delay:.3s}
+.sheet.on a:nth-child(7){transition-delay:.36s}
+.sheet.on a:nth-child(8){transition-delay:.42s}
 
 /* ===== hero : statement + faisceau émetteur ===== */
 .hero{padding:168px 0 0;position:relative;z-index:2}
@@ -393,6 +395,109 @@ footer p{font-size:12px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .reveal.on{opacity:1;transform:none}
+/* ===== écrans produit : plateau qui déborde + fenêtre d'application (préfixe s- pour éviter toute collision) ===== */
+.s-split{display:grid;grid-template-columns:.78fr 1.22fr;gap:56px;align-items:center;margin-top:56px}
+.s-split+.s-split{margin-top:96px}
+.s-txt h3{font-size:clamp(21px,2.2vw,30px);letter-spacing:-.025em;max-width:16ch}
+.s-txt p{font-size:14.5px;color:var(--gris);margin-top:16px;max-width:42ch}
+.s-txt ul{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.s-txt li{font-size:13px;color:var(--gris);display:grid;grid-template-columns:16px 1fr;gap:10px}
+.s-txt li::before{content:"✦";color:var(--vio2);font-size:10px;line-height:1.9}
+.s-plate{position:relative;border-radius:28px;overflow:hidden;padding:26px 0 26px 26px;background:radial-gradient(120% 100% at 12% 0%,rgba(124,58,237,.42),transparent 62%),linear-gradient(150deg,#1A1030,#0A0A14 58%,#12081F);border:1px solid var(--hair-v)}
+.s-plate::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 62%,rgba(5,5,7,.55))}
+.s-plate .s-app{width:calc(100% + 90px)}
+.s-app{background:var(--noir2);border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);position:relative;z-index:1}
+.s-bar{display:flex;align-items:center;gap:14px;padding:11px 14px;border-bottom:1px solid var(--hair);background:rgba(255,255,255,.03)}
+.s-lights{display:flex;gap:7px}
+.s-lights i{width:10px;height:10px;border-radius:50%;display:block}
+.s-lights i:nth-child(1){background:#FF5F57}.s-lights i:nth-child(2){background:#FEBC2E}.s-lights i:nth-child(3){background:#28C840}
+.s-bar .s-t{font-size:12px;color:var(--gris);letter-spacing:-.01em}
+.s-net{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:10.5px;color:var(--vio1);border:1px solid var(--hair-v);background:rgba(124,58,237,.14);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.s-net i{width:5px;height:5px;border-radius:50%;background:var(--vio2);font-style:normal;box-shadow:0 0 8px var(--vio2)}
+.s-body{display:grid;grid-template-columns:210px 1fr;min-height:430px}
+.s-side{border-right:1px solid var(--hair);padding:16px 14px;display:flex;flex-direction:column;gap:14px;background:rgba(0,0,0,.25)}
+.s-side .s-brand{display:flex;align-items:center;gap:9px}
+.s-side .s-brand img{height:17px}
+.s-new{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:500;border:1px solid var(--hair-v);background:rgba(124,58,237,.16);border-radius:9px;padding:9px 11px;color:var(--text)}
+.s-new b{font-weight:400;color:var(--vio1);font-size:14px;line-height:1}
+.s-lbl{font-family:var(--micro);font-size:8px;letter-spacing:.2em;color:var(--gris2);text-transform:uppercase;margin-top:4px}
+.s-conv{display:flex;flex-direction:column;gap:1px}
+.s-conv a{font-size:12px;color:var(--gris);text-decoration:none;padding:8px 10px;border-radius:8px;line-height:1.35;display:block;transition:background .4s var(--ease),color .4s var(--ease)}
+.s-conv a.on{background:rgba(139,92,246,.16);color:var(--text)}
+.s-conv a:hover{background:rgba(255,255,255,.05);color:var(--text)}
+.s-who{margin-top:auto;display:flex;align-items:center;gap:9px;border-top:1px solid var(--hair);padding-top:12px;font-size:11.5px;color:var(--gris)}
+.s-who i{width:22px;height:22px;border-radius:50%;background:linear-gradient(140deg,var(--vio3),var(--vio5));display:block;flex:0 0 auto}
+.s-chat{display:flex;flex-direction:column}
+.s-modelbar{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--hair)}
+.s-sel{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:500;border:1px solid var(--hair);border-radius:9px;padding:7px 12px;background:rgba(255,255,255,.04)}
+.s-sel .s-car{color:var(--gris2);font-size:9px}
+.s-ctx{margin-left:auto;font-size:10.5px;color:var(--gris2)}
+.s-thread{padding:22px 18px;display:flex;flex-direction:column;gap:18px;flex:1}
+.s-q{align-self:flex-end;max-width:78%;background:rgba(139,92,246,.18);border:1px solid var(--hair-v);border-radius:13px 13px 3px 13px;padding:11px 15px;font-size:13px;line-height:1.55}
+.s-a{display:flex;flex-direction:column;gap:11px;max-width:94%}
+.s-a .s-who2{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--gris2)}
+.s-a .s-who2 img{height:14px;filter:brightness(0) invert(1);opacity:.85}
+.s-a p{font-size:13px;line-height:1.62;color:#E6E6EC}
+.s-a ol{margin:2px 0 0 16px;display:flex;flex-direction:column;gap:7px}
+.s-a li{font-size:12.8px;line-height:1.55;color:#E6E6EC}
+.s-a li b{font-weight:600;color:#fff}
+.s-srcs{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.s-src{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;color:var(--vio1);border:1px solid var(--hair-v);border-radius:7px;padding:5px 9px;background:rgba(124,58,237,.1)}
+.s-meta{display:flex;align-items:center;gap:12px;font-size:10px;color:var(--gris2);border-top:1px solid var(--hair);padding-top:10px;margin-top:2px}
+.s-meta b{color:var(--gris);font-weight:500}
+.s-composer{border-top:1px solid var(--hair);padding:14px 18px}
+.s-field{display:flex;align-items:center;gap:12px;border:1px solid var(--hair);border-radius:12px;padding:11px 12px 11px 15px;background:rgba(255,255,255,.03)}
+.s-ph{font-size:12.5px;color:var(--gris2);flex:1}
+.s-att{color:var(--gris2);font-size:14px}
+.s-send{width:28px;height:28px;border-radius:50%;background:var(--vio4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;flex:0 0 auto;box-shadow:0 0 18px rgba(124,58,237,.5)}
+.s-offbar{display:flex;align-items:center;gap:12px;padding:11px 18px;background:rgba(124,58,237,.16);border-bottom:1px solid var(--hair-v);font-size:11.5px;color:var(--vio1)}
+.s-offbar .s-dot{width:7px;height:7px;border-radius:50%;background:var(--vio2);box-shadow:0 0 10px var(--vio2);flex:0 0 auto}
+.s-offbar b{font-weight:600;color:#fff}
+.s-count{margin-left:auto;font-family:var(--micro);font-size:9px;letter-spacing:.14em;color:var(--vio1);white-space:nowrap}
+/* le cadre déborde du plateau, pas le contenu */
+.s-bar,.s-modelbar,.s-thread,.s-composer,.s-offbar{padding-right:122px}
+.s-cap{margin-top:14px;font-size:11.5px;color:var(--gris2);max-width:60ch}
+/* cartes modèles */
+.s-models{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:26px 0 30px}
+.s-shell{min-width:0;background:rgba(255,255,255,.04);border:1px solid var(--hair);border-radius:22px;padding:6px;transition:border-color .6s var(--ease),transform .6s var(--ease)}
+.s-core .s-head>div{min-width:0}
+.s-shell:hover{border-color:var(--hair-v);transform:translateY(-3px)}
+.s-core{background:linear-gradient(168deg,var(--noir3),var(--noir2) 62%);border-radius:17px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);padding:20px;height:100%;display:flex;flex-direction:column;gap:14px}
+.s-core .s-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.s-core h4{font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.s-core .s-sub{display:block;font-size:12px;color:var(--gris2);margin-top:5px;font-weight:400}
+.s-ed{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--gris);white-space:nowrap}
+.s-ed i{width:6px;height:6px;border-radius:50%;background:var(--vio3);font-style:normal;flex:0 0 auto}
+.s-tag{align-self:flex-start;font-family:var(--micro);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--vio1);border:1px solid var(--hair-v);border-radius:999px;padding:5px 10px}
+.s-specs{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;border-top:1px solid var(--hair);padding-top:14px;margin-top:auto}
+.s-specs div span{display:block;font-family:var(--micro);font-size:8px;letter-spacing:.18em;color:var(--gris2);text-transform:uppercase}
+.s-specs div b{display:block;font-size:16px;font-weight:600;letter-spacing:-.02em;margin-top:5px}
+.s-specs div b.v{color:var(--vio1)}
+/* la nav complète ne tient pas sous 1180 px avec 7 entrées : burger plus tôt que le reste du layout */
+@media(max-width:1179px){
+  .nav .links,.nav .lang{display:none}
+  .nav .burger{display:block;flex:0 0 auto}
+  .sheet .lang{display:flex;margin-top:30px;margin-bottom:auto;align-self:flex-start}
+}
+/* le cône du hero déborde du viewport entre 961 et 1200 px */
+@media(min-width:961px) and (max-width:1200px){
+  .emit .cone{width:calc(100% - 120px)}
+}
+.couches>*{min-width:0}
+@media(max-width:960px){
+  .s-split{grid-template-columns:1fr;gap:30px;margin-top:36px}
+  .s-split+.s-split{margin-top:64px}
+  .s-models{grid-template-columns:1fr 1fr;gap:12px}
+  .s-plate{padding:16px 0 16px 16px;border-radius:20px}
+  .s-plate .s-app{width:calc(100% + 30px)}
+  .s-bar,.s-modelbar,.s-thread,.s-composer,.s-offbar{padding-right:52px}
+  .s-body{grid-template-columns:1fr;min-height:0}
+  .s-side{display:none}
+  .s-q{max-width:92%}
+}
+@media(max-width:640px){
+  .s-models{grid-template-columns:1fr}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal{transform:none;transition:opacity .2s ease}
@@ -489,6 +594,7 @@ footer p{font-size:12px}
 <div class="links" id="links">
 <a href="#constat">The problem</a>
 <a href="#preuve">The proof</a>
+<a href="#interface">Interface</a>
 <a href="#comparatif">Comparison</a>
 <a href="#metiers">Sectors</a>
 <a href="#packs">Packs</a>
@@ -506,6 +612,7 @@ footer p{font-size:12px}
 <div class="sheet" id="sheet">
 <a href="#constat"><i>01</i>The problem</a>
 <a href="#preuve"><i>02</i>The proof</a>
+<a href="#interface"><i>03</i>Interface</a>
 <a href="#comparatif"><i>03</i>Comparison</a>
 <a href="#metiers"><i>04</i>Sectors</a>
 <a href="#packs"><i>05</i>Packs</a>
@@ -615,9 +722,118 @@ footer p{font-size:12px}
 <div class="sig micro">The unplugged-cable test, run in front of your team</div>
 </div>
 </section>
+<section id="interface">
+<div class="wrap">
+<div class="sec-head reveal"><span class="n">03</span><span class="micro">The interface</span></div>
+<h2 class="reveal">Your teams use it <em>like a cloud tool.</em></h2>
+<p class="lede reveal" style="margin-top:18px">Same gesture, same screen, same habits. The difference is invisible: nothing leaves your machine.</p>
+<div class="s-split">
+<div class="s-txt reveal">
+<h3>One question, one answer, the source.</h3>
+<p>You drop in your files and ask in plain language. The answer quotes the clause and points back to the file and the exact page.</p>
+<ul>
+<li>No terminal, no command line, no developer.</li>
+<li>Every answer points back to the source document and the page.</li>
+<li>History stays on the workstation, it is sent nowhere.</li>
+</ul>
+</div>
+<div class="reveal">
+<div class="s-plate">
+<div class="s-app">
+<div class="s-bar"><div class="s-lights"><i></i><i></i><i></i></div><span class="s-t">Soveryn · Local workstation</span><span class="s-net"><i></i>Local · no outbound call</span></div>
+<div class="s-body">
+<aside class="s-side">
+<div class="s-brand"><img alt="Soveryn" src="../assets/logo-horizontal-white.svg"/></div>
+<div class="s-new"><b>+</b>New conversation</div>
+<div class="s-lbl">Conversations</div>
+<nav class="s-conv">
+<a class="on" href="#interface">Termination conditions</a>
+<a href="#interface">Summary note · file 2026-114</a>
+<a href="#interface">Non-compete clause</a>
+<a href="#interface">Comparing the two offers</a>
+</nav>
+<div class="s-lbl">Documents</div>
+<nav class="s-conv"><a href="#interface">Library · 42 files</a></nav>
+<div class="s-who"><i></i>Management workstation</div>
+</aside>
+<div class="s-chat">
+<div class="s-modelbar"><span class="s-sel">Ministral 3 8B <span class="s-car">▾</span></span><span class="s-ctx">3 documents in context</span></div>
+<div class="s-thread">
+<div class="s-q">What are the termination conditions in this contract? Quote the clauses.</div>
+<div class="s-a">
+<div class="s-who2"><img alt="" src="../assets/logo-icon.svg"/>Soveryn · local answer</div>
+<p>The contract provides for three termination cases:</p>
+<ol>
+<li><b>For convenience</b>: 90 days notice, served by registered letter (clause 12.1).</li>
+<li><b>For breach</b>: formal notice left without effect for 30 days (clause 12.3).</li>
+<li><b>Automatic</b>: insolvency proceedings opened against either party (clause 12.4).</li>
+</ol>
+<p>No compensation is due in the second case if the breach is established.</p>
+<div class="s-srcs"><span class="s-src">contrat-prestation-2026.pdf · p. 14</span><span class="s-src">contrat-prestation-2026.pdf · p. 15</span></div>
+<div class="s-meta"><b>Ministral 3 8B</b><span>1.8 s</span><span>0 external request</span></div>
+</div>
+</div>
+<div class="s-composer"><div class="s-field"><span class="s-att">＋</span><span class="s-ph">Write your request…</span><span class="s-send">↑</span></div></div>
+</div>
+</div>
+</div>
+</div>
+<p class="s-cap">Representative interface, presentation mockup. Your installation is delivered in your name and your colours, on your machine.</p>
+</div>
+</div>
+<div class="s-split">
+<div class="s-txt reveal">
+<h3>Cable unplugged, the answer still comes.</h3>
+<p>During the audit we cut the network and ask the same question again. The model, your document index and the interface are on the machine: it keeps working.</p>
+<ul>
+<li>Not a video, not a screenshot: your machine, your document.</li>
+<li>The banner shows the real network state of the workstation.</li>
+<li>It is the difference between on-premises and air-gapped, made visible.</li>
+</ul>
+</div>
+<div class="reveal">
+<div class="s-plate">
+<div class="s-app">
+<div class="s-bar"><div class="s-lights"><i></i><i></i><i></i></div><span class="s-t">Soveryn · Local workstation</span><span class="s-net"><i></i>Air-gapped</span></div>
+<div class="s-offbar"><span class="s-dot"></span><span><b>Network cut 00:42 ago.</b> The model keeps answering.</span><span class="s-count">0 outbound request</span></div>
+<div class="s-body">
+<aside class="s-side">
+<div class="s-brand"><img alt="Soveryn" src="../assets/logo-horizontal-white.svg"/></div>
+<div class="s-new"><b>+</b>New conversation</div>
+<div class="s-lbl">Conversations</div>
+<nav class="s-conv">
+<a class="on" href="#interface">Termination conditions</a>
+<a href="#interface">Summary note · file 2026-114</a>
+<a href="#interface">Non-compete clause</a>
+</nav>
+<div class="s-lbl">Documents</div>
+<nav class="s-conv"><a href="#interface">Library · 42 files</a></nav>
+<div class="s-who"><i></i>Management workstation</div>
+</aside>
+<div class="s-chat">
+<div class="s-modelbar"><span class="s-sel">Ministral 3 8B <span class="s-car">▾</span></span><span class="s-ctx">3 documents in context</span></div>
+<div class="s-thread">
+<div class="s-q">And if I cut the internet, do you still answer?</div>
+<div class="s-a">
+<div class="s-who2"><img alt="" src="../assets/logo-icon.svg"/>Soveryn · local answer</div>
+<p>Yes. The model, your document index and this interface are on this machine. No request has left the workstation since the cut.</p>
+<p>Termination for convenience still requires 90 days notice (clause 12.1).</p>
+<div class="s-srcs"><span class="s-src">contrat-prestation-2026.pdf · p. 14</span></div>
+<div class="s-meta"><b>Ministral 3 8B</b><span>1.7 s</span><span>0 external request</span></div>
+</div>
+</div>
+<div class="s-composer"><div class="s-field"><span class="s-att">＋</span><span class="s-ph">Write your request…</span><span class="s-send">↑</span></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
 <section id="comparatif">
 <div class="wrap">
-<div class="sec-head reveal"><span class="n">03</span><span class="micro">CFO comparison</span></div>
+<div class="sec-head reveal"><span class="n">04</span><span class="micro">CFO comparison</span></div>
 <h2 class="reveal">Sovereign local AI <em>versus cloud subscriptions.</em></h2>
 <p class="lede reveal" style="margin-top:18px">The table we put in front of finance directors, CIOs and boards. Five criteria, no pitch.</p>
 <div class="table reveal" id="table">
@@ -634,7 +850,7 @@ footer p{font-size:12px}
 </section>
 <section id="metiers">
 <div class="wrap">
-<div class="sec-head reveal"><span class="n">04</span><span class="micro">Sensitive sectors</span></div>
+<div class="sec-head reveal"><span class="n">05</span><span class="micro">Sensitive sectors</span></div>
 <h2 class="reveal">Free your teams from the grunt work. <em>Keep the judgement.</em></h2>
 <div class="metiers">
 <div id="mrows">
@@ -663,7 +879,7 @@ footer p{font-size:12px}
 </section>
 <section id="souverainete">
 <div class="wrap">
-<div class="sec-head reveal"><span class="n">05</span><span class="micro">Four layers of control</span></div>
+<div class="sec-head reveal"><span class="n">06</span><span class="micro">Four layers of control</span></div>
 <h2 class="reveal">Four model families, <em>no single point of dependence.</em></h2>
 <p class="lede reveal" style="margin-top:18px">Sovereignty is won layer by layer: the model, your data, the machine, the operations. You keep control of all four.</p>
 <div class="couches">
@@ -678,19 +894,23 @@ footer p{font-size:12px}
 <div class="panel" id="c-modeles">
 <div class="phead">Layer 1 · Open-weight models</div>
 <p class="reveal" style="font-size:14px;color:var(--gris);max-width:74ch">Four families, four publisher countries. What matters is not the flag on the publisher but where the model runs. Here is the model, the minimum memory and the machine that goes with it.</p>
+<p class="micro reveal" style="color:var(--vio2);margin:26px 0 0">Six common configurations</p>
+<div class="s-models reveal">
+<div class="s-shell"><div class="s-core"><div class="s-head"><div><h4>Ministral 3 8B</h4><span class="s-sub">everyday drafting</span></div><span class="s-ed"><i></i>Mistral · FR</span></div><span class="s-tag">Apache 2.0</span><div class="s-specs"><div><span>Q4 weights</span><b>≈ 5 GB</b></div><div><span>Min. memory</span><b class="v">16 GB</b></div><div><span>Machine</span><b>Compact</b></div><div><span>Languages</span><b>FR · EN</b></div></div></div></div>
+<div class="s-shell"><div class="s-core"><div class="s-head"><div><h4>Mistral Small 3.2 24B</h4><span class="s-sub">legal French</span></div><span class="s-ed"><i></i>Mistral · FR</span></div><span class="s-tag">Apache 2.0</span><div class="s-specs"><div><span>Q4 weights</span><b>≈ 16 GB</b></div><div><span>Min. memory</span><b class="v">32 GB</b></div><div><span>Machine</span><b>Compact</b></div><div><span>Languages</span><b>FR · EN</b></div></div></div></div>
+<div class="s-shell"><div class="s-core"><div class="s-head"><div><h4>Qwen3 14B</h4><span class="s-sub">bilingual contracts</span></div><span class="s-ed"><i></i>Alibaba · CN</span></div><span class="s-tag">Apache 2.0</span><div class="s-specs"><div><span>Q4 weights</span><b>9.3 GB</b></div><div><span>Min. memory</span><b class="v">24 GB</b></div><div><span>Machine</span><b>Compact</b></div><div><span>Languages</span><b>EN · ZH</b></div></div></div></div>
+<div class="s-shell"><div class="s-core"><div class="s-head"><div><h4>Qwen3 32B</h4><span class="s-sub">dense, cross-border</span></div><span class="s-ed"><i></i>Alibaba · CN</span></div><span class="s-tag">Apache 2.0</span><div class="s-specs"><div><span>Q4 weights</span><b>20 GB</b></div><div><span>Min. memory</span><b class="v">48 GB</b></div><div><span>Machine</span><b>Compact 64 GB</b></div><div><span>Languages</span><b>EN · ZH</b></div></div></div></div>
+<div class="s-shell"><div class="s-core"><div class="s-head"><div><h4>Gemma 4 12B</h4><span class="s-sub">multimodal</span></div><span class="s-ed"><i></i>Google · US</span></div><span class="s-tag">Apache 2.0</span><div class="s-specs"><div><span>Q4 weights</span><b>6.7 GB</b></div><div><span>Min. memory</span><b class="v">16 GB</b></div><div><span>Machine</span><b>Compact</b></div><div><span>Languages</span><b>Multilingual</b></div></div></div></div>
+<div class="s-shell"><div class="s-core"><div class="s-head"><div><h4>Llama 4 Scout</h4><span class="s-sub">109B MoE, 17B active</span></div><span class="s-ed"><i></i>Meta · US</span></div><span class="s-tag">Llama 4 Community</span><div class="s-specs"><div><span>Q4 weights</span><b>≈ 62 GB</b></div><div><span>Min. memory</span><b class="v">128 GB</b></div><div><span>Machine</span><b>Studio 128 GB</b></div><div><span>Languages</span><b>Multilingual</b></div></div></div></div>
+</div>
+<p class="micro reveal" style="color:var(--vio2);margin:0 0 10px">Other configurations assessed</p>
 <div class="mtx reveal">
 <div class="r h"><div>Model</div><div>Publisher · country</div><div>Licence</div><div>Q4 weights</div><div>Min. memory</div><div>Machine</div></div>
 <div class="r"><div><b>Ministral 3 3B</b><span class="sub">edge, classification</span></div><div data-k="Publisher · country">Mistral AI · France</div><div data-k="Licence">Apache 2.0</div><div class="num" data-k="Q4 weights">≈ 2 GB</div><div class="num" data-k="Min. memory">8 GB</div><div data-k="Machine">Compact</div></div>
-<div class="r"><div><b>Ministral 3 8B</b><span class="sub">everyday drafting</span></div><div data-k="Publisher · country">Mistral AI · France</div><div data-k="Licence">Apache 2.0</div><div class="num" data-k="Q4 weights">≈ 5 GB</div><div class="num" data-k="Min. memory">16 GB</div><div data-k="Machine">Compact</div></div>
 <div class="r"><div><b>Ministral 3 14B</b><span class="sub">reasoning, vision</span></div><div data-k="Publisher · country">Mistral AI · France</div><div data-k="Licence">Apache 2.0</div><div class="num" data-k="Q4 weights">≈ 9 GB</div><div class="num" data-k="Min. memory">24 GB</div><div data-k="Machine">Compact</div></div>
-<div class="r"><div><b>Mistral Small 3.2 24B</b><span class="sub">French legal language</span></div><div data-k="Publisher · country">Mistral AI · France</div><div data-k="Licence">Apache 2.0</div><div class="num" data-k="Q4 weights">≈ 16 GB</div><div class="num" data-k="Min. memory">32 GB</div><div data-k="Machine">Compact</div></div>
 <div class="r"><div><b>Qwen3 8B</b><span class="sub">bilingual EN / ZH</span></div><div data-k="Publisher · country">Alibaba · China</div><div data-k="Licence">Apache 2.0</div><div class="num" data-k="Q4 weights">5.2 GB</div><div class="num" data-k="Min. memory">16 GB</div><div data-k="Machine">Compact</div></div>
-<div class="r"><div><b>Qwen3 14B</b><span class="sub">bilingual contracts</span></div><div data-k="Publisher · country">Alibaba · China</div><div data-k="Licence">Apache 2.0</div><div class="num" data-k="Q4 weights">9.3 GB</div><div class="num" data-k="Min. memory">24 GB</div><div data-k="Machine">Compact</div></div>
 <div class="r"><div><b>Qwen3 30B-A3B</b><span class="sub">MoE, 3B active</span></div><div data-k="Publisher · country">Alibaba · China</div><div data-k="Licence">Apache 2.0</div><div class="num" data-k="Q4 weights">19 GB</div><div class="num" data-k="Min. memory">48 GB</div><div data-k="Machine">Compact 64 GB</div></div>
-<div class="r"><div><b>Qwen3 32B</b><span class="sub">dense, cross-border</span></div><div data-k="Publisher · country">Alibaba · China</div><div data-k="Licence">Apache 2.0</div><div class="num" data-k="Q4 weights">20 GB</div><div class="num" data-k="Min. memory">48 GB</div><div data-k="Machine">Compact 64 GB</div></div>
-<div class="r"><div><b>Gemma 4 12B</b><span class="sub">multimodal</span></div><div data-k="Publisher · country">Google · USA</div><div data-k="Licence">Apache 2.0</div><div class="num" data-k="Q4 weights">6.7 GB</div><div class="num" data-k="Min. memory">16 GB</div><div data-k="Machine">Compact</div></div>
 <div class="r"><div><b>Gemma 4 31B</b><span class="sub">dense, general purpose</span></div><div data-k="Publisher · country">Google · USA</div><div data-k="Licence">Apache 2.0</div><div class="num" data-k="Q4 weights">17.5 GB</div><div class="num" data-k="Min. memory">48 GB</div><div data-k="Machine">Compact 64 GB</div></div>
-<div class="r"><div><b>Llama 4 Scout</b><span class="sub">109B MoE, 17B active</span></div><div data-k="Publisher · country">Meta · USA</div><div data-k="Licence">Llama 4 Community</div><div class="num" data-k="Q4 weights">≈ 62 GB</div><div class="num" data-k="Min. memory">128 GB</div><div data-k="Machine">Studio 128 GB</div></div>
 <div class="r out"><div><b>Mistral Small 4</b><span class="sub">119B MoE</span></div><div data-k="Publisher · country">Mistral AI · France</div><div data-k="Licence">Apache 2.0</div><div class="num" data-k="Q4 weights">≈ 111 GB</div><div class="num" data-k="Min. memory">141 GB+</div><div data-k="Machine">Outside the packs · H200 / B200</div></div>
 <div class="r out"><div><b>Qwen3 235B-A22B</b><span class="sub">MoE, 22B active</span></div><div data-k="Publisher · country">Alibaba · China</div><div data-k="Licence">Apache 2.0</div><div class="num" data-k="Q4 weights">142 GB</div><div class="num" data-k="Min. memory">192 GB+</div><div data-k="Machine">Outside the packs · multi-GPU server</div></div>
 </div>
@@ -727,7 +947,7 @@ footer p{font-size:12px}
 </section>
 <section id="packs">
 <div class="wrap">
-<div class="sec-head reveal"><span class="n">06</span><span class="micro">The packs</span></div>
+<div class="sec-head reveal"><span class="n">07</span><span class="micro">The packs</span></div>
 <h2 class="reveal">Three formats. <em>One invoice, once.</em></h2>
 <p class="lede reveal" style="margin-top:18px">Sizing happens during the assessment: number of users, document volume, working languages. The hardware is yours.</p>
 <div class="packs">
@@ -757,7 +977,7 @@ footer p{font-size:12px}
 </section>
 <section id="faq">
 <div class="wrap">
-<div class="sec-head reveal"><span class="n">07</span><span class="micro">Frequently asked</span></div>
+<div class="sec-head reveal"><span class="n">08</span><span class="micro">Frequently asked</span></div>
 <h2 class="reveal">The questions we get <em>before anyone signs.</em></h2>
 <p class="lede reveal" style="margin-top:18px">Local AI, on-premises, air-gapped, open-weight: what these terms mean, and what we commit to.</p>
 <div id="faqrows" style="margin-top:44px;max-width:880px">
@@ -774,7 +994,7 @@ footer p{font-size:12px}
 </section>
 <section id="contact">
 <div class="wrap">
-<div class="sec-head reveal"><span class="n">08</span><span class="micro">Installation &amp; assessment</span></div>
+<div class="sec-head reveal"><span class="n">09</span><span class="micro">Installation &amp; assessment</span></div>
 <div class="install">
 <div>
 <h2 class="reveal">Installed, configured, trained. <em>In half a day.</em></h2>
@@ -1048,7 +1268,7 @@ const sio = new IntersectionObserver(es => es.forEach(e => {
   linkEls.forEach(x => x.classList.toggle("on", x === a));
   moveInd(a);
 }), { rootMargin: "-45% 0px -50% 0px" });
-["constat", "preuve", "comparatif", "metiers", "packs", "faq"].forEach(id => { const n = document.getElementById(id); if (n) sio.observe(n); });
+["constat", "preuve", "interface", "comparatif", "metiers", "packs", "faq"].forEach(id => { const n = document.getElementById(id); if (n) sio.observe(n); });
 linkEls.forEach(a => a.addEventListener("mouseenter", () => moveInd(a)));
 document.getElementById("links").addEventListener("mouseleave", () => moveInd(linkEls.find(x => x.classList.contains("on"))));
 
@@ -1100,7 +1320,7 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
 
 /* rail continu : progression + jalons de chapitre */
 const rail = document.getElementById("rail"), railfill = document.getElementById("railfill");
-const chapters = ["constat", "preuve", "manifeste", "comparatif", "metiers", "souverainete", "packs", "faq", "contact"]
+const chapters = ["constat", "preuve", "manifeste", "interface", "comparatif", "metiers", "souverainete", "packs", "faq", "contact"]
   .map(id => document.getElementById(id)).filter(Boolean);
 chapters.forEach(s => { const b = document.createElement("b"); rail.appendChild(b); s._dot = b; });
 function placeDots() {
