@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Soveryn · 主權 AI 上門安裝 · 法國及香港</title>
+<meta content="Soveryn：本地部署的主權 AI。Mistral、Qwen、Llama、Gemma 開放權重模型，每個模型的最低記憶體列明，不做人頭授權。法國及香港。" name="description"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Soveryn","url":"https://soveryn.com/","logo":"https://soveryn.com/assets/favicon.svg","areaServed":[{"@type":"Country","name":"France"},{"@type":"Country","name":"Hong Kong"}],"knowsAbout":["IA locale","IA souveraine","on-premise AI","open-weight models","air-gapped AI","self-hosted LLM"]}
+</script>
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+
+
+
+
+
+<style>
+@font-face{font-family:"Archivo";src:url("../assets/fonts/Archivo-normal-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Archivo";src:url("../assets/fonts/Archivo-normal-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Archivo";src:url("../assets/fonts/Archivo-normal-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Syncopate";src:url("../assets/fonts/Syncopate-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{
+  --noir:#050507; --noir2:#0B0B12; --noir3:#12121C;
+  --vio1:#C4B5FD; --vio2:#A78BFA; --vio3:#8B5CF6; --vio4:#7C3AED; --vio5:#5B21B6;
+  --glow:#2A1065;
+  --fl1:#F2B23E; --fl3:#E76531; --fl4:#D33823;
+  --text:#F4F4F6; --gris:#9A9AA6; --gris2:#6A6A78;
+  --hair:rgba(255,255,255,.12); --hair-v:rgba(139,92,246,.30);
+  --ease:cubic-bezier(.32,.72,0,1);
+  --sans:"Archivo",system-ui,sans-serif;
+  --micro:"Syncopate",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--noir);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px;position:relative;z-index:2}
+/* grille fine violette, fixe */
+.gridlines{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(1200px,100vw);display:grid;grid-template-columns:repeat(4,1fr);z-index:0;pointer-events:none}
+.gridlines span{border-left:1px solid var(--hair-v);opacity:.5}
+.gridlines span:last-child{border-right:1px solid var(--hair-v)}
+/* faisceau lumineux global, dérivé de la ref */
+.beam{position:fixed;z-index:0;pointer-events:none;width:120vmax;height:120vmax;left:50%;top:-30vmax;transform:translateX(-30%) rotate(18deg);background:conic-gradient(from 200deg at 30% 40%, transparent 0deg, rgba(124,58,237,.16) 14deg, rgba(139,92,246,.30) 26deg, rgba(167,139,250,.16) 40deg, transparent 60deg);filter:blur(40px);opacity:.9;animation:beamdrift 26s var(--ease) infinite alternate}
+@keyframes beamdrift{from{transform:translateX(-34%) rotate(14deg)}to{transform:translateX(-22%) rotate(24deg)}}
+/* barre de progression scroll */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:55;background:linear-gradient(90deg,var(--vio5),var(--vio3),var(--vio1))}
+.micro{font-family:var(--micro);font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+.kick{color:var(--vio2)}
+h1,h2,h3{font-family:var(--sans);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+h1{font-size:clamp(42px,5vw,66px)}
+h2{font-size:clamp(30px,3.8vw,50px);line-height:1.08;padding-bottom:.1em}
+h1 em,h2 em{font-style:normal;font-weight:600;background:linear-gradient(100deg,var(--vio1),var(--vio3) 60%,var(--vio4));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--gris);max-width:62ch}
+section{padding:120px 0;position:relative;z-index:2}
+.sec-head{display:flex;align-items:baseline;gap:22px;margin-bottom:18px}
+.sec-head .n{font-family:var(--sans);font-weight:600;font-size:20px;color:var(--vio3);min-width:44px}
+.sec-head .micro{color:var(--vio2)}
+
+/* ===== menu redessiné : barre pleine largeur, sombre, indicateur violet ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 40px;border-bottom:1px solid transparent;transition:background .5s var(--ease),border-color .5s var(--ease),padding .5s var(--ease)}
+.nav.scrolled{background:rgba(5,5,7,.72);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom-color:var(--hair);padding:11px 40px}
+.nav>a:first-child{flex:0 0 auto;display:flex}
+.nav img{height:26px}
+.nav .links{display:flex;gap:6px;position:relative}
+.nav .links a{font-size:12.5px;font-weight:500;letter-spacing:.02em;text-decoration:none;color:var(--gris);padding:8px 14px;white-space:nowrap;position:relative;transition:color .4s var(--ease)}
+.nav .links a:hover{color:var(--text)}
+.nav .links a.on{color:var(--text)}
+.nav .ind{position:absolute;bottom:2px;height:2px;background:linear-gradient(90deg,var(--vio3),var(--vio1));border-radius:2px;left:0;width:0;transition:left .5s var(--ease),width .5s var(--ease);box-shadow:0 0 12px rgba(139,92,246,.8)}
+.nav .cta{flex:0 0 auto;font-size:12px;font-weight:600;text-decoration:none;color:var(--text);padding:9px 18px;border-radius:999px;white-space:nowrap;border:1px solid var(--hair-v);background:rgba(124,58,237,.14);transition:transform .1s ease-out,background .4s var(--ease),box-shadow .4s var(--ease)}
+.nav .cta:hover{background:rgba(124,58,237,.3);box-shadow:0 0 24px rgba(124,58,237,.35)}
+.nav .cta:active{transform:scale(.97)}
+.lang{flex:0 0 auto;display:flex;align-items:center;gap:2px;border:1px solid var(--hair);border-radius:999px;padding:3px}
+.lang a{font-family:var(--micro);font-size:9px;letter-spacing:.1em;color:var(--gris2);text-decoration:none;padding:6px 9px;border-radius:999px;line-height:1;transition:color .3s var(--ease),background .3s var(--ease)}
+.lang a:hover{color:var(--text)}
+.lang a.on{background:rgba(139,92,246,.24);color:var(--vio1)}
+.sheet .lang{display:none}
+.sheet .lang a{font-family:var(--micro);font-size:11px;letter-spacing:.1em;padding:10px 16px;border-bottom:0;opacity:1;transform:none;display:inline-block}
+.nav .burger{display:none;width:40px;height:40px;border:0;background:transparent;position:relative;cursor:pointer}
+.nav .burger span{position:absolute;left:11px;width:18px;height:1.5px;background:var(--text);transition:transform .5s var(--ease),top .5s var(--ease)}
+.nav .burger span:nth-child(1){top:16px}
+.nav .burger span:nth-child(2){top:23px}
+.nav.open .burger span:nth-child(1){top:19px;transform:rotate(45deg)}
+.nav.open .burger span:nth-child(2){top:19px;transform:rotate(-45deg)}
+.sheet{position:fixed;inset:0;z-index:39;background:rgba(5,5,7,.96);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);display:flex;flex-direction:column;justify-content:center;padding:0 32px;opacity:0;pointer-events:none;transition:opacity .45s var(--ease)}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet a{font-family:var(--sans);font-weight:600;font-size:32px;letter-spacing:-.02em;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--hair);opacity:0;transform:translateY(28px);transition:opacity .6s var(--ease),transform .6s var(--ease);display:flex;align-items:baseline;gap:16px}
+.sheet a i{font-style:normal;font-family:var(--micro);font-size:10px;color:var(--vio3);letter-spacing:.2em}
+.sheet.on a{opacity:1;transform:none}
+.sheet.on a:nth-child(2){transition-delay:.06s}
+.sheet.on a:nth-child(3){transition-delay:.12s}
+.sheet.on a:nth-child(4){transition-delay:.18s}
+.sheet.on a:nth-child(5){transition-delay:.24s}
+.sheet.on a:nth-child(6){transition-delay:.3s}
+
+/* ===== hero : statement + faisceau émetteur ===== */
+.hero{padding:168px 0 0;position:relative;z-index:2}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-bottom:72px}
+.hero h1{margin:22px 0 24px}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .in{display:block}
+.hero .lede{font-size:16px}
+.acts{display:flex;align-items:center;gap:26px;margin-top:36px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:14px;background:var(--vio4);color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:13px 12px 13px 24px;border-radius:999px;transition:transform .1s ease-out,box-shadow .4s var(--ease);border:0;cursor:pointer;font-family:var(--sans);box-shadow:0 0 0 rgba(124,58,237,0)}
+.pill:hover{box-shadow:0 0 32px rgba(124,58,237,.5)}
+.pill:active{transform:scale(.97)}
+.pill .ic{width:30px;height:30px;border-radius:999px;background:rgba(255,255,255,.18);display:inline-flex;align-items:center;justify-content:center;font-size:14px;transition:transform .6s var(--ease)}
+.pill:hover .ic{transform:translate(2px,-1px) scale(1.06)}
+.pill.light{background:transparent;color:var(--text);border:1px solid var(--hair-v)}
+.pill.light .ic{background:rgba(139,92,246,.18)}
+.ghost{font-size:13px;font-weight:500;text-decoration:none;color:var(--gris);border-bottom:1px solid var(--hair);padding-bottom:3px;transition:color .5s var(--ease),border-color .5s var(--ease)}
+.ghost:hover{color:var(--text);border-color:var(--vio2)}
+/* visuel hero : node pill + cône lumineux + écu pixel */
+.emit{position:relative;height:420px;display:flex;align-items:center;justify-content:flex-start}
+.emit .cone{position:absolute;left:120px;top:50%;width:520px;height:340px;transform:translateY(-50%);background:conic-gradient(from 90deg at 0% 50%, transparent -34deg, rgba(124,58,237,.5) -10deg, rgba(167,139,250,.65) 0deg, rgba(124,58,237,.5) 10deg, transparent 34deg);filter:blur(26px);animation:conepulse 7s var(--ease) infinite alternate}
+@keyframes conepulse{from{opacity:.7;filter:blur(30px)}to{opacity:1;filter:blur(18px)}}
+.emit .node{position:relative;z-index:2;display:inline-flex;align-items:center;gap:14px;border:1px solid var(--hair-v);border-radius:999px;padding:16px 26px;background:rgba(11,11,18,.7);backdrop-filter:blur(8px);font-size:18px;font-weight:600;letter-spacing:-.01em}
+.emit .node .plus{color:var(--vio2);font-size:22px}
+.emit .node .bar{width:1.5px;height:30px;background:linear-gradient(180deg,transparent,var(--vio1),transparent);box-shadow:0 0 14px var(--vio2)}
+.emit .word{position:relative;z-index:2;margin-left:18px;font-size:clamp(22px,2.6vw,34px);font-weight:600;letter-spacing:-.02em;background:linear-gradient(100deg,#fff,var(--vio2) 55%,var(--vio4));-webkit-background-clip:text;background-clip:text;color:transparent}
+.emit .pix{position:absolute;right:0;bottom:0;display:grid;grid-template-columns:repeat(13,1fr);gap:3px;width:min(180px,40vw);z-index:2}
+.emit .pix i{aspect-ratio:1;border-radius:2px;background:transparent;opacity:0;transform:scale(.4);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.emit .pix.on i.f{opacity:1;transform:scale(1)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--hair)}
+.stats div{padding:26px 30px 26px 0}
+.stats div+div{border-left:1px solid var(--hair);padding-left:30px}
+.stats b{font-family:var(--sans);font-weight:600;font-size:38px;letter-spacing:-.03em;display:block;color:var(--text)}
+.stats span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gris)}
+.ticker{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);overflow:hidden;padding:14px 0;position:relative;z-index:2;background:rgba(11,11,18,.5)}
+.ticker .track{display:flex;width:max-content;animation:tick 36s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+.ticker span{font-family:var(--micro);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gris);padding:0 26px;white-space:nowrap}
+.ticker span b{color:var(--vio2);font-weight:700}
+@keyframes tick{from{transform:translateX(var(--vx,0px))}to{transform:translateX(calc(-50% + var(--vx,0px)))}}
+
+/* constat : trois entrées éditoriales décalées, pas trois blocs identiques */
+.facts{margin-top:64px}
+.fact{display:grid;grid-template-columns:132px 1fr;gap:40px;padding:40px 0;border-top:1px solid var(--hair);align-items:start;position:relative;transition:padding-left .6s var(--ease)}
+.fact:last-child{border-bottom:1px solid var(--hair)}
+.fact:nth-child(2){margin-left:72px}
+.fact:nth-child(3){margin-left:144px}
+.fact .n{font-family:var(--sans);font-weight:600;font-size:68px;line-height:.82;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(139,92,246,.75);transition:color .55s var(--ease),-webkit-text-stroke-color .55s var(--ease)}
+.fact:hover .n{color:rgba(139,92,246,.22);-webkit-text-stroke-color:var(--vio1)}
+.fact h3{font-size:26px;letter-spacing:-.025em;max-width:20ch}
+.fact p{color:var(--gris);font-size:14.5px;margin-top:12px;max-width:56ch}
+.fact .txt{position:relative}
+.fact .txt::before{content:"";position:absolute;left:-20px;top:6px;width:2px;height:0;background:linear-gradient(180deg,var(--vio2),transparent);transition:height .6s var(--ease)}
+.fact:hover .txt::before{height:calc(100% - 6px)}
+
+/* preuve : scène sombre, lumière volumétrique */
+.dark{background:var(--noir2)}
+.dark::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 80% at 72% 46%,rgba(91,33,182,.34),rgba(11,11,18,0) 62%)}
+.dark .sec-head .n,.dark .sec-head .micro{color:var(--vio2)}
+.cols{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 26%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 26%,#000 70%,transparent)}
+.cols i{position:absolute;bottom:-14%;width:15%;height:118%;background:linear-gradient(180deg,rgba(167,139,250,0) 0%,rgba(124,58,237,.20) 46%,rgba(167,139,250,.06) 100%);filter:blur(52px);transform-origin:bottom center;animation:colrise 13s var(--ease) infinite alternate}
+@keyframes colrise{from{opacity:.3;transform:scaleY(.7) skewX(-4deg)}to{opacity:.8;transform:scaleY(1) skewX(3deg)}}
+.stagewrap{margin-top:48px;position:relative;z-index:2}
+.preuve{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+.steps>div{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--hair)}
+.steps>div:last-child{border-bottom:1px solid var(--hair)}
+.steps .n{font-family:var(--sans);font-weight:600;font-size:20px;color:var(--vio2)}
+.steps h3{font-size:20px;color:var(--text);letter-spacing:-.02em}
+.steps p{font-size:13.5px;color:var(--gris);margin-top:6px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{font-size:11px;letter-spacing:.08em;padding:6px 14px;border-radius:999px;border:1px solid var(--hair-v);color:var(--vio2)}
+.stage{position:relative;border:1px solid var(--hair);border-radius:20px;background:linear-gradient(180deg,rgba(18,18,28,.72),rgba(5,5,7,.5));padding:14px 16px 0;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(72% 62% at 68% 44%,rgba(124,58,237,.20),transparent 70%)}
+#perim{width:100%;height:auto;display:block;position:relative}
+#perim text{font-family:var(--sans);font-weight:600;letter-spacing:.08em}
+#perim .eq rect{transform-box:fill-box;transform-origin:center bottom;animation:eq 1.15s var(--ease) infinite alternate}
+@keyframes eq{from{transform:scaleY(.26)}to{transform:scaleY(1)}}
+#perim .led{animation:corepulse 2.6s var(--ease) infinite}
+@keyframes corepulse{0%,100%{opacity:.4}50%{opacity:1}}
+.stagebar{position:relative;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 2px 18px;margin-top:4px;border-top:1px solid var(--hair)}
+.stagebar .read{font-size:12.5px;letter-spacing:.04em;color:var(--gris)}
+.stagebar .read b{color:var(--vio1);font-weight:600}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--hair)}
+.legend span{display:inline-flex;align-items:center;gap:9px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris2)}
+.legend i{width:14px;height:2px;border-radius:2px;display:inline-block}
+.legend .k1{background:var(--vio3)}
+.legend .k2{background:var(--vio1);box-shadow:0 0 8px var(--vio2)}
+.legend .k3{width:8px;height:8px;border-radius:50%;background:transparent;border:1px solid var(--vio2)}
+
+/* marques de modèles */
+.heroright{position:relative}
+.brands{margin-top:26px;padding-top:20px;border-top:1px solid var(--hair)}
+.brandbox{position:absolute;left:0;top:250px;width:min(330px,calc(100% - 200px));display:flex;flex-direction:column;gap:10px}
+.brandbox .cap{font-family:var(--micro);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris2)}
+.brandbox .row{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.brand{display:inline-flex;align-items:center;gap:11px;line-height:1.2;padding:6px 14px 6px 11px;border:1px solid var(--hair);border-radius:999px;background:rgba(18,18,28,.6);transition:border-color .4s var(--ease),transform .4s var(--ease),background .4s var(--ease)}
+.brand:hover{border-color:var(--hair-v);transform:translateY(-3px);background:rgba(124,58,237,.10)}
+.brand svg{width:19px;height:19px;fill:var(--vio1);flex:0 0 auto}
+.brand b{font-size:13.5px;font-weight:600;color:var(--text);letter-spacing:-.01em}
+.brand i{font-style:normal;font-size:11px;color:var(--gris2);letter-spacing:.03em}
+.brands .note{font-size:12px;color:var(--gris2);margin-top:14px;max-width:62ch;line-height:1.6}
+
+/* matrice modèles / configuration */
+.mtx{margin-top:10px;border-top:1px solid var(--hair)}
+.mtx .r{display:grid;grid-template-columns:1.5fr 1.05fr .9fr .8fr .9fr 1.15fr;border-bottom:1px solid var(--hair);transition:background .4s var(--ease)}
+.mtx .r:hover{background:rgba(124,58,237,.07)}
+.mtx .r>div{padding:14px 14px 14px 0;font-size:12.5px;color:var(--gris)}
+.mtx .r>div+div{padding-left:14px;border-left:1px solid var(--hair)}
+.mtx .r.h>div{font-family:var(--micro);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris2);padding-top:12px;padding-bottom:12px}
+.mtx .r b{color:var(--text);font-weight:600;display:block;font-size:13px}
+.mtx .r .sub{font-size:10.5px;color:var(--gris2);letter-spacing:.02em}
+.mtx .r .num{color:var(--vio1);font-weight:600;white-space:nowrap}
+.mtx .r.out>div{color:var(--gris2)}
+.mtx .r.out b{color:var(--gris)}
+.mtx .r.out .num{color:var(--gris2)}
+.mtxnote{font-size:11.5px;color:var(--gris2);line-height:1.7;margin-top:16px;max-width:88ch}
+.mtxnote b{color:var(--gris);font-weight:600}
+
+/* comparatif */
+.table{margin-top:44px;border-top:1px solid var(--hair)}
+.trow{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-bottom:1px solid var(--hair);transition:background .4s var(--ease)}
+.trow:hover{background:rgba(124,58,237,.06)}
+.trow>div{padding:20px 26px 20px 0;font-size:13.5px}
+.trow>div+div{border-left:1px solid var(--hair);padding-left:26px}
+.trow.head>div{font-family:var(--micro);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);padding-top:16px;padding-bottom:16px}
+.trow.head .ours{color:var(--vio2)}
+.trow .crit{font-weight:600;font-size:13px}
+.trow .cloud{color:var(--gris)}
+.trow .ours{color:var(--text);font-weight:500}
+.tnote{font-size:12px;color:var(--gris2);margin-top:16px}
+
+/* métiers : accordéon interactif */
+.metiers{display:grid;grid-template-columns:1.25fr .75fr;gap:64px;margin-top:44px;align-items:start}
+.mrow{border-top:1px solid var(--hair);cursor:pointer;position:relative}
+.mrow::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(124,58,237,.12),transparent 62%);opacity:0;transition:opacity .45s var(--ease);pointer-events:none}
+.mrow:hover::after{opacity:1}
+.mrow:last-child{border-bottom:1px solid var(--hair)}
+.mrow .top{display:grid;grid-template-columns:52px 1fr 32px;gap:20px;padding:22px 0;align-items:center}
+.mrow .n{font-family:var(--sans);font-weight:600;font-size:20px;color:var(--vio3)}
+.mrow h3{font-size:19px;letter-spacing:-.02em;transition:color .4s var(--ease)}
+.mrow:hover h3{color:var(--vio1)}
+.mrow .pm{width:26px;height:26px;border:1px solid var(--hair-v);border-radius:999px;position:relative;transition:transform .5s var(--ease),background .4s var(--ease)}
+.mrow .pm::before,.mrow .pm::after{content:"";position:absolute;left:50%;top:50%;background:var(--vio2);transform:translate(-50%,-50%)}
+.mrow .pm::before{width:10px;height:1.5px}
+.mrow .pm::after{width:1.5px;height:10px;transition:opacity .4s var(--ease)}
+.mrow.open .pm{transform:rotate(180deg);background:rgba(124,58,237,.2)}
+.mrow.open .pm::after{opacity:0}
+.mrow .body{max-height:0;overflow:hidden;transition:max-height .6s var(--ease)}
+.mrow .body p{font-size:13.5px;color:var(--gris);padding:0 0 22px 72px}
+.critere{position:sticky;top:96px;border:1px solid var(--hair-v);background:rgba(11,11,18,.7);padding:28px;border-radius:4px}
+.critere .micro{color:var(--vio2)}
+.critere h3{font-size:24px;margin:14px 0 10px;letter-spacing:-.02em}
+.critere p{font-size:13.5px;color:var(--gris)}
+.critere ul{list-style:none;margin-top:18px}
+.critere li{font-size:12px;letter-spacing:.06em;padding:8px 0;border-top:1px solid var(--hair);color:var(--gris)}
+.critere li::before{content:"✦ ";color:var(--vio2)}
+
+/* quatre couches sticky */
+.couches{display:grid;grid-template-columns:.36fr .64fr;gap:64px;margin-top:48px;align-items:start}
+.tabs{position:sticky;top:110px}
+.tabs a{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em;text-decoration:none;color:var(--gris2);padding:15px 0;border-top:1px solid var(--hair);transition:color .4s var(--ease)}
+.tabs a:last-child{border-bottom:1px solid var(--hair)}
+.tabs a.on{color:var(--text)}
+.tabs a.on::before{content:"✦ ";color:var(--vio2)}
+.tabs .hint{font-size:12px;color:var(--gris2);margin-top:16px}
+.panel{padding:8px 0 72px}
+.panel:last-child{padding-bottom:8px}
+.panel .phead{font-family:var(--micro);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--vio2);padding-bottom:14px;border-bottom:1px solid var(--hair);margin-bottom:26px}
+.souv{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--hair)}
+.souv>div{padding:26px 30px 26px 0}
+.souv>div+div{border-left:1px solid var(--hair);padding-left:30px}
+.souv .micro{color:var(--vio2)}
+.souv h3{font-size:28px;margin:12px 0 10px;letter-spacing:-.02em}
+.souv p{font-size:13.5px;color:var(--gris)}
+.souv ul{list-style:none;margin-top:16px}
+.souv li{font-size:12.5px;padding:8px 0;border-top:1px solid var(--hair);color:var(--gris)}
+.souv li b{color:var(--text);font-weight:600}
+.pipe{border:1px solid var(--hair-v);background:rgba(11,11,18,.7);padding:24px;border-radius:4px}
+.pipe .step{display:none}
+.pipe .step.on{display:block}
+.pipe .row{height:9px;border-radius:4px;background:rgba(255,255,255,.10);margin:8px 0}
+.pipe .row.w60{width:60%}.pipe .row.w80{width:80%}.pipe .row.w40{width:40%}
+.pipe .doc{border:1px solid var(--hair);padding:14px;margin-top:12px}
+.pipe .src{font-size:11px;color:var(--gris);margin-top:10px}
+.pipe .prog{height:3px;background:rgba(255,255,255,.10);margin-top:18px;overflow:hidden}
+.pipe .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vio5),var(--vio1));transition:width 2.2s linear}
+.pack{padding:26px 0;border-top:1px solid var(--hair)}
+.pack:first-of-type{border-top:0}
+.pack .micro{color:var(--vio2)}
+.pack h3{font-size:26px;margin:10px 0 2px;letter-spacing:-.02em}
+.pack .cap{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris2)}
+.pack p{font-size:13.5px;color:var(--gris);margin-top:12px;max-width:56ch}
+.pack ul{list-style:none;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.pack li{font-size:12px;padding:6px 12px;border:1px solid var(--hair);border-radius:999px;color:var(--gris)}
+.pack li b{color:var(--text);font-weight:600}
+.ops>div{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--hair)}
+.ops>div:last-child{border-bottom:1px solid var(--hair)}
+.ops .n{font-family:var(--sans);font-weight:600;font-size:20px;color:var(--vio3)}
+.ops h3{font-size:19px;letter-spacing:-.02em}
+.ops p{font-size:13.5px;color:var(--gris);margin-top:4px}
+
+/* ===== structure : rail continu, chapitres, bandeau manifeste ===== */
+.rail{position:fixed;top:0;bottom:0;left:max(10px,calc(50% - 600px + 6px));width:1px;background:var(--hair);z-index:3;pointer-events:none}
+.rail i{position:absolute;top:0;left:0;width:100%;height:0;background:linear-gradient(180deg,var(--vio5),var(--vio3),var(--vio1));box-shadow:0 0 10px rgba(139,92,246,.6)}
+.rail b{position:absolute;left:-3.5px;width:8px;height:8px;border-radius:50%;background:var(--noir);border:1px solid var(--hair-v);transform:translateY(-50%);transition:background .5s var(--ease),border-color .5s var(--ease),box-shadow .5s var(--ease)}
+.rail b.on{background:var(--vio2);border-color:var(--vio1);box-shadow:0 0 12px rgba(167,139,250,.9)}
+.statement{padding:156px 0;position:relative;z-index:2;overflow:hidden;background:linear-gradient(180deg,var(--noir),#0A0714 46%,var(--noir))}
+.statement::before{content:"";position:absolute;left:50%;top:50%;width:130%;height:340px;transform:translate(-50%,-50%);background:radial-gradient(60% 50% at 50% 50%,rgba(91,33,182,.30),transparent 70%);filter:blur(30px);pointer-events:none}
+.statement .big{position:relative;font-size:clamp(27px,4.1vw,54px);font-weight:600;letter-spacing:-.03em;line-height:1.18;max-width:22ch}
+.statement .big .w{color:#3A3A46;transition:color .45s var(--ease)}
+.statement .big .w.lit{color:var(--text)}
+.statement .big .w.hi.lit{color:var(--vio1)}
+.statement .sig{position:relative;margin-top:34px;display:flex;align-items:center;gap:14px;color:var(--gris2)}
+.statement .sig::before{content:"";width:44px;height:1px;background:var(--hair-v)}
+
+/* cartes spotlight (packs, critère, pipeline) */
+.spot{position:relative;isolation:isolate}
+.spot::before{content:"";position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;border-radius:inherit;transition:opacity .5s var(--ease);background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(139,92,246,.20),transparent 64%)}
+.spot:hover::before{opacity:1}
+.spot>*{position:relative;z-index:1}
+.card{border:1px solid var(--hair);border-radius:16px;background:linear-gradient(180deg,rgba(18,18,28,.92),rgba(11,11,18,.72));padding:30px 28px 28px;transition:transform .6s var(--ease),border-color .5s var(--ease),box-shadow .6s var(--ease)}
+.card:hover{transform:translateY(-6px);border-color:var(--hair-v);box-shadow:0 28px 70px -34px rgba(124,58,237,.85)}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px;align-items:start}
+.packs .card.feat{border-color:var(--hair-v);background:linear-gradient(180deg,rgba(42,16,101,.5),rgba(11,11,18,.86))}
+.packs .card h3{font-size:30px;margin:12px 0 4px;letter-spacing:-.03em}
+.packs .card .cap{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--vio2)}
+.packs .card p{font-size:13.5px;color:var(--gris);margin-top:14px}
+.packs .card ul{list-style:none;margin-top:20px}
+.packs .card li{font-size:12.5px;color:var(--gris);padding:9px 0;border-top:1px solid var(--hair)}
+.packs .card li b{color:var(--text);font-weight:600}
+.packs .card .micro{color:var(--vio2)}
+
+/* lignes de titre masquées */
+.lm{display:block;overflow:hidden}
+.lm>span{display:block;will-change:transform}
+
+/* timelines : les étapes reliées, plus des blocs posés */
+.steps,.ops,.install .steps2{position:relative}
+.steps::before,.ops::before,.install .steps2::before{content:"";position:absolute;left:25px;top:34px;bottom:34px;width:1px;background:linear-gradient(180deg,var(--hair-v),var(--hair))}
+.steps>div,.ops>div,.install .steps2>div{border-top:0;padding:16px 0}
+.steps>div:last-child,.ops>div:last-child,.install .steps2>div:last-child{border-bottom:0}
+.steps .n,.ops .n,.install .steps2 .n{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--noir2);border:1px solid var(--hair-v);font-size:15px;position:relative;z-index:1;transition:border-color .5s var(--ease),box-shadow .5s var(--ease),color .5s var(--ease)}
+.steps>div:hover .n,.ops>div:hover .n,.install .steps2>div:hover .n{border-color:var(--vio2);box-shadow:0 0 22px rgba(124,58,237,.45);color:var(--vio1)}
+.steps>div>div,.ops>div>div,.install .steps2>div>div{padding-top:12px}
+
+/* comparatif : colonne Soveryn en panneau continu */
+.table{position:relative}
+.table .panelbg{position:absolute;top:0;bottom:0;left:67.7419%;width:32.2581%;border:1px solid var(--hair-v);border-radius:16px;background:linear-gradient(180deg,rgba(124,58,237,.16),rgba(124,58,237,.05));pointer-events:none;z-index:0}
+.trow{position:relative;z-index:1;border-bottom:1px solid rgba(255,255,255,.06)}
+.trow:last-child{border-bottom:0}
+.trow>div+div{border-left:0}
+.trow::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(124,58,237,.10),transparent 70%);opacity:0;transition:opacity .45s var(--ease);pointer-events:none}
+.trow:hover::after{opacity:1}
+.trow.head{border-bottom:1px solid var(--hair)}
+
+/* curseur suiveur */
+.cursor{position:fixed;top:0;left:0;width:24px;height:24px;border:1px solid rgba(167,139,250,.65);border-radius:50%;z-index:70;pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:width .4s var(--ease),height .4s var(--ease),background .4s var(--ease),opacity .4s var(--ease)}
+.cursor.on{opacity:1}
+.cursor.big{width:54px;height:54px;background:rgba(124,58,237,.14);border-color:rgba(196,181,253,.9)}
+@media(hover:none),(max-width:960px){.cursor{display:none}}
+
+/* installation + contact */
+.install{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.install .steps2>div{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--hair)}
+.install .steps2>div:last-child{border-bottom:1px solid var(--hair)}
+.install .steps2 .n{font-family:var(--sans);font-weight:600;font-size:20px;color:var(--vio3)}
+.install .steps2 h3{font-size:19px;letter-spacing:-.02em}
+.install .steps2 p{font-size:13.5px;color:var(--gris);margin-top:4px}
+form{margin-top:8px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gris);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;font-family:var(--sans);font-size:14px;color:var(--text);background:rgba(11,11,18,.7);border:1px solid var(--hair);border-radius:8px;padding:12px 14px;transition:border-color .4s var(--ease),box-shadow .4s var(--ease)}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--vio3);box-shadow:0 0 0 3px rgba(124,58,237,.18)}
+.field .err{display:none;font-size:12px;color:#F87171;margin-top:6px}
+.field.bad input,.field.bad textarea{border-color:#F87171}
+.field.bad .err{display:block}
+.formnote{font-size:12px;color:var(--gris2);margin-top:14px}
+.done{display:none;border:1px solid var(--hair-v);background:rgba(11,11,18,.7);padding:26px;border-radius:4px}
+.done.on{display:block}
+.done h3{font-size:24px;margin-bottom:8px;letter-spacing:-.02em}
+.done p{font-size:13.5px;color:var(--gris)}
+.done .acts{margin-top:20px}
+footer{padding:56px 0 64px;background:var(--noir2);color:var(--gris);position:relative;z-index:2;border-top:1px solid var(--hair)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer img{height:26px}
+footer p{font-size:12px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:50;background:var(--vio4);color:#fff;font-size:13px;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .4s var(--ease),transform .4s var(--ease);box-shadow:0 0 30px rgba(124,58,237,.5)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{transform:none;transition:opacity .2s ease}
+  .sheet a{transform:none;transition:opacity .2s ease}
+  .ticker .track,.beam,.emit .cone,.cols i,#perim .front,#perim .pulse{animation:none}
+  .statement .big .w{color:var(--text)}
+  .cursor{display:none}
+  .emit .pix i{transition:opacity .2s ease;transform:none}
+  *{transition-duration:.01ms !important}
+}
+@media(max-width:960px){
+  .wrap{padding:0 22px}
+  .gridlines{display:none}
+  section{padding:84px 0}
+  .nav{padding:14px 22px;gap:14px}
+  .nav .cta{font-size:11.5px;padding:9px 14px}
+  .nav.scrolled{padding:10px 22px}
+  .nav .links{display:none}
+  .nav .burger{display:block;flex:0 0 auto}
+  .nav .lang{display:none}
+  .sheet .lang{display:flex;margin-top:30px;align-self:flex-start}
+  .nav img{height:24px}
+  .hero{padding-top:128px}
+  .hero .grid{grid-template-columns:1fr;gap:40px;padding-bottom:52px}
+  .emit{height:300px}
+  .emit .cone{left:90px;width:340px;height:240px}
+  .emit .pix{width:120px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div{padding:20px 18px 20px 0}
+  .stats div+div{padding-left:18px}
+  .stats div:nth-child(3){border-left:0;padding-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid var(--hair)}
+  .rail{display:none}
+  .fact{grid-template-columns:58px 1fr;gap:18px;padding:28px 0}
+  .fact:nth-child(2),.fact:nth-child(3){margin-left:0}
+  .fact .n{font-size:40px}
+  .fact h3{font-size:21px}
+  .statement{padding:96px 0}
+  .packs{grid-template-columns:1fr;gap:16px}
+  .table .panelbg{display:none}
+  .steps::before,.ops::before,.install .steps2::before{left:21px}
+  .steps .n,.ops .n,.install .steps2 .n{width:44px;height:44px;font-size:13px}
+  .steps>div,.ops>div,.install .steps2>div{grid-template-columns:44px 1fr;gap:16px}
+  .preuve,.metiers,.install,.couches{grid-template-columns:1fr;gap:40px}
+  .stage{padding:10px 10px 0}
+  #perim text{font-size:17px}
+  #perim .tiny{font-size:13px}
+  .brandbox{position:static;width:auto;display:block;margin-top:26px}
+  .brandbox .row{flex-direction:row;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .brand{padding:8px 13px 8px 11px;gap:9px}
+  .brand svg{width:17px;height:17px}
+  .brand b{font-size:12.5px}
+  .brand i{font-size:10px}
+  .mtx{border-top:0}
+  .mtx .r{grid-template-columns:1fr 1fr;gap:0 14px;padding:14px 0}
+  .mtx .r.h{display:none}
+  .mtx .r>div{padding:5px 0;font-size:12px}
+  .mtx .r>div+div{border-left:0;padding-left:0}
+  .mtx .r>div:first-child{grid-column:1/-1;padding-bottom:8px}
+  .mtx .r>div[data-k]::before{content:attr(data-k) " · ";color:var(--gris2)}
+  .mtx .r>div:nth-child(6){grid-column:1/-1;color:var(--vio2)}
+  .tabs{position:static}
+  .critere{position:static}
+  .trow{grid-template-columns:1fr}
+  .trow>div{padding:12px 0}
+  .trow>div+div{border-left:0;padding-left:0}
+  .trow.head{display:none}
+  .trow .cloud::before{content:"Cloud · ";font-family:var(--micro);font-size:8.5px;letter-spacing:.18em;color:var(--gris2)}
+  .trow .ours::before{content:"Soveryn · ";font-family:var(--micro);font-size:8.5px;letter-spacing:.18em;color:var(--vio2)}
+  .trow .crit{padding-top:18px}
+  .souv{grid-template-columns:1fr}
+  .souv>div{padding:24px 0}
+  .souv>div+div{border-left:0;border-top:1px solid var(--hair);padding-left:0}
+  .panel{padding-bottom:48px}
+  .mrow .body p{padding-left:0}
+}
+</style>
+<link href="https://soveryn.com/" hreflang="fr" rel="alternate"/><link href="https://soveryn.com/en/" hreflang="en" rel="alternate"/><link href="https://soveryn.com/zh/" hreflang="zh-Hant-HK" rel="alternate"/><link href="https://soveryn.com/" hreflang="x-default" rel="alternate"/><style>:root{--sans:"Archivo","PingFang HK","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;--micro:"Syncopate","PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif}h1,h2,h3,.sheet a,.fact h3,.steps h3{letter-spacing:0}.micro,.cap,.phead,.lang a,.mtx .r.h>div{letter-spacing:.08em}h1{font-size:clamp(28px,3.4vw,46px);line-height:1.32}h2{line-height:1.32}.statement .big{line-height:1.5}.mtx .r{grid-template-columns:1.4fr 1.2fr .9fr .8fr .95fr 1.05fr}.mtx .r>div:nth-child(2){white-space:nowrap}</style></head>
+<body>
+<div aria-hidden="true" class="beam"></div>
+<div aria-hidden="true" class="gridlines"><span></span><span></span><span></span><span></span></div>
+<div aria-hidden="true" class="progress" id="progress"></div>
+<div aria-hidden="true" class="rail" id="rail"><i id="railfill"></i></div>
+<div aria-hidden="true" class="cursor" id="cursor"></div>
+<nav class="nav" id="nav">
+<a aria-label="Soveryn，主頁" href="#top"><img alt="Soveryn" src="../assets/logo-horizontal-white.svg"/></a>
+<div class="links" id="links">
+<a href="#constat">問題所在</a>
+<a href="#preuve">現場驗證</a>
+<a href="#comparatif">對比</a>
+<a href="#metiers">行業</a>
+<a href="#packs">方案</a>
+<a href="#faq">常見問題</a>
+<span class="ind" id="ind"></span>
+</div>
+<div class="lang" id="lang">
+<a class="" data-l="fr" href="../" hreflang="fr">FR</a>
+<a class="" data-l="en" href="../en/" hreflang="en">EN</a>
+<a class="on" data-l="zh" href="../zh/" hreflang="zh-Hant-HK">繁</a>
+</div>
+<a class="cta" href="#contact">20 分鐘評估</a>
+<button aria-expanded="false" aria-label="開啟選單" class="burger" id="burger"><span></span><span></span></button>
+</nav>
+<div class="sheet" id="sheet">
+<a href="#constat"><i>01</i>問題所在</a>
+<a href="#preuve"><i>02</i>現場驗證</a>
+<a href="#comparatif"><i>03</i>對比</a>
+<a href="#metiers"><i>04</i>行業</a>
+<a href="#packs"><i>05</i>方案</a>
+<a href="#faq"><i>06</i>常見問題</a>
+<a href="#contact"><i>07</i>20 分鐘評估</a>
+<div class="lang">
+<a class="" data-l="fr" href="../" hreflang="fr">FR</a>
+<a class="" data-l="en" href="../en/" hreflang="en">EN</a>
+<a class="on" data-l="zh" href="../zh/" hreflang="zh-Hant-HK">繁</a>
+</div>
+</div>
+<header class="hero" id="top">
+<div class="wrap">
+<div class="grid">
+<div>
+<div class="micro kick reveal">主權 AI · 法國及香港</div>
+<h1>
+<span class="line"><span class="in">本地主權 AI，</span></span>
+<span class="line"><span class="in">裝在你自己的辦公室。</span></span>
+<span class="line"><span class="in"><em>不上雲端。</em></span></span>
+</h1>
+<p class="lede reveal">Soveryn 把一套本地、主權的人工智能，裝在你辦公地方的一台主機上。撰寫、分析、自動化日常流程，合約、圖紙、客戶檔案全部留在自己手上，不經外地伺服器。</p>
+<div class="acts reveal">
+<a class="pill" href="#contact">預約離線示範 <span class="ic">→</span></a>
+<a class="ghost" href="#comparatif">與雲端比較</a>
+</div>
+</div>
+<div class="heroright">
+<div aria-hidden="true" class="emit reveal">
+<div class="cone"></div>
+<div class="node"><span class="plus">✦</span> Soveryn <span class="bar"></span></div>
+<div class="word">主權 AI</div>
+<div class="pix" id="pixhero"></div>
+</div>
+<div class="brandbox reveal">
+<div class="cap">開放權重模型 · 本地部署</div>
+<div class="row">
+<span class="brand"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M17.143 3.429v3.428h-3.429v3.429h-3.428V6.857H6.857V3.43H3.43v13.714H0v3.428h10.286v-3.428H6.857v-3.429h3.429v3.429h3.429v-3.429h3.428v3.429h-3.428v3.428H24v-3.428h-3.43V3.429z"></path></svg><b>Mistral</b><i>Mistral AI · 法國</i></span>
+<span class="brand"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M23.919 14.545 20.817 9.17l1.47-2.544a.56.56 0 0 0 0-.566l-1.633-2.83a.57.57 0 0 0-.49-.283h-6.207L12.487.402a.57.57 0 0 0-.49-.284H8.732a.56.56 0 0 0-.49.284L5.139 5.775h-2.94a.56.56 0 0 0-.49.284L.077 8.887a.56.56 0 0 0 0 .567L3.18 14.83l-1.47 2.545a.56.56 0 0 0 0 .566l1.634 2.83a.57.57 0 0 0 .49.283h6.205l1.47 2.545a.57.57 0 0 0 .49.284h3.266a.57.57 0 0 0 .49-.284l3.104-5.375h2.94a.57.57 0 0 0 .49-.283l1.634-2.828a.55.55 0 0 0-.004-.568M8.733.686l1.634 2.828-1.634 2.828H21.8L20.164 9.17H7.425L5.63 6.06Zm1.306 19.801-6.205-.002 1.634-2.83h3.265L2.201 6.344h3.267q3.182 5.517 6.367 11.032zm10.124-5.66L18.53 12l-6.532 11.315-1.634-2.83c2.129-3.673 4.25-7.351 6.373-11.028h3.592l3.102 5.374z"></path></svg><b>Qwen</b><i>阿里巴巴 · 中國</i></span>
+<span class="brand"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"></path></svg><b>Llama</b><i>Meta · 美國</i></span>
+<span class="brand"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"></path></svg><b>Gemma</b><i>Google · 美國</i></span>
+</div>
+</div>
+<div class="brands reveal">
+<p class="note">開放權重模型下載一次，之後就在你的機器上跑，這就是本地部署（on-premise）的 AI。開發商拿不到任何資料：沒有查詢、沒有遙測、沒有回傳。開發商在哪個國家，是審查時要問的問題，不是執行時的風險。</p>
+</div>
+</div>
+</div>
+<div class="stats reveal">
+<div><b data-count="0">0</b><span>人頭授權</span></div>
+<div><b data-count="100" data-suffix="%">100%</b><span>留在你辦公室內</span></div>
+<div><b>半日</b><span>安裝＋培訓</span></div>
+<div><b data-count="20" data-suffix=" 分鐘">20 分鐘</b><span>免費評估</span></div>
+</div>
+</div>
+<div aria-hidden="true" class="ticker"><div class="track" id="track"></div></div>
+</header>
+<section id="constat">
+<div class="wrap">
+<div class="sec-head reveal"><span class="n">01</span><span class="micro">問題所在</span></div>
+<h2 class="reveal">敏感又機密的資料，本來就不應該<em>放在別人的伺服器。</em></h2>
+<p class="lede reveal" style="margin-top:18px">每一次丟上雲端的提問，都把合約、工業圖紙、財務資料或客戶檔案送到別人的基礎設施。而按人頭計的月費，年復一年把 IT 預算越推越高。</p>
+<div class="facts">
+<div class="fact reveal"><span class="n">01</span><div class="txt"><h3>主權，可以當場驗證</h3><p>所有東西都在你辦公室內運行。網線拔掉，機器照樣運作。這不是承諾，是我們在你面前做的一次測試。</p></div></div>
+<div class="fact reveal"><span class="n">02</span><div class="txt"><h3>不做人頭授權</h3><p>硬件一次買斷。沒有逐個員工的月費，沒有按人頭收一世的租。機器是你的。</p></div></div>
+<div class="fact reveal"><span class="n">03</span><div class="txt"><h3>開放權重模型，可審查</h3><p>Mistral、Qwen、Llama、Gemma：我們裝的是塞得進你記憶體、又講你語言的那一條血統。不是市場上最大的模型，而是在你辦公室跑得動的那個，開放權重，與外網隔絕。</p></div></div>
+</div>
+</div>
+</section>
+<section class="dark" id="preuve">
+<div aria-hidden="true" class="cols"><i style="left:4%;animation-delay:0s"></i><i style="left:30%;animation-delay:2.4s"></i><i style="left:58%;animation-delay:1.1s"></i><i style="left:82%;animation-delay:3.3s"></i></div>
+<div class="wrap">
+<div class="sec-head reveal"><span class="n">02</span><span class="micro">現場驗證</span></div>
+<h2 class="reveal">唯一可以拔掉網線，<em>當場驗證安全的 AI。</em></h2>
+<p class="lede reveal" style="margin-top:18px">上門評估時，我們當着你團隊的面，把主機的網線實體拔除，然後才開始分析你的文件。這是唯一能證明 AI 真正離網隔離、而不只是裝在你處所的方法。不是營銷說法，是即時的技術驗證。</p>
+<div class="stagewrap" id="stagewrap">
+<div class="preuve">
+<div>
+<div class="steps">
+<div class="reveal"><span class="n">01</span><div><h3>網線拔除</h3><p>當着你團隊的面，網絡已斷。任何對外連線都不可能發生。</p></div></div>
+<div class="reveal"><span class="n">02</span><div><h3>文件送入</h3><p>對方陳述書的掃描本、一套帳目、一份規格書。是你真實的檔案，不是玩具示範。</p></div></div>
+<div class="reveal"><span class="n">03</span><div><h3>成品交出</h3><p>一份 .docx 摘要報告，逐頁標明出處。是做完的工作，不是一段對話。</p></div></div>
+</div>
+<div class="chips reveal"><span class="chip">Mistral · 法國</span><span class="chip">Qwen · 中國</span><span class="chip">Llama · Meta</span><span class="chip">Gemma · Google</span><span class="chip">0 次對外連線</span></div>
+</div>
+<div class="reveal">
+<div class="stage">
+<svg aria-label="示意圖：網線穿過主權範圍，接駁外部雲端。拔除後，範圍封閉，本地 AI 繼續運作。" id="perim" role="img" viewbox="0 100 620 284"></svg>
+<div class="stagebar">
+<button aria-pressed="false" class="pill" id="cable" type="button">拔掉網線 <span class="ic">⏻</span></button>
+<span class="read" id="cablelab"><b>26 appels sortants</b> · données exposées</span>
+</div>
+</div>
+<div class="legend">
+<span><i class="k1"></i>主權範圍</span>
+<span><i class="k2"></i>外傳資料</span>
+<span><i class="k3"></i>外部服務</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="statement" id="manifeste">
+<div class="wrap">
+<p class="big" id="manifeste-txt">一台不能<span class="hi">斷網</span>的 AI，不算私有 AI，只是一台承諾很多的 AI。</p>
+<div class="sig micro">拔網線測試，當着你團隊面前做</div>
+</div>
+</section>
+<section id="comparatif">
+<div class="wrap">
+<div class="sec-head reveal"><span class="n">03</span><span class="micro">財務總監對比表</span></div>
+<h2 class="reveal">本地主權 AI <em>對決雲端月費。</em></h2>
+<p class="lede reveal" style="margin-top:18px">這是我們攤在財務總監、資訊科技總監和管理層面前的一張表。五個準則，不是一段說辭。</p>
+<div class="table reveal" id="table">
+<div aria-hidden="true" class="panelbg"></div>
+<div class="trow head"><div>準則</div><div>雲端授權（Copilot、ChatGPT…）</div><div class="ours">主權 AI 主機</div></div>
+<div class="trow"><div class="crit">你的資料去了哪裏？</div><div class="cloud">外部伺服器，美國或中國</div><div class="ours">100% 留在你辦公室內</div></div>
+<div class="trow"><div class="crit">離線運作</div><div class="cloud">不可能，必須連網</div><div class="ours">可以，完全斷網一樣運作</div></div>
+<div class="trow"><div class="crit">收費模式</div><div class="cloud">逐個員工月費，交到一世</div><div class="ours">一次買斷，可作資產折舊</div></div>
+<div class="trow"><div class="crit">按你的檔案度身設定</div><div class="cloud">有限，或者難以做得安全</div><div class="ours">直接接駁你的內部檔案</div></div>
+<div class="trow"><div class="crit">法規合規</div><div class="cloud">GDPR、Cloud Act 風險，保密權失守</div><div class="ours">由設計開始合規，GDPR 與《私隱條例》</div></div>
+</div>
+<p class="tnote reveal">用 Copilot，你逐個員工交一世租，資料又經微軟雲端。用這台主機，AI 是你擁有的資產：之後怎樣用都不再收費，加多少人頭都一樣。</p>
+</div>
+</section>
+<section id="metiers">
+<div class="wrap">
+<div class="sec-head reveal"><span class="n">04</span><span class="micro">敏感行業</span></div>
+<h2 class="reveal">把執行工作交出去，<em>專業判斷留給自己。</em></h2>
+<div class="metiers">
+<div id="mrows">
+<div class="mrow reveal"><div class="top"><span class="n">01</span><h3>法律及顧問</h3><span class="pm"></span></div><div class="body"><p>律師、公證人、審計。撰寫文書、整理對方證據，法律專業保密權由架構本身保障。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">02</span><h3>會計及審計</h3><span class="pm"></span></div><div class="body"><p>幾百家中小企的帳目、糧單、稅務資料。對比逐人收費的授權，第一年已經回本。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">03</span><h3>工業、研發及工程</h3><span class="pm"></span></div><div class="body"><p>規格書、技術說明、專利與製造機密。當 ChatGPT 和 Copilot 被內部封鎖時，這是安全的替代方案。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">04</span><h3>金融、保險及家族辦公室</h3><span class="pm"></span></div><div class="body"><p>帳目、KYC/AML 合規、估值與併購檔案。任何輕微洩漏都已屬違法：在這裏，洩漏根本不可能。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">05</span><h3>醫療及化驗所</h3><span class="pm"></span></div><div class="body"><p>醫療報告、病人紀錄、臨床研究。離線運行，不必走繁重的外部託管審批程序。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">06</span><h3>國防、能源及分包商</h3><span class="pm"></span></div><div class="body"><p>機密文件在封閉迴路內流轉。合約中禁止資料離開指定範圍的條款，由架構本身滿足。</p></div></div>
+</div>
+<div class="critere spot reveal">
+<div class="micro">判斷準則</div>
+<h3>看的不是行業，是資料的敏感程度。</h3>
+<p>任何機構，只要資料敏感、機密、不能上雲端，就落在 Soveryn 的範圍之內。</p>
+<ul>
+<li>專業保密權及法律特權</li>
+<li>專利及製造機密</li>
+<li>病人紀錄及研究</li>
+<li>KYC/AML 及併購檔案</li>
+<li>稅務資料及薪酬</li>
+<li>機密合約及雲端條款</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="souverainete">
+<div class="wrap">
+<div class="sec-head reveal"><span class="n">05</span><span class="micro">四層控制</span></div>
+<h2 class="reveal">四條模型血統，<em>不押注單一供應商。</em></h2>
+<p class="lede reveal" style="margin-top:18px">主權是一層一層守住的：模型、你的資料、機器、日常運作。四層都由你話事。</p>
+<div class="couches">
+<div class="tabs reveal" id="tabs">
+<a class="on" href="#c-modeles">開放模型</a>
+<a href="#c-donnees">你的資料</a>
+<a href="#c-compute">你的算力</a>
+<a href="#c-operations">日常運作</a>
+<p class="hint">四層，同一條規矩：沒有任何東西離開你的範圍。</p>
+</div>
+<div>
+<div class="panel" id="c-modeles">
+<div class="phead">第一層 · 開放權重模型</div>
+<p class="reveal" style="font-size:14px;color:var(--gris);max-width:74ch">四條血統，四個開發商國家。重要的不是開發商掛哪面旗，而是模型在哪裏跑。以下是模型、最低記憶體，以及對應的機型。</p>
+<div class="mtx reveal">
+<div class="r h"><div>模型</div><div>開發商 · 國家</div><div>授權</div><div>Q4 權重</div><div>最低記憶體</div><div>機型</div></div>
+<div class="r"><div><b>Ministral 3 3B</b><span class="sub">邊緣裝置、分類</span></div><div data-k="開發商 · 國家">Mistral AI · 法國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">≈ 2 GB</div><div class="num" data-k="最低記憶體">8 GB</div><div data-k="機型">Compact</div></div>
+<div class="r"><div><b>Ministral 3 8B</b><span class="sub">日常撰寫</span></div><div data-k="開發商 · 國家">Mistral AI · 法國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">≈ 5 GB</div><div class="num" data-k="最低記憶體">16 GB</div><div data-k="機型">Compact</div></div>
+<div class="r"><div><b>Ministral 3 14B</b><span class="sub">推理、影像理解</span></div><div data-k="開發商 · 國家">Mistral AI · 法國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">≈ 9 GB</div><div class="num" data-k="最低記憶體">24 GB</div><div data-k="機型">Compact</div></div>
+<div class="r"><div><b>Mistral Small 3.2 24B</b><span class="sub">法文法律文書</span></div><div data-k="開發商 · 國家">Mistral AI · 法國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">≈ 16 GB</div><div class="num" data-k="最低記憶體">32 GB</div><div data-k="機型">Compact</div></div>
+<div class="r"><div><b>Qwen3 8B</b><span class="sub">中英雙語</span></div><div data-k="開發商 · 國家">阿里巴巴 · 中國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">5.2 GB</div><div class="num" data-k="最低記憶體">16 GB</div><div data-k="機型">Compact</div></div>
+<div class="r"><div><b>Qwen3 14B</b><span class="sub">雙語合約</span></div><div data-k="開發商 · 國家">阿里巴巴 · 中國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">9.3 GB</div><div class="num" data-k="最低記憶體">24 GB</div><div data-k="機型">Compact</div></div>
+<div class="r"><div><b>Qwen3 30B-A3B</b><span class="sub">MoE，啟動 3B</span></div><div data-k="開發商 · 國家">阿里巴巴 · 中國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">19 GB</div><div class="num" data-k="最低記憶體">48 GB</div><div data-k="機型">Compact 64 GB</div></div>
+<div class="r"><div><b>Qwen3 32B</b><span class="sub">稠密、跨境業務</span></div><div data-k="開發商 · 國家">阿里巴巴 · 中國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">20 GB</div><div class="num" data-k="最低記憶體">48 GB</div><div data-k="機型">Compact 64 GB</div></div>
+<div class="r"><div><b>Gemma 4 12B</b><span class="sub">多模態</span></div><div data-k="開發商 · 國家">Google · 美國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">6.7 GB</div><div class="num" data-k="最低記憶體">16 GB</div><div data-k="機型">Compact</div></div>
+<div class="r"><div><b>Gemma 4 31B</b><span class="sub">稠密、通用</span></div><div data-k="開發商 · 國家">Google · 美國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">17.5 GB</div><div class="num" data-k="最低記憶體">48 GB</div><div data-k="機型">Compact 64 GB</div></div>
+<div class="r"><div><b>Llama 4 Scout</b><span class="sub">109B MoE，啟動 17B</span></div><div data-k="開發商 · 國家">Meta · 美國</div><div data-k="授權">Llama 4 Community</div><div class="num" data-k="Q4 權重">≈ 62 GB</div><div class="num" data-k="最低記憶體">128 GB</div><div data-k="機型">Studio 128 GB</div></div>
+<div class="r out"><div><b>Mistral Small 4</b><span class="sub">119B MoE</span></div><div data-k="開發商 · 國家">Mistral AI · 法國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">≈ 111 GB</div><div class="num" data-k="最低記憶體">141 GB 以上</div><div data-k="機型">方案以外 · H200／B200</div></div>
+<div class="r out"><div><b>Qwen3 235B-A22B</b><span class="sub">MoE，啟動 22B</span></div><div data-k="開發商 · 國家">阿里巴巴 · 中國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">142 GB</div><div class="num" data-k="最低記憶體">192 GB 以上</div><div data-k="機型">方案以外 · 多 GPU 伺服器</div></div>
+</div>
+<p class="mtxnote reveal"><b>怎樣看這張表。</b>「Q4 權重」是模型量化至 4-bit 後的檔案大小。「最低記憶體」＝權重＋8,000 tokens 上下文＋系統，以 Apple Silicon 統一記憶體或同等 VRAM 計。超過 8,000 tokens，上下文會再吃記憶體：這是我們評估時第一個要算的數。<br/><b>資料來源。</b>Qwen3 大小取自 Ollama 公佈；Gemma 4 大小取自 Google 公佈（Q4_0，已含 20% 餘量）。標上 ≈ 的數字屬概算，落單前會在你的機器上核實。Ministral 3 與 Gemma 4 採用 Apache 2.0；Llama 4 仍沿用 Meta 社群授權，附帶其使用條款。</p>
+</div>
+<div class="panel" id="c-donnees">
+<div class="phead">第二層 · 你的資料</div>
+<div class="pipe spot reveal" id="pipe">
+<div class="step on"><span class="micro kick">步驟 1 · 本地掃描</span><div class="row w80"></div><div class="row w60"></div><div class="row w80"></div><div class="row w40"></div></div>
+<div class="step"><span class="micro kick">步驟 2 · 核實出處</span><div class="doc"><div class="row w60"></div><div class="row w80"></div><div class="row w40"></div></div><p class="src">每個答案都標明出處頁數，你的團隊可以自行核對。</p></div>
+<div class="step"><span class="micro kick">步驟 3 · 摘要報告 .docx</span><div class="doc"><div class="row w80"></div><div class="row w60"></div><div class="row w80"></div></div><p class="src">成品由這台機器產出。沒有任何文件經過雲端。</p></div>
+<div class="prog"><i id="pipeprog"></i></div>
+</div>
+</div>
+<div class="panel" id="c-compute">
+<div class="phead">第三層 · 你的算力</div>
+<div class="pipe spot reveal" style="padding:28px">
+<span class="micro kick">三款機型，同一條規矩</span>
+<p style="font-size:14px;color:var(--gris);margin-top:14px;max-width:52ch">由放在層架上的細機，到裝進你機櫃的機架工作站。機器是你的：沒有訂閱，不用一世租算力。</p>
+<div class="acts" style="margin-top:22px"><a class="pill light" href="#packs">查看三款方案 <span class="ic">→</span></a></div>
+</div>
+</div>
+<div class="panel" id="c-operations">
+<div class="phead">第四層 · 日常運作</div>
+<div class="ops">
+<div class="reveal"><span class="n">01</span><div><h3>半日完成培訓</h3><p>團隊用你真實的檔案上手，不用啃二百頁說明書。</p></div></div>
+<div class="reveal"><span class="n">02</span><div><h3>維護由我們負責</h3><p>模型更新與跟進由 Soveryn 負責，你不用動手。</p></div></div>
+<div class="reveal"><span class="n">03</span><div><h3>你的文件範本</h3><p>評估時一併設定：文書、備忘、摘要、信函。是做完的工作，不是一段對話。</p></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="packs">
+<div class="wrap">
+<div class="sec-head reveal"><span class="n">06</span><span class="micro">機型方案</span></div>
+<h2 class="reveal">三款機型，<em>一次付清，沒有月費。</em></h2>
+<p class="lede reveal" style="margin-top:18px">配置在評估時決定：用戶人數、文件量、工作語言。硬件屬於你。</p>
+<div class="packs">
+<div class="card spot reveal">
+<div class="micro">團隊方案</div>
+<h3>Compact</h3>
+<div class="cap">1 至 5 位用戶</div>
+<p>Apple Mac mini，Apple Silicon，64 GB 統一記憶體。寧靜，放在層架即可。適合法律部、財務部或中小企。</p>
+<ul><li><b>機型</b> · 小巧、寧靜</li><li><b>記憶體</b> · 64 GB 統一記憶體</li><li><b>儲存</b> · 512 GB 或 1 TB SSD</li><li><b>模型</b> · Ministral 3、Mistral Small 24B、Qwen3 32B、Gemma 4 31B</li></ul>
+</div>
+<div class="card spot feat reveal">
+<div class="micro">部門方案</div>
+<h3>Studio</h3>
+<div class="cap">5 至 20 位用戶</div>
+<p>Apple Mac Studio，128 GB 統一記憶體。頻寬翻倍：幾位同事可以同時查閱大型檔案。</p>
+<ul><li><b>機型</b> · 桌面工作站</li><li><b>記憶體</b> · 128 GB 統一記憶體</li><li><b>儲存</b> · 1 TB SSD</li><li><b>模型</b> · 以上全部，另加 Llama 4 Scout，或兩個模型同時運行</li></ul>
+</div>
+<div class="card spot reveal">
+<div class="micro">企業方案</div>
+<h3>Station</h3>
+<div class="cap">20 位用戶以上</div>
+<p>128 GB 機架工作站或專用 Linux 伺服器，直接併入你現有機櫃。適合大量文件的機構。</p>
+<ul><li><b>機型</b> · 機架或專用工作站</li><li><b>記憶體</b> · 128 GB</li><li><b>整合</b> · 現有機櫃及網絡</li><li><b>模型</b> · 上限與 Studio 相同，吞吐量與儲存另行配置</li></ul>
+</div>
+</div>
+</div>
+</section>
+<section id="faq">
+<div class="wrap">
+<div class="sec-head reveal"><span class="n">07</span><span class="micro">常見問題</span></div>
+<h2 class="reveal">簽約之前，客戶都會問<em>這些問題。</em></h2>
+<p class="lede reveal" style="margin-top:18px">本地 AI、本地部署、離網隔離、開放權重：這些詞是甚麼意思，我們又承諾甚麼。</p>
+<div id="faqrows" style="margin-top:44px;max-width:880px">
+<div class="mrow reveal"><div class="top"><span class="n">01</span><h3>甚麼是本地主權 AI？</h3><span class="pm"></span></div><div class="body"><p>本地 AI 在你自己控制的主機上運行，不是在供應商的雲端。主權，就是它不靠任何外部服務都能運作：模型、你的資料、主機和維護，全部留在你的範圍內。Soveryn 把這台主機裝在你的辦公地方，法國或香港都可以。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">02</span><h3>本地部署與離網隔離，有甚麼分別？</h3><span class="pm"></span></div><div class="body"><p>本地部署，即是裝在你自己的處所。主機仍然可能連線到互聯網：更新、遙測、授權檢查。離網隔離，即是再沒有任何通往外部的路徑。後者才是我們當着你面前拔網線所證明的層次。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">03</span><h3>ChatGPT 或 Claude 可以裝在本地嗎？</h3><span class="pm"></span></div><div class="body"><p>不可以。它們的模型無法下載：開發商沒有公開權重。我們裝的是開放權重模型，檔案是公開的：Mistral、Qwen、Llama、Gemma。這是 AI 能在你處所運行、又不對外連線的技術前提。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">04</span><h3>沒有互聯網，AI 還能運作嗎？</h3><span class="pm"></span></div><div class="body"><p>可以，這正是我們在評估時做的測試。拔掉網線之後，主機繼續分析你的文件，並產出摘要報告。模型、索引和介面都已預先裝好：使用時不需要任何連線。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">05</span><h3>跑一個開放權重模型，需要甚麼硬件？</h3><span class="pm"></span></div><div class="body"><p>視乎模型和你文件的長度。Ministral 3 8B 用 16 GB 記憶體即可，Qwen3 32B 要 48 GB，Llama 4 Scout 要 128 GB。上面的對照表逐個模型列出最低記憶體。實際配置在評估時確定。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">06</span><h3>本地 AI 的成本，跟雲端授權怎樣比？</h3><span class="pm"></span></div><div class="body"><p>硬件一次買斷，屬於你：沒有按人頭計的授權，也沒有按用量計的訂閱。報價會把硬件，跟安裝、培訓及維護的服務分開列。20 分鐘評估先確定合適的規格，之後才談承諾。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">07</span><h3>使用時需要開發人員嗎？</h3><span class="pm"></span></div><div class="body"><p>不需要。安裝、設定你的文件範本、培訓，全部上門在半日內完成。你的團隊在介面上，用真實檔案工作。更新和跟進由我們負責。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">08</span><h3>你的資料會用來訓練模型嗎？</h3><span class="pm"></span></div><div class="body"><p>不會。模型只是執行，不會再訓練，亦沒有任何東西離開主機。模型開發商收不到查詢、遙測或文件。你的檔案由輸入掃描到成品輸出，都留在你的範圍內。</p></div></div>
+</div>
+</div>
+</section>
+<section id="contact">
+<div class="wrap">
+<div class="sec-head reveal"><span class="n">08</span><span class="micro">安裝及評估</span></div>
+<div class="install">
+<div>
+<h2 class="reveal">安裝、設定、培訓，<em>半日搞定。</em></h2>
+<p class="lede reveal" style="margin-top:18px">你不用動手。我們上門裝機、設定你的文件範本、培訓團隊。之後的維護，由我們承擔。</p>
+<div class="steps2" style="margin-top:32px">
+<div class="reveal"><span class="n">01</span><div><h3>20 分鐘免費評估</h3><p>你的文件量、語言、法規限制。我們據此配置機型。</p></div></div>
+<div class="reveal"><span class="n">02</span><div><h3>上門安裝</h3><p>機器就位、模型裝好、檔案接上。當着團隊面前做拔網線測試。</p></div></div>
+<div class="reveal"><span class="n">03</span><div><h3>培訓及維護</h3><p>團隊半日完成培訓。更新與跟進由 Soveryn 負責。</p></div></div>
+</div>
+</div>
+<div class="reveal">
+<form id="form" novalidate="">
+<div class="field" id="f-nom"><label for="nom">姓名</label><input autocomplete="name" id="nom" name="nom" type="text"/><div class="err">請填寫姓名。</div></div>
+<div class="field" id="f-email"><label for="email">公司電郵</label><input autocomplete="email" id="email" name="email" type="email"/><div class="err">電郵地址格式不正確。</div></div>
+<div class="field"><label for="prof">專業領域</label><select id="prof" name="prof"><option>律師／公證人</option><option>會計／審計</option><option>工業／研發</option><option>金融／家族辦公室</option><option>醫療／化驗所</option><option>公營機構／國防</option><option>其他</option></select></div>
+<div class="field" id="f-msg"><label for="msg">一句話講你的需要</label><textarea id="msg" name="msg"></textarea><div class="err">請用一句話講你的需要。</div></div>
+<button class="pill" type="submit">預約 20 分鐘評估 <span class="ic">→</span></button>
+<p class="formnote">本頁不會把任何資料傳送到第三方伺服器。你的需求留在瀏覽器內，直到你自己送出。</p>
+</form>
+<div class="done" id="done">
+<h3>你的需求已整理好。</h3>
+<p id="done-txt">請先過目，然後傳給我們。我們會在一個工作天內回覆，並安排評估時段。</p>
+<div class="acts">
+<a class="pill" href="#" id="send">以電郵送出 <span class="ic">→</span></a>
+<button class="pill light" id="copy" type="button">複製需求 <span class="ic">⧉</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer>
+<div class="wrap">
+<img alt="Soveryn" src="../assets/logo-horizontal-white.svg"/>
+<p>Soveryn · 本地主權 AI，裝在你自己的地方 · 法國及香港</p>
+<p>法律聲明及私隱政策將於網站上線時一併公佈。</p>
+</div>
+</footer>
+<div class="toast" id="toast">已複製需求。</div>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script id="i18n-data">
+window.T = {"ticker": ["敏感資料", "法律專業保密權", "專利及製造機密", "病人紀錄", "KYC/AML", "機密合約", "稅務資料及薪酬", "併購檔案"], "diag": {"out": "範圍之外", "usa": "雲端 · 美國", "chine": "雲端 · 中國", "saas": "SaaS AI", "analyse": "本地分析", "org": "你的機構", "on": "本地 AI · 運行中", "still": "仍然運行中", "perim": "主權範圍", "sealed": "範圍已封閉"}, "cable": {"off": "拔掉網線", "on": "接回網線", "read0": "<b>0 次對外連線</b> · AI 繼續運作", "read26": "<b>26 次對外連線</b> · 資料外露"}, "menu": {"open": "開啟選單", "close": "關閉選單"}, "form": {"subject": "Soveryn 評估申請 · ", "body": "Soveryn 評估申請（20 分鐘）\n\n姓名：{nom}\n電郵：{email}\n專業領域：{prof}\n需要：{msg}", "doneMail": "請先過目，然後傳給我們。我們會在一個工作天內回覆，並安排評估時段。", "doneCopy": "請複製後傳給你的 Soveryn 聯絡人。直接電郵送出將於上線時啟用。", "copied": "已複製需求。", "copyFail": "複製失敗：請手動選取文字。"}};
+</script>
+<script>
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CONTACT_EMAIL = "";
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); }
+}), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* écu pixel, rampe violette (univers lumineux) */
+const M = [
+  ".............",
+  ".XXXXXXXXXXX.",
+  ".X.........X.",
+  ".X....o....X.",
+  ".X...ooo...X.",
+  ".X....o....X.",
+  ".X.........X.",
+  ".X......o..X.",
+  ".X.....ooo.X.",
+  ".X......o..X.",
+  ".X.........X.",
+  "..X.......X..",
+  "...X.....X...",
+  "....XXXXX...."
+];
+const ramp = ["#C4B5FD", "#A78BFA", "#8B5CF6", "#7C3AED", "#5B21B6"];
+const pix = document.getElementById("pixhero");
+M.forEach((row, y) => row.split("").forEach((c, x) => {
+  const i = document.createElement("i");
+  if (c !== ".") { i.className = "f"; i.style.background = c === "o" ? "#F4F4F6" : ramp[Math.min(4, Math.floor(y / 3))]; i.style.transitionDelay = ((x + y) * 26) + "ms"; }
+  pix.appendChild(i);
+}));
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) pix.classList.add("on"); }), { threshold: .3 }).observe(pix);
+setTimeout(() => pix.classList.add("on"), 1600);
+
+/* ticker */
+const items = T.ticker;
+document.getElementById("track").innerHTML = (items.concat(items)).map(t => "<span><b>✦</b> " + t + "</span>").join("");
+
+/* compteurs */
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  cio.unobserve(e.target);
+  const el = e.target, target = +el.dataset.count, suf = el.dataset.suffix || "";
+  if (reduce || !target) { el.textContent = target + suf; return; }
+  const t0 = performance.now();
+  (function step(now) {
+    const p = Math.min(1, (now - t0) / 1100), v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    el.textContent = v + suf;
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}), { threshold: .6 });
+document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
+
+/* scène preuve : le câble perce le dôme, on le débranche, le dôme se scelle, l'IA continue */
+const svg = document.getElementById("perim");
+const NS = "http://www.w3.org/2000/svg";
+const GX = 430, GY = 336, R = 150;
+const MX = 352, MY = 244, MW = 156, MH = 86, PY = 300;
+const BX = GX - Math.sqrt(R * R - 36 * 36), BY = PY, JX = 232, JY = 262;
+function el(n, a, p) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
+function txt(x, y, s, fill, anchor, size, p) { const t = el("text", { x, y, fill, "text-anchor": anchor || "middle", "font-size": size || 11 }, p); t.textContent = s; return t; }
+const defs = el("defs", {});
+const glow = el("filter", { id: "glow", x: "-80%", y: "-80%", width: "260%", height: "260%" }, defs);
+el("feGaussianBlur", { stdDeviation: "3.4", result: "b" }, glow);
+const fm = el("feMerge", {}, glow); el("feMergeNode", { in: "b" }, fm); el("feMergeNode", { in: "SourceGraphic" }, fm);
+const dgrad = el("radialGradient", { id: "domefill", cx: "50%", cy: "100%", r: "100%" }, defs);
+el("stop", { offset: "0%", "stop-color": "#7C3AED", "stop-opacity": ".40" }, dgrad);
+el("stop", { offset: "100%", "stop-color": "#7C3AED", "stop-opacity": "0" }, dgrad);
+const bgrad = el("linearGradient", { id: "bodyg", x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
+el("stop", { offset: "0%", "stop-color": "#191932" }, bgrad);
+el("stop", { offset: "100%", "stop-color": "#050507" }, bgrad);
+const dmask = el("mask", { id: "dmask" }, defs);
+el("rect", { x: 0, y: 0, width: 620, height: 400, fill: "#fff" }, dmask);
+const hole = el("circle", { cx: BX, cy: BY, r: 17, fill: "#000" }, dmask);
+
+/* dôme souverain + sol */
+const domeD = "M" + (GX - R) + " " + GY + "A" + R + " " + R + " 0 0 1 " + (GX + R) + " " + GY;
+const dg = el("g", { mask: "url(#dmask)" });
+const dfill = el("path", { d: domeD + "Z", fill: "url(#domefill)", opacity: .5 }, dg);
+const arc = el("path", { d: domeD, fill: "none", stroke: "#A78BFA", "stroke-width": 1.6, opacity: .8, filter: "url(#glow)" }, dg);
+el("path", { d: "M" + (GX - R + 11) + " " + GY + "A" + (R - 11) + " " + (R - 11) + " 0 0 1 " + (GX + R - 11) + " " + GY, fill: "none", stroke: "#8B5CF6", "stroke-width": 1, opacity: .3 }, dg);
+el("line", { x1: GX - R - 26, y1: GY, x2: GX + R + 26, y2: GY, stroke: "rgba(139,92,246,.32)", "stroke-width": 1 });
+const bring = el("circle", { cx: BX, cy: BY, r: 13, fill: "none", stroke: "#C4B5FD", "stroke-width": 1.2, opacity: .8, filter: "url(#glow)" });
+
+/* services externes, hors dôme */
+txt(60, 122, T.diag.out, "#6A6A78", "start", 10).setAttribute("class", "tiny");
+const OUT = [{ x: 92, y: 180, lab: T.diag.usa }, { x: 72, y: 262, lab: T.diag.chine }, { x: 92, y: 344, lab: T.diag.saas }];
+const links = OUT.map(o => {
+  const g = el("g", {});
+  const branch = el("line", { x1: JX, y1: JY, x2: o.x, y2: o.y, stroke: "#8B5CF6", "stroke-width": 1.2, opacity: .5 }, g);
+  const guide = el("path", { fill: "none", stroke: "none" }, g);
+  const node = el("circle", { cx: o.x, cy: o.y, r: 5, fill: "#0B0B12", stroke: "#A78BFA", "stroke-width": 1.3 }, g);
+  const lab = txt(o.x + 14, o.y + 4, o.lab, "#9A9AA6", "start", 12, g);
+  const pk = [0, .5].map(t => ({ c: el("circle", { r: 2.8, fill: "#C4B5FD", opacity: reduce ? 0 : .95, filter: "url(#glow)" }, g), t }));
+  return { o, branch, guide, node, lab, pk };
+});
+el("circle", { cx: JX, cy: JY, r: 3, fill: "#A78BFA", opacity: .8 });
+const trunk = el("path", { fill: "none", stroke: "#A78BFA", "stroke-width": 2.4, opacity: .7, "stroke-linecap": "round", filter: "url(#glow)" });
+
+/* fiche débranchable */
+const plug = el("g", {});
+el("rect", { x: -20, y: -9, width: 20, height: 18, rx: 3, fill: "#12121C", stroke: "#C4B5FD", "stroke-width": 1.2 }, plug);
+el("line", { x1: -6, y1: -5, x2: -6, y2: 5, stroke: "#8B5CF6", "stroke-width": 1.2 }, plug);
+el("line", { x1: -11, y1: -5, x2: -11, y2: 5, stroke: "#8B5CF6", "stroke-width": 1.2 }, plug);
+
+/* la machine locale, toujours active */
+const mac = el("g", {});
+el("rect", { x: MX, y: MY, width: MW, height: MH, rx: 12, fill: "url(#bodyg)", stroke: "#C4B5FD", "stroke-width": 1.2, filter: "url(#glow)" }, mac);
+el("line", { x1: MX + 16, y1: MY + 1.5, x2: MX + MW - 16, y2: MY + 1.5, stroke: "rgba(196,181,253,.5)", "stroke-width": 1 }, mac);
+el("rect", { x: MX + 16, y: MY + 16, width: MW - 32, height: 34, rx: 6, fill: "#050507", stroke: "rgba(139,92,246,.35)", "stroke-width": 1 }, mac);
+const eqg = el("g", { class: "eq" }, mac);
+for (let i = 0; i < 9; i++) el("rect", { x: MX + 26 + i * 12, y: MY + 24, width: 5, height: 18, rx: 2, fill: "#A78BFA", opacity: .85, style: "animation-delay:" + (i * .11).toFixed(2) + "s" }, eqg);
+el("circle", { cx: MX + 22, cy: MY + 68, r: 3.4, fill: "#C4B5FD", class: "led", filter: "url(#glow)" }, mac);
+txt(MX + MW / 2 + 10, MY + 72, T.diag.analyse, "#9A9AA6", "middle", 10, mac).setAttribute("class", "tiny");
+el("rect", { x: MX - 5, y: PY - 7, width: 7, height: 14, rx: 2, fill: "#0B0B12", stroke: "#8B5CF6", "stroke-width": 1 }, mac);
+txt(GX, 234, T.diag.org, "#F4F4F6", "middle", 12);
+const t2 = txt(GX, GY + 30, T.diag.on, "#A78BFA", "middle", 12);
+const plab = txt(GX, 170, T.diag.perim, "#A78BFA", "middle", 12);
+
+/* étincelle à la déconnexion */
+const spark = el("g", { opacity: 0, filter: "url(#glow)" });
+for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; el("line", { x1: Math.cos(a) * 4, y1: Math.sin(a) * 4, x2: Math.cos(a) * 14, y2: Math.sin(a) * 14, stroke: "#C4B5FD", "stroke-width": 1.6 }, spark); }
+
+let cut = false, prog = { p: reduce ? .7 : 0 }, k = 0, target = 0, sparkT = 0;
+const C0 = [[JX, JY], [274, 262], [300, 300], [MX, PY]];
+const C1 = [[JX, JY], [268, 278], [272, 346], [300, 332]];
+const cable = document.getElementById("cable"), cablelab = document.getElementById("cablelab");
+cable.addEventListener("click", () => {
+  cut = !cut; target = cut ? 1 : 0;
+  if (cut) sparkT = 1;
+  cable.setAttribute("aria-pressed", String(cut));
+  cable.innerHTML = (cut ? T.cable.on : T.cable.off) + ' <span class="ic">⏻</span>';
+  cablelab.innerHTML = cut ? T.cable.read0 : T.cable.read26;
+  t2.textContent = cut ? T.diag.still : T.diag.on;
+  t2.setAttribute("fill", cut ? "#C4B5FD" : "#A78BFA");
+  plab.textContent = cut ? T.diag.sealed : T.diag.perim;
+  plab.setAttribute("fill", cut ? "#C4B5FD" : "#A78BFA");
+  trunk.setAttribute("opacity", cut ? .3 : .7);
+  trunk.setAttribute("stroke", cut ? "#6A6A78" : "#A78BFA");
+  links.forEach(L => {
+    L.node.setAttribute("stroke", cut ? "#4A4A56" : "#A78BFA");
+    L.lab.setAttribute("fill", cut ? "#4A4A56" : "#9A9AA6");
+    L.branch.setAttribute("opacity", cut ? .16 : .5);
+    L.pk.forEach(p => p.c.setAttribute("opacity", cut || reduce ? 0 : .95));
+  });
+});
+function lerp(p, q, t) { return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; }
+(function tick() {
+  k = reduce ? target : k + (target - k) * .12;
+  const P = C0.map((p, i) => lerp(p, C1[i], k));
+  const px = P[3][0], py = P[3][1];
+  trunk.setAttribute("d", "M" + P[0][0] + " " + P[0][1] + "C" + P[1][0] + " " + P[1][1] + " " + P[2][0] + " " + P[2][1] + " " + px + " " + py);
+  plug.setAttribute("transform", "translate(" + px + "," + py + ") rotate(" + (k * 16).toFixed(2) + ")");
+  hole.setAttribute("r", (17 * (1 - k)).toFixed(2));
+  bring.setAttribute("opacity", (.8 * (1 - k)).toFixed(3));
+  arc.setAttribute("opacity", (.72 + .28 * k).toFixed(3));
+  dfill.setAttribute("opacity", (.42 + prog.p * .3 + k * .22).toFixed(3));
+  if (!cut && !reduce) {
+    links.forEach(L => {
+      L.guide.setAttribute("d", "M" + px + " " + py + "C" + P[2][0] + " " + P[2][1] + " " + P[1][0] + " " + P[1][1] + " " + P[0][0] + " " + P[0][1] + "L" + L.o.x + " " + L.o.y);
+      const len = L.guide.getTotalLength();
+      L.pk.forEach(p => { p.t = (p.t + .0042) % 1; const q = L.guide.getPointAtLength(p.t * len); p.c.setAttribute("cx", q.x); p.c.setAttribute("cy", q.y); });
+    });
+  }
+  if (sparkT > 0) {
+    sparkT = Math.max(0, sparkT - .04);
+    spark.setAttribute("opacity", sparkT.toFixed(3));
+    spark.setAttribute("transform", "translate(" + MX + "," + PY + ") scale(" + (1 + (1 - sparkT) * .8).toFixed(2) + ")");
+  }
+  requestAnimationFrame(tick);
+})();
+
+/* pipeline couche 2 */
+const psteps = document.querySelectorAll("#pipe .step"), pprog = document.getElementById("pipeprog");
+let pi = 0;
+setInterval(() => {
+  pi = (pi + 1) % psteps.length;
+  psteps.forEach((s, k) => s.classList.toggle("on", k === pi));
+  pprog.style.transition = "none"; pprog.style.width = "0";
+  requestAnimationFrame(() => requestAnimationFrame(() => { pprog.style.transition = "width 2.2s linear"; pprog.style.width = "100%"; }));
+}, 2400);
+pprog.style.width = "100%";
+
+/* onglets couches */
+const tabs = Array.from(document.querySelectorAll("#tabs a"));
+const tio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  tabs.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+}), { rootMargin: "-40% 0px -50% 0px" });
+["c-modeles", "c-donnees", "c-compute", "c-operations"].forEach(id => tio.observe(document.getElementById(id)));
+
+/* accordéon métiers */
+const canGsap = !!(window.gsap && window.ScrollTrigger) && !reduce;
+document.querySelectorAll("#mrows .mrow, #faqrows .mrow").forEach(row => {
+  const body = row.querySelector(".body");
+  if (canGsap) gsap.set(body, { height: 0, maxHeight: "none" });
+  row.querySelector(".top").addEventListener("click", () => {
+    const open = row.classList.toggle("open");
+    if (canGsap) {
+      gsap.to(body, { height: open ? "auto" : 0, duration: .6, ease: "power3.inOut", onComplete: () => ScrollTrigger.refresh() });
+      if (open) gsap.fromTo(body.querySelector("p"), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .55, delay: .06, ease: "power3.out" });
+    } else {
+      body.style.maxHeight = open ? body.scrollHeight + "px" : "0";
+    }
+  });
+});
+
+/* menu : scrolled + indicateur violet + section active */
+const nav = document.getElementById("nav"), ind = document.getElementById("ind");
+const linkEls = Array.from(document.querySelectorAll("#links a"));
+function moveInd(a) {
+  if (!a) { ind.style.width = "0"; return; }
+  ind.style.left = a.offsetLeft + "px";
+  ind.style.width = a.offsetWidth + "px";
+}
+function onScroll() {
+  nav.classList.toggle("scrolled", window.scrollY > 24);
+  const h = document.documentElement.scrollHeight - innerHeight;
+  document.getElementById("progress").style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + "%";
+}
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+const sio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const a = linkEls.find(x => x.getAttribute("href") === "#" + e.target.id);
+  linkEls.forEach(x => x.classList.toggle("on", x === a));
+  moveInd(a);
+}), { rootMargin: "-45% 0px -50% 0px" });
+["constat", "preuve", "comparatif", "metiers", "packs", "faq"].forEach(id => { const n = document.getElementById(id); if (n) sio.observe(n); });
+linkEls.forEach(a => a.addEventListener("mouseenter", () => moveInd(a)));
+document.getElementById("links").addEventListener("mouseleave", () => moveInd(linkEls.find(x => x.classList.contains("on"))));
+
+/* manifeste : mots découpés, illuminés au scroll */
+const mt = document.getElementById("manifeste-txt"), mwords = [];
+(function split(n, hi) {
+  Array.from(n.childNodes).forEach(c => {
+    if (c.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      c.textContent.split(/\s+/).filter(Boolean).forEach(tok => {
+        const s = document.createElement("span");
+        s.className = "w" + (hi ? " hi" : "");
+        s.textContent = tok;
+        frag.appendChild(s); frag.appendChild(document.createTextNode(" "));
+        mwords.push(s);
+      });
+      n.replaceChild(frag, c);
+    } else if (c.nodeType === 1) { split(c, hi || c.classList.contains("hi")); }
+  });
+})(mt, false);
+
+/* GSAP : hero, titres en wipe, manifeste scrub, pin preuve, grisage cloud */
+if (window.gsap && window.ScrollTrigger && !reduce) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from(".hero h1 .in", { yPercent: 112, duration: 1.05, stagger: .09, ease: "power4.out", delay: .12 });
+  gsap.to(".gridlines", { yPercent: -6, ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "max", scrub: 1 } });
+  document.querySelectorAll("h2.reveal").forEach(h => {
+    h.classList.remove("reveal");
+    gsap.fromTo(h, { clipPath: "inset(0 0 100% 0)", y: 28 }, {
+      clipPath: "inset(0 0 0% 0)", y: 0, duration: 1.15, ease: "power4.out",
+      scrollTrigger: { trigger: h, start: "top 88%" }
+    });
+  });
+  ScrollTrigger.create({
+    trigger: "#manifeste", start: "top 82%", end: "bottom 66%",
+    onUpdate: s => { const n = Math.ceil(s.progress * mwords.length); mwords.forEach((w, i) => w.classList.toggle("lit", i < n)); }
+  });
+  if (matchMedia("(min-width: 961px)").matches) {
+    gsap.to(prog, {
+      p: 1, ease: "none",
+      scrollTrigger: { trigger: "#stagewrap", start: "top top+=90", end: "+=68%", scrub: 1, pin: "#preuve", anticipatePin: 1 }
+    });
+    gsap.to("#table .cloud", {
+      opacity: .38, ease: "none",
+      scrollTrigger: { trigger: "#table", start: "top 75%", end: "bottom 55%", scrub: 1 }
+    });
+  } else { prog.p = .7; }
+} else { prog.p = .7; mwords.forEach(w => w.classList.add("lit")); }
+
+/* rail continu : progression + jalons de chapitre */
+const rail = document.getElementById("rail"), railfill = document.getElementById("railfill");
+const chapters = ["constat", "preuve", "manifeste", "comparatif", "metiers", "souverainete", "packs", "faq", "contact"]
+  .map(id => document.getElementById(id)).filter(Boolean);
+chapters.forEach(s => { const b = document.createElement("b"); rail.appendChild(b); s._dot = b; });
+function placeDots() {
+  const h = document.documentElement.scrollHeight;
+  chapters.forEach(s => { s._dot.style.top = (s.offsetTop / h * 100) + "%"; });
+}
+placeDots(); addEventListener("resize", placeDots);
+function railScroll() {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  railfill.style.height = ((h > 0 ? scrollY / h : 0) * 100) + "%";
+  chapters.forEach(s => s._dot.classList.toggle("on", scrollY + innerHeight * .42 >= s.offsetTop));
+}
+addEventListener("scroll", railScroll, { passive: true }); railScroll();
+
+/* spotlight au pointeur sur les cartes */
+document.querySelectorAll(".spot").forEach(c => {
+  c.addEventListener("pointermove", e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    c.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+});
+
+/* ticker : poussé par la vélocité de scroll, pause au survol */
+const trackEl = document.getElementById("track");
+let mv = 0, lastY = scrollY;
+addEventListener("scroll", () => { mv = Math.min(1, Math.abs(scrollY - lastY) / 55); lastY = scrollY; }, { passive: true });
+(function decay() { mv *= .93; trackEl.style.setProperty("--vx", (-46 * mv) + "px"); requestAnimationFrame(decay); })();
+
+/* curseur suiveur + boutons magnétiques (desktop) */
+if (matchMedia("(hover:hover) and (min-width:961px)").matches && !reduce) {
+  const cur = document.getElementById("cursor");
+  let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
+  addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; cur.classList.add("on"); }, { passive: true });
+  (function follow() { cx += (tx - cx) * .2; cy += (ty - cy) * .2; cur.style.transform = "translate(" + cx + "px," + cy + "px) translate(-50%,-50%)"; requestAnimationFrame(follow); })();
+  document.querySelectorAll("a,button,.mrow .top").forEach(t => {
+    t.addEventListener("mouseenter", () => cur.classList.add("big"));
+    t.addEventListener("mouseleave", () => cur.classList.remove("big"));
+  });
+  document.querySelectorAll(".pill,.nav .cta").forEach(b => {
+    let down = false;
+    const put = (x, y) => { b.style.transform = "translate(" + x + "px," + y + "px)" + (down ? " scale(.97)" : ""); };
+    b.addEventListener("pointermove", e => {
+      const r = b.getBoundingClientRect();
+      put((e.clientX - r.left - r.width / 2) * .16, (e.clientY - r.top - r.height / 2) * .3);
+    });
+    b.addEventListener("pointerdown", () => { down = true; put(0, 0); });
+    addEventListener("pointerup", () => { down = false; });
+    b.addEventListener("pointerleave", () => { down = false; b.style.transform = ""; });
+  });
+}
+
+/* menu mobile */
+const burger = document.getElementById("burger"), sheet = document.getElementById("sheet");
+function setMenu(open) {
+  nav.classList.toggle("open", open);
+  sheet.classList.toggle("on", open);
+  burger.setAttribute("aria-expanded", String(open));
+  burger.setAttribute("aria-label", open ? T.menu.close : T.menu.open);
+}
+burger.addEventListener("click", () => setMenu(!sheet.classList.contains("on")));
+sheet.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+/* formulaire */
+const form = document.getElementById("form"), done = document.getElementById("done");
+const toast = document.getElementById("toast");
+let toastTimer = null;
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("on"), 2600);
+}
+function bad(id, on) { document.getElementById(id).classList.toggle("bad", on); return on; }
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const nom = document.getElementById("nom").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const msg = document.getElementById("msg").value.trim();
+  let ko = false;
+  ko = bad("f-nom", !nom) || ko;
+  ko = bad("f-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) || ko;
+  ko = bad("f-msg", !msg) || ko;
+  if (ko) return;
+  const prof = document.getElementById("prof").value;
+  const body = T.form.body.replace("{nom}", nom).replace("{email}", email).replace("{prof}", prof).replace("{msg}", msg);
+  const subject = T.form.subject + nom;
+  const send = document.getElementById("send");
+  if (CONTACT_EMAIL) {
+    send.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    send.style.display = "";
+    document.getElementById("done-txt").textContent = T.form.doneMail;
+  } else {
+    send.style.display = "none";
+    document.getElementById("done-txt").textContent = T.form.doneCopy;
+  }
+  document.getElementById("copy").dataset.body = body;
+  form.style.display = "none";
+  done.classList.add("on");
+});
+document.getElementById("copy").addEventListener("click", async e => {
+  const txt = e.currentTarget.dataset.body || "";
+  try { await navigator.clipboard.writeText(txt); showToast(T.form.copied); }
+  catch (_) { showToast(T.form.copyFail); }
+});
+</script>
+</body>
+</html>
