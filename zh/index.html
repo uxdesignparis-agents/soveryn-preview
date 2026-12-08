@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Soveryn · 本地主權 AI，裝在你自己的辦公室</title>
-<meta content="Soveryn：本地部署的主權 AI。Mistral、Qwen、Llama、Gemma 開放權重模型，每個模型的最低記憶體列明，不做人頭授權。法國及香港。" name="description"/>
+<meta content="Soveryn：本地自主 AI，安裝於你的處所。開放權重模型 Mistral、Qwen、DeepSeek、Llama、Gemma、Phi、gpt-oss、Granite，逐一列出最低記憶體，零按人頭授權費。法國與香港。" name="description"/>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Soveryn","url":"https://soveryn.com/","logo":"https://soveryn.com/assets/favicon.svg","areaServed":[{"@type":"Country","name":"France"},{"@type":"Country","name":"Hong Kong"}],"knowsAbout":["IA locale","IA souveraine","on-premise AI","open-weight models","air-gapped AI","self-hosted LLM"]}
 </script>
@@ -66,7 +66,9 @@ section{padding:120px 0;position:relative;z-index:2}
 
 /* ===== menu redessiné : barre pleine largeur, sombre, indicateur violet ===== */
 .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 40px;border-bottom:1px solid transparent;transition:background .5s var(--ease),border-color .5s var(--ease),padding .5s var(--ease)}
-.nav.scrolled{background:rgba(5,5,7,.72);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom-color:var(--hair);padding:11px 40px}
+/* opaque : translucide à .72, la nav devenait un bandeau gris (74,74,75) au-dessus des
+   sections claires et ses liens tombaient à ~2,5:1. Le header reste noir, comme demandé. */
+.nav.scrolled{background:var(--noir);border-bottom-color:var(--hair);padding:11px 40px}
 .nav.open{background:rgba(5,5,7,.96);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom-color:var(--hair)}
 .nav>a:first-child{flex:0 0 auto;display:flex}
 .nav img{height:26px}
@@ -262,6 +264,8 @@ section{padding:120px 0;position:relative;z-index:2}
 .mtx .r.out>div{color:var(--gris2)}
 .mtx .r.out b{color:var(--gris)}
 .mtx .r.out .num{color:var(--gris2)}
+/* tableau des usages : 4 colonnes au lieu des 6 de la matrice mémoire */
+.mtx.usages .r{grid-template-columns:1.6fr .8fr 1.4fr 2.2fr}
 .mtxnote{font-size:11.5px;color:var(--gris2);line-height:1.7;margin-top:16px;max-width:88ch}
 .mtxnote b{color:var(--gris);font-weight:600}
 
@@ -563,6 +567,72 @@ footer p{font-size:12px}
   .cursor{display:none}
   *{transition-duration:.01ms !important}
 }
+/* ---- Thème clair scopé, référence mistral.ai/fr (fonds relevés sur la page rendue :
+   #FBFBF8 dominant, #F5F4EF alterné, #151524 pour le texte). Variantes tonales, pas une
+   inversion : le violet descend de 1-2 crans pour tenir 4,5:1 sur crème (mesuré : texte
+   17,4:1, secondaire 7,1:1, micro 5,1:1, violet 6,9:1, blanc sur bouton 7,1:1).
+   Le hero, la preuve, le manifeste, l'interface, la souveraineté et le contact restent
+   noirs : l'onde vidéo et les maquettes produit sont dessinées pour un fond noir. ---- */
+.light{
+  --noir:#FBFBF8; --noir2:#FFFFFF; --noir3:#F5F4EF;
+  --text:#151524; --gris:#55555F; --gris2:#6A6A78;
+  --hair:rgba(21,21,36,.12); --hair-v:rgba(109,40,217,.28);
+  --vio1:#6D28D9; --vio2:#7C3AED; --vio3:#6D28D9; --vio4:#6D28D9; --vio5:#5B21B6;
+  --glow:#EDE9FE;
+  background:var(--noir);color:var(--text)}
+.light.alt{--noir:#F5F4EF; --noir2:#FBFBF8; --noir3:#EFEDE4}
+/* fonds de cartes et filets écrits en dur pour le sombre */
+.light .critere{background:var(--noir2)}
+.light .card{background:linear-gradient(180deg,#FFFFFF,var(--noir2))}
+.light .card:hover{box-shadow:0 24px 60px -34px rgba(91,33,182,.45)}
+.light .packs .card.feat{background:linear-gradient(180deg,#F3EEFF,#FFFFFF)}
+.light .trow{border-bottom-color:rgba(21,21,36,.10)}
+.light .table .panelbg{background:linear-gradient(180deg,rgba(109,40,217,.10),rgba(109,40,217,.03))}
+.light .spot::before{background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(109,40,217,.10),transparent 64%)}
+/* les em sont en background-clip:text : avec vio1=vio3=vio4 le dégradé s'aplatit.
+   Trois crans distincts, tous ≥ 5,5:1 sur crème (5,5 / 6,9 / 8,7). */
+.light h2 em{background:linear-gradient(100deg,#7C3AED,#6D28D9 60%,#5B21B6);-webkit-background-clip:text;background-clip:text}
+
+/* manifeste et footer en clair : leur fond est écrit en dur pour le sombre */
+.light.statement{background:linear-gradient(180deg,var(--noir),#FFFFFF 46%,var(--noir))}
+.light.statement::before{background:radial-gradient(60% 50% at 50% 50%,rgba(109,40,217,.10),transparent 70%)}
+.light .big .w{color:#B4B4BE}
+.light .big .w.lit{color:var(--text)}
+.light .big .w.hi.lit{color:var(--vio1)}
+footer.light{background:var(--noir3)}
+
+/* ---- Thème des maquettes d'écran, indépendant de la section : Eak veut les écrans blancs.
+   Porté par .s-plate (interface) et .s-models (matrice modèles), donc un écran blanc peut
+   vivre dans une section noire — c'est le motif de Mistral, produit clair sur fond sombre. ---- */
+.ui-light{
+  --noir2:#FFFFFF; --noir3:#F7F7F4;
+  --text:#151524; --gris:#55555F; --gris2:#6A6A78;
+  --hair:rgba(21,21,36,.13); --hair-v:rgba(109,40,217,.26);
+  --vio1:#6D28D9; --vio2:#7C3AED; --vio3:#6D28D9; --vio4:#6D28D9;
+  color:var(--text)}
+.ui-light .s-plate{background:radial-gradient(120% 100% at 12% 0%,rgba(124,58,237,.16),transparent 62%),linear-gradient(150deg,#EFEDE6,#F7F7F4)}
+.ui-light .s-plate::after{background:linear-gradient(90deg,transparent 62%,rgba(247,247,244,.55))}
+.ui-light .s-app{background:#FFFFFF;border-color:rgba(21,21,36,.14);box-shadow:0 24px 60px rgba(21,21,36,.16),inset 0 1px 0 #FFFFFF}
+.ui-light .s-bar{background:rgba(21,21,36,.03)}
+.ui-light .s-side{background:rgba(21,21,36,.025)}
+.ui-light .s-new,.ui-light .s-conv a.on{background:rgba(109,40,217,.10)}
+.ui-light .s-conv a:hover{background:rgba(21,21,36,.05)}
+.ui-light .s-sel,.ui-light .s-field{background:rgba(21,21,36,.03)}
+.ui-light .s-q{background:rgba(109,40,217,.12)}
+.ui-light .s-a p,.ui-light .s-a li{color:#2A2A36}
+.ui-light .s-a li b,.ui-light .s-offbar b{color:#151524}
+.ui-light .s-src{background:rgba(109,40,217,.08)}
+.ui-light .s-net,.ui-light .s-offbar{background:rgba(109,40,217,.10)}
+/* le lockup de la barre latérale est le SVG blanc (#F5F3EF), invisible sur écran blanc.
+   Il est monochrome : l'inversion donne #0A0C10, lisible, sans dupliquer l'asset. */
+.ui-light .s-brand img{filter:invert(1)}
+/* l'icône de la ligne « réponse locale » est forcée en blanc par brightness(0) invert(1) */
+.ui-light .s-a .s-who2 img{filter:brightness(0);opacity:.7}
+/* le footer est passé en clair : son lockup blanc doit être inversé lui aussi */
+footer.light img{filter:invert(1)}
+.ui-light .s-shell{background:rgba(21,21,36,.045)}
+.ui-light .s-core{background:linear-gradient(168deg,#FFFFFF,#F7F7F4 62%);box-shadow:inset 0 1px 0 #FFFFFF}
+
 /* sous 1200 px la colonne de droite touche le bord du wrap : le débord de 48 px créerait
    un scroll horizontal, on le supprime. */
 @media(max-width:1200px){
@@ -633,6 +703,10 @@ footer p{font-size:12px}
   .mtx .r>div:first-child{grid-column:1/-1;padding-bottom:8px}
   .mtx .r>div[data-k]::before{content:attr(data-k) " · ";color:var(--gris2)}
   .mtx .r>div:nth-child(6){grid-column:1/-1;color:var(--vio2)}
+  /* même spécificité que la règle desktop du tableau des usages, sinon elle gagne et
+     laisse 4 colonnes dans 360 px. La dernière cellule (usage) passe sur toute la largeur. */
+  .mtx.usages .r{grid-template-columns:1fr 1fr}
+  .mtx.usages .r>div:nth-child(4){grid-column:1/-1;color:var(--vio2)}
   .tabs{position:static}
   .critere{position:static}
   .trow{grid-template-columns:1fr}
@@ -750,7 +824,7 @@ footer p{font-size:12px}
 </div>
 <div aria-hidden="true" class="ticker"><div class="track" id="track"></div></div>
 </header>
-<section id="constat">
+<section class="light" id="constat">
 <div class="wrap">
 <div class="sec-head reveal"><span class="n">01</span><span class="micro">問題所在</span></div>
 <h2 class="reveal">敏感又機密的資料，本來就不應該<em>放在別人的伺服器。</em></h2>
@@ -794,7 +868,7 @@ footer p{font-size:12px}
 </div>
 </div>
 </section>
-<section class="statement" id="manifeste">
+<section class="statement light alt" id="manifeste">
 <div class="wrap">
 <p class="big" id="manifeste-txt">每次回答都要<span class="hi">連上互聯網</span>的 AI，不算私有 AI，只是受合約保障。</p>
 <div class="sig micro">寬頻路由器拔除測試，當着你團隊面前進行</div>
@@ -816,7 +890,7 @@ footer p{font-size:12px}
 </ul>
 </div>
 <div class="reveal">
-<div class="s-plate">
+<div class="s-plate ui-light">
 <div class="s-app">
 <div class="s-bar"><div class="s-lights"><i></i><i></i><i></i></div><span class="s-t">Soveryn · 本機工作站</span><span class="s-net"><i></i>本機 · 無對外連線</span></div>
 <div class="s-body">
@@ -870,7 +944,7 @@ footer p{font-size:12px}
 </ul>
 </div>
 <div class="reveal">
-<div class="s-plate">
+<div class="s-plate ui-light">
 <div class="s-app">
 <div class="s-bar"><div class="s-lights"><i></i><i></i><i></i></div><span class="s-t">Soveryn · 本機工作站</span><span class="s-net"><i></i>完全離線</span></div>
 <div class="s-offbar"><span class="s-dot"></span><span><b>網絡已切斷 00:42。</b>模型繼續回答。</span><span class="s-count">0 次對外請求</span></div>
@@ -910,7 +984,7 @@ footer p{font-size:12px}
 </div>
 </div>
 </section>
-<section id="comparatif">
+<section class="light" id="comparatif">
 <div class="wrap">
 <div class="sec-head reveal"><span class="n">04</span><span class="micro">財務總監對比表</span></div>
 <h2 class="reveal">本地主權 AI <em>對決雲端月費。</em></h2>
@@ -956,7 +1030,7 @@ footer p{font-size:12px}
 </div>
 </div>
 </section>
-<section id="souverainete">
+<section class="light alt" id="souverainete">
 <div class="wrap">
 <div class="sec-head reveal"><span class="n">06</span><span class="micro">四層控制</span></div>
 <h2 class="reveal">四條模型血統，<em>不押注單一供應商。</em></h2>
@@ -974,7 +1048,7 @@ footer p{font-size:12px}
 <div class="phead">第一層 · 開放權重模型</div>
 <p class="reveal" style="font-size:14px;color:var(--gris);max-width:74ch">四條血統，四個開發商國家。重要的不是開發商掛哪面旗，而是模型在哪裏跑。以下是模型、最低記憶體，以及對應的機型。</p>
 <p class="micro reveal" style="color:var(--vio2);margin:26px 0 0">六種常見配置</p>
-<div class="s-models reveal">
+<div class="s-models reveal ui-light">
 <div class="s-shell"><div class="s-core"><div class="s-head"><div><h4>Ministral 3 8B</h4><span class="s-sub">日常文書</span></div><span class="s-ed"><i></i>Mistral · FR</span></div><span class="s-tag">Apache 2.0</span><div class="s-specs"><div><span>Q4 權重</span><b>≈ 5 GB</b></div><div><span>最低記憶體</span><b class="v">16 GB</b></div><div><span>機器</span><b>Compact</b></div><div><span>語言</span><b>FR · EN</b></div></div></div></div>
 <div class="s-shell"><div class="s-core"><div class="s-head"><div><h4>Mistral Small 3.2 24B</h4><span class="s-sub">法律法文</span></div><span class="s-ed"><i></i>Mistral · FR</span></div><span class="s-tag">Apache 2.0</span><div class="s-specs"><div><span>Q4 權重</span><b>≈ 16 GB</b></div><div><span>最低記憶體</span><b class="v">32 GB</b></div><div><span>機器</span><b>Compact</b></div><div><span>語言</span><b>FR · EN</b></div></div></div></div>
 <div class="s-shell"><div class="s-core"><div class="s-head"><div><h4>Qwen3 14B</h4><span class="s-sub">雙語合約</span></div><span class="s-ed"><i></i>Alibaba · CN</span></div><span class="s-tag">Apache 2.0</span><div class="s-specs"><div><span>Q4 權重</span><b>9.3 GB</b></div><div><span>最低記憶體</span><b class="v">24 GB</b></div><div><span>機器</span><b>Compact</b></div><div><span>語言</span><b>EN · ZH</b></div></div></div></div>
@@ -994,6 +1068,15 @@ footer p{font-size:12px}
 <div class="r out"><div><b>Qwen3 235B-A22B</b><span class="sub">MoE，啟動 22B</span></div><div data-k="開發商 · 國家">阿里巴巴 · 中國</div><div data-k="授權">Apache 2.0</div><div class="num" data-k="Q4 權重">142 GB</div><div class="num" data-k="最低記憶體">192 GB 以上</div><div data-k="機型">方案以外 · 多 GPU 伺服器</div></div>
 </div>
 <p class="mtxnote reveal"><b>怎樣看這張表。</b>「Q4 權重」是模型量化至 4-bit 後的檔案大小。「最低記憶體」＝權重＋8,000 tokens 上下文＋系統，以 Apple Silicon 統一記憶體或同等 VRAM 計。超過 8,000 tokens，上下文會再吃記憶體：這是我們評估時第一個要算的數。<br/><b>資料來源。</b>Qwen3 大小取自 Ollama 公佈；Gemma 4 大小取自 Google 公佈（Q4_0，已含 20% 餘量）。標上 ≈ 的數字屬概算，落單前會在你的機器上核實。Ministral 3 與 Gemma 4 採用 Apache 2.0；Llama 4 仍沿用 Meta 社群授權，附帶其使用條款。</p>
+<div class="phead" style="margin-top:34px">四個近期模型家族 · 先看語言與文件長度，再看品牌</div>
+<div class="mtx usages reveal">
+<div class="r h"><div>模型</div><div>上下文</div><div>法文</div><div>建議用途</div></div>
+<div class="r"><div>微軟 · 14B · MIT</div><div class="num" data-k="上下文">16,000</div><div data-k="法文">原廠並未支援</div><div data-k="用途">英文文件的推理與邏輯運算，適合規格受限的機器</div></div>
+<div class="r"><div>OpenAI · 21B，啟用 3.6B · Apache 2.0</div><div class="num" data-k="上下文">131,000</div><div data-k="法文">MMMLU 法文 80.2%</div><div data-k="用途">推理與工具呼叫，16 GB 記憶體即可執行</div></div>
+<div class="r"><div>OpenAI · 117B，啟用 5.1B · Apache 2.0</div><div class="num" data-k="上下文">131,000</div><div data-k="法文">MMMLU 法文 84.6%</div><div data-k="用途">高強度推理與代理流程，單張 80 GB GPU</div></div>
+<div class="r"><div>IBM · 32B，啟用 9B · Apache 2.0</div><div class="num" data-k="上下文">128,000</div><div data-k="法文">十二種語言，包括法文</div><div data-k="用途">長篇卷宗、資料擷取、附出處引用的文件檢索</div></div>
+</div>
+<p class="mtxnote reveal"><b>閱讀說明。</b>「上下文」＝模型一次可讀取的 tokens 數量，依原廠公佈。二百頁的卷宗超過 16,000 tokens：這一欄決定模型能否容納整份文件。<br/><b>資料來源。</b>微軟 Phi-4 模型說明書：14B、MIT、上下文 16,000，並註明「not intended to support multilingual use」。OpenAI gpt-oss 模型報告（arXiv 2508.10925）：兩個尺寸的上下文均為 131,072，高強度推理下 MMMLU 法文 120b 為 84.6%、20b 為 80.2%；記憶體依 OpenAI 公佈，20b 為 16 GB，120b 需單張 80 GB GPU。IBM Granite 4.0 H-Small 模型說明書：32B、啟用 9B、Apache 2.0、上下文 128,000、十二種語言包括法文。<br/><b>保留意見。</b>MMMLU 是翻譯成十四種語言的一般知識選擇題，並不衡量法文法律文書撰寫能力。IBM 亦指出非英文的表現可能有差異。法文能力應在評估階段用你的文件驗證，而非依賴排行榜。</p>
 </div>
 <div class="panel" id="c-donnees">
 <div class="phead">第二層 · 你的資料</div>
@@ -1054,7 +1137,7 @@ footer p{font-size:12px}
 </div>
 </div>
 </section>
-<section id="faq">
+<section class="light" id="faq">
 <div class="wrap">
 <div class="sec-head reveal"><span class="n">08</span><span class="micro">常見問題</span></div>
 <h2 class="reveal">簽約之前，客戶都會問<em>這些問題。</em></h2>
@@ -1062,12 +1145,14 @@ footer p{font-size:12px}
 <div id="faqrows" style="margin-top:44px;max-width:880px">
 <div class="mrow reveal"><div class="top"><span class="n">01</span><h3>甚麼是本地主權 AI？</h3><span class="pm"></span></div><div class="body"><p>本地 AI 在你自己控制的主機上運行，不是在供應商的雲端。主權，就是它不靠任何外部服務都能運作：模型、你的資料、主機和維護，全部留在你的範圍內。Soveryn 把這台主機裝在你的辦公地方，法國或香港都可以。</p></div></div>
 <div class="mrow reveal"><div class="top"><span class="n">02</span><h3>本地部署與離網隔離，有甚麼分別？</h3><span class="pm"></span></div><div class="body"><p>本地部署，即是裝在你自己的處所。主機仍然可能連線到互聯網：更新、遙測、授權檢查。離網隔離，即是再沒有任何通往外部的路徑。後者才是我們當着你面前拔除寬頻路由器所證明的層次。</p></div></div>
-<div class="mrow reveal"><div class="top"><span class="n">03</span><h3>ChatGPT 或 Claude 可以裝在本地嗎？</h3><span class="pm"></span></div><div class="body"><p>不可以。它們的模型無法下載：開發商沒有公開權重。我們裝的是開放權重模型，檔案是公開的：Mistral、Qwen、Llama、Gemma。這是 AI 能在你處所運行、又不對外連線的技術前提。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">03</span><h3>ChatGPT 或 Claude 可以裝在本地嗎？</h3><span class="pm"></span></div><div class="body"><p>ChatGPT 與 Claude 這兩個產品不行：它們的模型無法下載，原廠不公開權重。我們安裝的是開放權重模型，檔案公開：Mistral、Qwen、DeepSeek、Llama、Gemma、Phi、gpt-oss 及 Granite。這裏有個分別要留意：<b>gpt-oss 是 OpenAI 以開放權重發佈的模型</b>，與 ChatGPT 不同。它在你的機器上執行，不需要 OpenAI 帳戶，也不會向 OpenAI 發出任何請求。原廠公開一個開放模型，並不會因此取得你資料的任何存取權。</p></div></div>
 <div class="mrow reveal"><div class="top"><span class="n">04</span><h3>沒有互聯網，AI 還能運作嗎？</h3><span class="pm"></span></div><div class="body"><p>可以，這正是我們在評估時做的測試。寬頻路由器拔除之後，主機繼續分析你的文件，並產出摘要報告。模型、索引和介面都已預先裝好：使用時不需要任何連線。</p></div></div>
-<div class="mrow reveal"><div class="top"><span class="n">05</span><h3>跑一個開放權重模型，需要甚麼硬件？</h3><span class="pm"></span></div><div class="body"><p>視乎模型和你文件的長度。Ministral 3 8B 用 16 GB 記憶體即可，Qwen3 32B 要 48 GB，Llama 4 Scout 要 128 GB。上面的對照表逐個模型列出最低記憶體。實際配置在評估時確定。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">05</span><h3>跑一個開放權重模型，需要甚麼硬件？</h3><span class="pm"></span></div><div class="body"><p>視模型與文件長度而定。Ministral 3 8B 可放進 16 GB 記憶體，Qwen3 32B 需要 48 GB，Llama 4 Scout 需要 128 GB。近期模型方面：OpenAI 公佈 gpt-oss-20b 可在 16 GB 內執行，gpt-oss-120b 可放進單張 80 GB GPU。上方矩陣列出每個模型的最低記憶體。實際配置在評估階段確定。</p></div></div>
 <div class="mrow reveal"><div class="top"><span class="n">06</span><h3>本地 AI 的成本，跟雲端授權怎樣比？</h3><span class="pm"></span></div><div class="body"><p>硬件一次買斷，屬於你：沒有按人頭計的授權，也沒有按用量計的訂閱。報價會把硬件，跟安裝、培訓及維護的服務分開列。20 分鐘評估先確定合適的規格，之後才談承諾。</p></div></div>
 <div class="mrow reveal"><div class="top"><span class="n">07</span><h3>使用時需要開發人員嗎？</h3><span class="pm"></span></div><div class="body"><p>不需要。安裝、設定你的文件範本、培訓，全部上門在半日內完成。你的團隊在介面上，用真實檔案工作。更新和跟進由我們負責。</p></div></div>
 <div class="mrow reveal"><div class="top"><span class="n">08</span><h3>你的資料會用來訓練模型嗎？</h3><span class="pm"></span></div><div class="body"><p>不會。模型只是執行，不會再訓練，亦沒有任何東西離開主機。模型開發商收不到查詢、遙測或文件。你的檔案由輸入掃描到成品輸出，都留在你的範圍內。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">09</span><h3>這些模型全部支援法文嗎？</h3><span class="pm"></span></div><div class="body"><p>並非全部支援，而這是選型條件，不是細節。<b>微軟的 Phi 是為英文而設</b>：其模型說明書明確指出不支援多語言用途。我們只把它用於英文文件的推理工作。<b>IBM 的 Granite 列出十二種語言，包括法文</b>，上下文視窗達 128,000 tokens，適合長篇卷宗。<b>OpenAI 的 gpt-oss</b> 在 MMMLU 法文測驗中，120b 版本取得 84.6%，20b 版本取得 80.2%（高強度推理）。必須誠實說明：MMMLU 是翻譯而成的一般知識選擇題，並非法文法律文書撰寫測試。我們會在評估階段用你自身的文件驗證法文表現，任何無法應付你工作語言的模型都會被剔除。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">10</span><h3>你們如何為我的用途挑選模型？</h3><span class="pm"></span></div><div class="body"><p>按三個條件，依次為：文件的語言、文件的長度、機器的記憶體。用英文模型處理法文卷宗，會產出看似合理但錯誤的內容：這是我們首先要排除的風險。其次是上下文視窗，因為二百頁的卷宗一經切割就會有損失。最後是可用記憶體，它決定模型的大小。上方的用途表提供起點，評估階段會用你的文件確認。</p></div></div>
 </div>
 </div>
 </section>
@@ -1105,7 +1190,7 @@ footer p{font-size:12px}
 </div>
 </div>
 </section>
-<footer>
+<footer class="light">
 <div class="wrap">
 <img alt="Soveryn" src="../assets/logo-horizontal-white.svg"/>
 <p>Soveryn · 本地主權 AI，裝在你自己的地方 · 法國及香港</p>
