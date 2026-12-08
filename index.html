@@ -122,16 +122,28 @@ section{padding:120px 0;position:relative;z-index:2}
 .ghost{font-size:13px;font-weight:500;text-decoration:none;color:var(--gris);border-bottom:1px solid var(--hair);padding-bottom:3px;transition:color .5s var(--ease),border-color .5s var(--ease)}
 .ghost:hover{color:var(--text);border-color:var(--vio2)}
 /* visuel hero : node pill + cône lumineux + écu pixel */
-.emit{position:relative;height:420px;display:flex;align-items:center;justify-content:flex-start}
-.emit .cone{position:absolute;left:120px;top:50%;width:520px;height:340px;transform:translateY(-50%);background:conic-gradient(from 90deg at 0% 50%, transparent -34deg, rgba(124,58,237,.5) -10deg, rgba(167,139,250,.65) 0deg, rgba(124,58,237,.5) 10deg, transparent 34deg);filter:blur(26px);animation:conepulse 7s var(--ease) infinite alternate}
+.emit{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:8px}
+.emithead{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.emit .cone{position:absolute;left:50%;top:64px;width:min(420px,92%);height:calc(100% - 96px);transform:translateX(-50%);background:conic-gradient(from 180deg at 50% 0%, transparent -30deg, rgba(124,58,237,.5) -8deg, rgba(167,139,250,.65) 0deg, rgba(124,58,237,.5) 8deg, transparent 30deg);filter:blur(26px);animation:conepulse 7s var(--ease) infinite alternate}
 @keyframes conepulse{from{opacity:.7;filter:blur(30px)}to{opacity:1;filter:blur(18px)}}
 .emit .node{position:relative;z-index:2;display:inline-flex;align-items:center;gap:14px;border:1px solid var(--hair-v);border-radius:999px;padding:16px 26px;background:rgba(11,11,18,.7);backdrop-filter:blur(8px);font-size:18px;font-weight:600;letter-spacing:-.01em}
 .emit .node .plus{color:var(--vio2);font-size:22px}
 .emit .node .bar{width:1.5px;height:30px;background:linear-gradient(180deg,transparent,var(--vio1),transparent);box-shadow:0 0 14px var(--vio2)}
-.emit .word{position:relative;z-index:2;margin-left:18px;font-size:clamp(22px,2.6vw,34px);font-weight:600;letter-spacing:-.02em;background:linear-gradient(100deg,#fff,var(--vio2) 55%,var(--vio4));-webkit-background-clip:text;background-clip:text;color:transparent}
-.emit .pix{position:absolute;right:0;bottom:0;display:grid;grid-template-columns:repeat(13,1fr);gap:3px;width:min(180px,40vw);z-index:2}
-.emit .pix i{aspect-ratio:1;border-radius:2px;background:transparent;opacity:0;transform:scale(.4);transition:opacity .5s var(--ease),transform .5s var(--ease)}
-.emit .pix.on i.f{opacity:1;transform:scale(1)}
+.emit .word{position:relative;z-index:2;font-size:clamp(22px,2.6vw,34px);font-weight:600;letter-spacing:-.02em;background:linear-gradient(100deg,#fff,var(--vio2) 55%,var(--vio4));-webkit-background-clip:text;background-clip:text;color:transparent}
+.emit .srv{position:relative;width:340px;height:auto;margin:14px auto 0;z-index:2;overflow:visible;animation:srvfloat 7s var(--ease) infinite alternate}
+.srv .flow{stroke-dasharray:3 6;animation:dashmove 1.5s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-18}}
+@keyframes srvfloat{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+.srv text{font-family:var(--sans);font-weight:600;letter-spacing:.08em}
+.srv .think .star{transform-box:fill-box;transform-origin:center;animation:thinkstar 1.5s var(--ease) infinite}
+@keyframes thinkstar{0%,100%{opacity:.3;transform:scale(.62) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+.srv .shimmer{animation:shimmersweep 2.6s linear infinite}
+@keyframes shimmersweep{from{transform:translateX(-24px)}to{transform:translateX(84px)}}
+.srv .llm{animation:llmpulse 2.4s var(--ease) infinite}
+@keyframes llmpulse{0%,100%{opacity:.45}12%{opacity:1}32%{opacity:.45}}
+.srv .led{animation:corepulse 2.6s var(--ease) infinite}
+.srv .slot_led{animation:slotblink 3.4s var(--ease) infinite}
+@keyframes slotblink{0%,100%{opacity:.35}45%{opacity:1}}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--hair)}
 .stats div{padding:26px 30px 26px 0}
 .stats div+div{border-left:1px solid var(--hair);padding-left:30px}
@@ -166,7 +178,12 @@ section{padding:120px 0;position:relative;z-index:2}
 .cols i{position:absolute;bottom:-14%;width:15%;height:118%;background:linear-gradient(180deg,rgba(167,139,250,0) 0%,rgba(124,58,237,.20) 46%,rgba(167,139,250,.06) 100%);filter:blur(52px);transform-origin:bottom center;animation:colrise 13s var(--ease) infinite alternate}
 @keyframes colrise{from{opacity:.3;transform:scaleY(.7) skewX(-4deg)}to{opacity:.8;transform:scaleY(1) skewX(3deg)}}
 .stagewrap{margin-top:48px;position:relative;z-index:2}
-.preuve{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+.preuve{display:block}
+.preuve .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:52px}
+.preuve .steps::before{left:26px;right:26px;top:26px;bottom:auto;width:auto;height:1px;background:linear-gradient(90deg,var(--hair-v),var(--hair))}
+.preuve .steps>div,.preuve .steps>div:last-child{grid-template-columns:1fr;gap:16px;padding:0;border:0}
+.preuve .steps>div>div{padding-top:0}
+.preuve .chips{margin-top:36px}
 .steps>div{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--hair)}
 .steps>div:last-child{border-bottom:1px solid var(--hair)}
 .steps .n{font-family:var(--sans);font-weight:600;font-size:20px;color:var(--vio2)}
@@ -190,14 +207,18 @@ section{padding:120px 0;position:relative;z-index:2}
 .legend i{width:14px;height:2px;border-radius:2px;display:inline-block}
 .legend .k1{background:var(--vio3)}
 .legend .k2{background:var(--vio1);box-shadow:0 0 8px var(--vio2)}
-.legend .k3{width:8px;height:8px;border-radius:50%;background:transparent;border:1px solid var(--vio2)}
+.legend .k3{background:var(--gris2)}
 
 /* marques de modèles */
 .heroright{position:relative}
 .brands{margin-top:26px;padding-top:20px;border-top:1px solid var(--hair)}
-.brandbox{position:absolute;left:0;top:250px;width:min(330px,calc(100% - 200px));display:flex;flex-direction:column;gap:10px}
-.brandbox .cap{font-family:var(--micro);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris2)}
-.brandbox .row{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.brandbox{position:relative;z-index:2;width:100%;margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.brandbox .cap{font-family:var(--micro);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris2);text-align:center}
+.brandbox .row{display:flex;flex-direction:row;justify-content:center;align-items:stretch;flex-wrap:wrap;gap:6px}
+.brandbox .brand{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:7px;row-gap:1px;align-items:center;padding:7px 10px;border-radius:14px}
+.brandbox .brand svg{grid-row:1/3;width:17px;height:17px}
+.brandbox .brand b{font-size:12.5px}
+.brandbox .brand i{font-size:9px}
 .brand{display:inline-flex;align-items:center;gap:11px;line-height:1.2;padding:6px 14px 6px 11px;border:1px solid var(--hair);border-radius:999px;background:rgba(18,18,28,.6);transition:border-color .4s var(--ease),transform .4s var(--ease),background .4s var(--ease)}
 .brand:hover{border-color:var(--hair-v);transform:translateY(-3px);background:rgba(124,58,237,.10)}
 .brand svg{width:19px;height:19px;fill:var(--vio1);flex:0 0 auto}
@@ -515,10 +536,9 @@ footer p{font-size:12px}
   html{scroll-behavior:auto}
   .reveal{transform:none;transition:opacity .2s ease}
   .sheet a{transform:none;transition:opacity .2s ease}
-  .ticker .track,.beam,.emit .cone,.cols i,#perim .front,#perim .pulse{animation:none}
+  .ticker .track,.beam,.emit .cone,.cols i,#perim .front,#perim .pulse,.emit .srv,.srv .think .star,.srv .shimmer,.srv .llm,.srv .led,.srv .slot_led,.srv .flow{animation:none}
   .statement .big .w{color:var(--text)}
   .cursor{display:none}
-  .emit .pix i{transition:opacity .2s ease;transform:none}
   *{transition-duration:.01ms !important}
 }
 @media(max-width:960px){
@@ -536,9 +556,9 @@ footer p{font-size:12px}
   .nav img{height:24px}
   .hero{padding-top:128px}
   .hero .grid{grid-template-columns:1fr;gap:40px;padding-bottom:52px}
-  .emit{height:300px}
-  .emit .cone{left:90px;width:min(340px,calc(100% - 90px));height:240px}
-  .emit .pix{width:120px}
+  .emit{padding-top:6px}
+  .emit .cone{top:56px;width:min(300px,92%);height:calc(100% - 84px)}
+  .emit .srv{width:240px;margin-top:10px}
   .stats{grid-template-columns:1fr 1fr}
   .stats div{padding:20px 18px 20px 0}
   .stats div+div{padding-left:18px}
@@ -556,11 +576,15 @@ footer p{font-size:12px}
   .steps .n,.ops .n,.install .steps2 .n{width:44px;height:44px;font-size:13px}
   .steps>div,.ops>div,.install .steps2>div{grid-template-columns:44px 1fr;gap:16px}
   .preuve,.metiers,.install,.couches{grid-template-columns:1fr;gap:40px}
+  .preuve .steps{grid-template-columns:1fr;gap:0;margin-top:40px}
+  .preuve .steps::before{left:21px;right:auto;top:34px;bottom:34px;width:1px;height:auto;background:linear-gradient(180deg,var(--hair-v),var(--hair))}
+  .preuve .steps>div,.preuve .steps>div:last-child{grid-template-columns:44px 1fr;gap:16px;padding:16px 0}
+  .preuve .steps>div>div{padding-top:12px}
   .stage{padding:10px 10px 0}
-  #perim text{font-size:17px}
-  #perim .tiny{font-size:13px}
-  .brandbox{position:static;width:auto;display:block;margin-top:26px}
-  .brandbox .row{flex-direction:row;flex-wrap:wrap;gap:8px;margin-top:16px}
+  #perim text{font-size:13px}
+  #perim .tiny{font-size:10.5px}
+  .brandbox{margin-top:8px}
+  .brandbox .row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .brand{padding:8px 13px 8px 11px;gap:9px}
   .brand svg{width:17px;height:17px}
   .brand b{font-size:12.5px}
@@ -656,13 +680,13 @@ footer p{font-size:12px}
         </div>
       </div>
       <div class="heroright">
-      <div class="emit reveal" aria-hidden="true">
+      <div class="emit reveal">
         <div class="cone"></div>
-        <div class="node"><span class="plus">✦</span> Soveryn <span class="bar"></span></div>
-        <div class="word">IA souveraine</div>
-        <div class="pix" id="pixhero"></div>
-      </div>
-
+        <div class="emithead">
+          <div class="node"><span class="plus">✦</span> Soveryn <span class="bar"></span></div>
+          <div class="word">IA souveraine</div>
+        </div>
+        <svg class="srv" id="herosrv" viewBox="-38 -22 200 200" role="img" aria-label="Illustration : le serveur Soveryn posé dans vos locaux, bouclier et cadenas, éclairé par le faisceau souverain."></svg>
         <div class="brandbox reveal">
           <div class="cap">Modèles open-weight · on-premise</div>
           <div class="row">
@@ -672,6 +696,7 @@ footer p{font-size:12px}
             <span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg><b>Gemma</b><i>Google · USA</i></span>
           </div>
         </div>
+      </div>
         <div class="brands reveal">
           <p class="note">Un modèle open-weight se télécharge une fois, puis tourne sur votre machine : c'est de l'IA on-premise. L'éditeur n'a aucun accès à vos données : ni requête, ni télémétrie, ni appel retour. Le pays de l'éditeur reste un critère d'audit, pas un risque d'exécution.</p>
         </div>
@@ -708,28 +733,26 @@ footer p{font-size:12px}
     <p class="lede reveal" style="margin-top:18px">Lors de l'audit sur site, nous débranchons physiquement le câble réseau de la machine devant vos équipes, avant de lancer l'analyse de vos documents. C'est le seul moyen de prouver qu'une IA est hors réseau, et pas seulement hébergée chez vous. Aucune promesse marketing : une preuve technique immédiate.</p>
     <div class="stagewrap" id="stagewrap">
       <div class="preuve">
-        <div>
-          <div class="steps">
-            <div class="reveal"><span class="n">01</span><div><h3>Le câble tombe</h3><p>Devant vos équipes, réseau coupé. Aucun appel sortant ne reste possible.</p></div></div>
-            <div class="reveal"><span class="n">02</span><div><h3>Vos pièces entrent</h3><p>Un scan de conclusions adverses, un bilan, un cahier des charges. Vos vrais dossiers, pas une démo jouet.</p></div></div>
-            <div class="reveal"><span class="n">03</span><div><h3>Le livrable sort</h3><p>Une note de synthèse .docx, sourcée page par page. Le métier exécuté, pas une conversation.</p></div></div>
-          </div>
-          <div class="chips reveal"><span class="chip">Mistral · France</span><span class="chip">Qwen · Chine</span><span class="chip">Llama · Meta</span><span class="chip">Gemma · Google</span><span class="chip">0 appel sortant</span></div>
-        </div>
         <div class="reveal">
           <div class="stage">
-            <svg id="perim" viewBox="0 100 620 284" role="img" aria-label="Scène : le câble réseau traverse le périmètre souverain et alimente les clouds externes. Débranché, le périmètre se scelle et l'IA locale continue de tourner."></svg>
+            <svg id="perim" class="srv" viewBox="0 0 1160 470" role="img" aria-label="Comparaison animée : à gauche l'IA cloud, vos pièces partent vers des serveurs étrangers ; à droite l'IA souveraine, le serveur tourne dans votre périmètre. Un même câble réseau alimente les deux. Débranché, le cloud ne répond plus, le serveur souverain continue."></svg>
             <div class="stagebar">
               <button class="pill" id="cable" type="button" aria-pressed="false">Débrancher le câble <span class="ic">⏻</span></button>
               <span class="read" id="cablelab"><b>26 appels sortants</b> · données exposées</span>
             </div>
           </div>
           <div class="legend">
+            <span><i class="k2"></i>Données qui sortent</span>
             <span><i class="k1"></i>Périmètre souverain</span>
-            <span><i class="k2"></i>Données sortantes</span>
-            <span><i class="k3"></i>Service externe</span>
+            <span><i class="k3"></i>Réseau coupé</span>
           </div>
         </div>
+        <div class="steps">
+          <div class="reveal"><span class="n">01</span><div><h3>Le câble tombe</h3><p>Devant vos équipes, réseau coupé. Aucun appel sortant ne reste possible.</p></div></div>
+          <div class="reveal"><span class="n">02</span><div><h3>Vos pièces entrent</h3><p>Un scan de conclusions adverses, un bilan, un cahier des charges. Vos vrais dossiers, pas une démo jouet.</p></div></div>
+          <div class="reveal"><span class="n">03</span><div><h3>Le livrable sort</h3><p>Une note de synthèse .docx, sourcée page par page. Le métier exécuté, pas une conversation.</p></div></div>
+        </div>
+        <div class="chips reveal"><span class="chip">Mistral · France</span><span class="chip">Qwen · Chine</span><span class="chip">Llama · Meta</span><span class="chip">Gemma · Google</span><span class="chip">0 appel sortant</span></div>
       </div>
     </div>
   </div>
@@ -1070,7 +1093,7 @@ footer p{font-size:12px}
 <script id="i18n-data">
 window.T = {
   ticker: ["Données sensibles", "Secret professionnel", "Brevets & secrets de fabrication", "Dossiers patients", "KYC/AML", "Contrats classifiés", "Données fiscales & paie", "Dossiers M&A"],
-  diag: { out: "HORS PÉRIMÈTRE", usa: "CLOUD · USA", chine: "CLOUD · CHINE", saas: "SAAS IA", analyse: "ANALYSE LOCALE", org: "VOTRE ORGANISATION", on: "IA LOCALE · ALLUMÉE", still: "TOUJOURS ALLUMÉE", perim: "PÉRIMÈTRE SOUVERAIN", sealed: "PÉRIMÈTRE SCELLÉ" },
+  diag: { cloud: "IA CLOUD", sov: "IA SOUVERAINE", foreign: "SERVEURS ÉTRANGERS", pieces: "VOS PIÈCES", leaks: "VOS DONNÉES SORTENT", dead: "AUCUNE RÉPONSE", stays: "VOS DONNÉES RESTENT", still: "TOUJOURS ALLUMÉE", perim: "PÉRIMÈTRE SOUVERAIN", sealed: "PÉRIMÈTRE SCELLÉ", posts: "VOS POSTES", vs: "VS", think: "RÉFLÉCHIT" },
   cable: { off: "Débrancher le câble", on: "Rebrancher le câble", read0: "<b>0 appel sortant</b> · l'IA continue de tourner", read26: "<b>26 appels sortants</b> · données exposées" },
   menu: { open: "Ouvrir le menu", close: "Fermer le menu" },
   form: { subject: "Demande d'audit Soveryn · ", body: "Demande d'audit Soveryn (20 minutes)\n\nNom : {nom}\nEmail : {email}\nProfession : {prof}\nBesoin : {msg}", doneMail: "Relisez-la, puis envoyez-la nous. Nous répondons sous un jour ouvré avec un créneau d'audit.", doneCopy: "Copiez-la et envoyez-la à votre contact Soveryn. L'envoi direct par email sera activé à la mise en ligne.", copied: "Demande copiée.", copyFail: "Copie impossible : sélectionnez le texte manuellement." }
@@ -1085,32 +1108,114 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .12 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-/* écu pixel, rampe violette (univers lumineux) */
-const M = [
-  ".............",
-  ".XXXXXXXXXXX.",
-  ".X.........X.",
-  ".X....o....X.",
-  ".X...ooo...X.",
-  ".X....o....X.",
-  ".X.........X.",
-  ".X......o..X.",
-  ".X.....ooo.X.",
-  ".X......o..X.",
-  ".X.........X.",
-  "..X.......X..",
-  "...X.....X...",
-  "....XXXXX...."
-];
-const ramp = ["#C4B5FD", "#A78BFA", "#8B5CF6", "#7C3AED", "#5B21B6"];
-const pix = document.getElementById("pixhero");
-M.forEach((row, y) => row.split("").forEach((c, x) => {
-  const i = document.createElement("i");
-  if (c !== ".") { i.className = "f"; i.style.background = c === "o" ? "#F4F4F6" : ramp[Math.min(4, Math.floor(y / 3))]; i.style.transitionDelay = ((x + y) * 26) + "ms"; }
-  pix.appendChild(i);
-}));
-new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) pix.classList.add("on"); }), { threshold: .3 }).observe(pix);
-setTimeout(() => pix.classList.add("on"), 1600);
+/* SVG partagés : serveur isométrique + bouclier + cadenas, utilisés au hero et dans la preuve */
+const NS = "http://www.w3.org/2000/svg";
+function mk(n, a, p) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function tx(p, x, y, s, fill, size, anchor, cls) {
+  const t = mk("text", { x, y, fill, "font-size": size || 11, "text-anchor": anchor || "middle" }, p);
+  if (cls) t.setAttribute("class", cls);
+  t.textContent = s; return t;
+}
+function svgDefs(svg, pfx) {
+  const d = mk("defs", {}, svg);
+  const f = mk("filter", { id: pfx + "-glow", x: "-80%", y: "-80%", width: "260%", height: "260%" }, d);
+  mk("feGaussianBlur", { stdDeviation: "3.4", result: "b" }, f);
+  const m = mk("feMerge", {}, f); mk("feMergeNode", { in: "b" }, m); mk("feMergeNode", { in: "SourceGraphic" }, m);
+  const g = mk("linearGradient", { id: pfx + "-body", x1: "0", y1: "0", x2: "0", y2: "1" }, d);
+  mk("stop", { offset: "0%", "stop-color": "#1A1A30" }, g); mk("stop", { offset: "100%", "stop-color": "#07070C" }, g);
+  const t = mk("linearGradient", { id: pfx + "-top", x1: "0", y1: "0", x2: "1", y2: "1" }, d);
+  mk("stop", { offset: "0%", "stop-color": "#2A2A48" }, t); mk("stop", { offset: "100%", "stop-color": "#15152A" }, t);
+  const p = mk("linearGradient", { id: pfx + "-plate", x1: "0", y1: "0", x2: "1", y2: "0" }, d);
+  mk("stop", { offset: "0%", "stop-color": "#C4B5FD", "stop-opacity": ".14" }, p);
+  mk("stop", { offset: "100%", "stop-color": "#C4B5FD", "stop-opacity": ".03" }, p);
+  const r = mk("radialGradient", { id: pfx + "-halo", cx: "50%", cy: "50%", r: "50%" }, d);
+  mk("stop", { offset: "0%", "stop-color": "#7C3AED", "stop-opacity": ".55" }, r);
+  mk("stop", { offset: "100%", "stop-color": "#7C3AED", "stop-opacity": "0" }, r);
+  const sw = mk("linearGradient", { id: pfx + "-shim", x1: "0", y1: "0", x2: "1", y2: "0" }, d);
+  mk("stop", { offset: "0%", "stop-color": "#E9E2FF", "stop-opacity": "0" }, sw);
+  mk("stop", { offset: "50%", "stop-color": "#E9E2FF", "stop-opacity": ".16" }, sw);
+  mk("stop", { offset: "100%", "stop-color": "#E9E2FF", "stop-opacity": "0" }, sw);
+  const cp = mk("clipPath", { id: pfx + "-scr" }, d);
+  mk("rect", { x: 10, y: 82, width: 76, height: 26, rx: 5 }, cp);
+  return { glow: "url(#" + pfx + "-glow)", body: "url(#" + pfx + "-body)", top: "url(#" + pfx + "-top)", plate: "url(#" + pfx + "-plate)", halo: "url(#" + pfx + "-halo)", shim: "url(#" + pfx + "-shim)", scr: "url(#" + pfx + "-scr)" };
+}
+/* marques des modèles open-weight : relues depuis les pastilles du hero, source unique */
+const LLM_PATHS = Array.from(document.querySelectorAll(".brandbox .brand svg path")).map(p => p.getAttribute("d"));
+/* étoile 4 branches du logo Soveryn (assets/logo-icon.svg), recentrée sur 0,0 */
+const STAR_D = "M0 -24 C2.9 -8.4 8.4 -2.9 24 0 C8.4 2.9 2.9 8.4 0 24 C-2.9 8.4 -8.4 2.9 -24 0 C-8.4 -2.9 -2.9 -8.4 0 -24 Z";
+/* socle isométrique arrondi : dessus + tranche extrudée, traces de circuit */
+function drawPlinth(parent, D, x, y, s, w) {
+  const g = mk("g", { transform: "translate(" + x + "," + y + ") scale(" + s + ")" }, parent);
+  const hw = w / 2, d = w * .22;
+  mk("ellipse", { cx: hw * .55, cy: 16, rx: hw * 1.5, ry: d * .8, fill: D.halo, opacity: .4 }, g);
+  mk("path", { d: "M0 0 L" + w + " 0 L" + (w + d) + " " + (-d * .55) + " L" + d + " " + (-d * .55) + " Z", fill: D.plate, stroke: "rgba(255,255,255,.14)", "stroke-width": 1, "stroke-linejoin": "round" }, g);
+  mk("path", { d: "M0 0 L" + w + " 0 L" + w + " 7 L0 7 Z", fill: "#0A0A14", stroke: "rgba(255,255,255,.08)", "stroke-width": .8 }, g);
+  mk("path", { d: "M" + w + " 0 L" + (w + d) + " " + (-d * .55) + " L" + (w + d) + " " + (-d * .55 + 7) + " L" + w + " 7 Z", fill: "#07070E", stroke: "rgba(255,255,255,.06)", "stroke-width": .8 }, g);
+  mk("path", { d: "M" + (w * .16) + " " + (-d * .18) + " L" + (w * .4) + " " + (-d * .18) + " L" + (w * .48) + " " + (-d * .34) + " L" + (w * .78) + " " + (-d * .34), fill: "none", stroke: "rgba(196,181,253,.30)", "stroke-width": .9 }, g);
+  mk("circle", { cx: w * .16, cy: -d * .18, r: 1.6, fill: "rgba(196,181,253,.5)" }, g);
+  mk("circle", { cx: w * .78, cy: -d * .34, r: 1.6, fill: "rgba(196,181,253,.5)" }, g);
+  return g;
+}
+/* tour serveur en relief : faces dessus / avant / droite à gradients distincts, biseaux,
+   4 baies à tirets lumineux, bouclier cadenassé glow sur la face droite, socle à circuits */
+function drawServer(parent, D, x, y, s, opts) {
+  const o = opts || {};
+  const g = mk("g", { transform: "translate(" + x + "," + y + ") scale(" + s + ")" }, parent);
+  drawPlinth(g, D, -18, 152, 1, 140);
+  mk("path", { d: "M0 0 L30 -16 L126 -16 L96 0 Z", fill: D.top, stroke: "rgba(196,181,253,.5)", "stroke-width": 1.2, "stroke-linejoin": "round" }, g);
+  mk("path", { d: "M96 0 L126 -16 L126 134 L96 150 Z", fill: "#0A0A15", stroke: "rgba(196,181,253,.32)", "stroke-width": 1.1, "stroke-linejoin": "round" }, g);
+  mk("path", { d: "M0 0 L96 0 L96 150 L0 150 Z", fill: D.body, stroke: "rgba(196,181,253,.55)", "stroke-width": 1.3, "stroke-linejoin": "round" }, g);
+  mk("path", { d: "M3.5 3.5 L92.5 3.5 L92.5 146.5 L3.5 146.5 Z", fill: "none", stroke: "rgba(255,255,255,.07)", "stroke-width": 1 }, g);
+  mk("line", { x1: 6, y1: 1.4, x2: 90, y2: 1.4, stroke: "rgba(233,226,255,.5)", "stroke-width": 1.2 }, g);
+  mk("line", { x1: 97.4, y1: 1, x2: 124.6, y2: -14, stroke: "rgba(233,226,255,.28)", "stroke-width": 1 }, g);
+  for (let i = 0; i < 4; i++) {
+    const sy = 10 + i * 17;
+    mk("rect", { x: 10, y: sy, width: 76, height: 12, rx: 3, fill: "#04040A", stroke: "rgba(139,92,246,.38)", "stroke-width": .9 }, g);
+    mk("rect", { x: 10, y: sy, width: 76, height: 3, rx: 1.5, fill: "rgba(255,255,255,.05)" }, g);
+    for (let j = 0; j < 4; j++) mk("rect", { x: 16 + j * 7, y: sy + 3.5, width: 4, height: 5, rx: 1.2, fill: j === 3 ? "#C4B5FD" : "#8B5CF6", opacity: j === 3 ? .95 : .6 }, g);
+    mk("circle", { cx: 79, cy: sy + 6, r: 2.1, fill: "#C4B5FD", class: "slot_led", style: "animation-delay:" + (i * .45).toFixed(2) + "s" }, g);
+  }
+  mk("rect", { x: 10, y: 82, width: 76, height: 26, rx: 5, fill: "#04040A", stroke: "rgba(139,92,246,.4)", "stroke-width": .9 }, g);
+  const scr = mk("g", { "clip-path": D.scr }, g);
+  mk("rect", { x: 10, y: 82, width: 18, height: 26, fill: D.shim, class: "shimmer" }, scr);
+  tx(g, 48, 91, T.diag.think, "#A78BFA", 6.5, "middle");
+  const th = mk("g", { class: "think" }, g);
+  [[38, .13], [48, .18], [58, .13]].forEach((c, i) => {
+    const sg = mk("g", { transform: "translate(" + c[0] + ",99) scale(" + c[1] + ")" }, th);
+    mk("path", { d: STAR_D, fill: "#C4B5FD", class: "star", style: "animation-delay:" + (i * .22).toFixed(2) + "s" }, sg);
+  });
+  for (let i = 0; i < LLM_PATHS.length; i++) {
+    const bx = 10 + i * 21;
+    mk("rect", { x: bx, y: 114, width: 18, height: 18, rx: 4, fill: "#04040A", stroke: "rgba(139,92,246,.38)", "stroke-width": .9 }, g);
+    const mg = mk("g", { transform: "translate(" + (bx + 3) + ",117) scale(.5)", class: "llm", style: "animation-delay:" + (i * .6).toFixed(2) + "s" }, g);
+    mk("path", { d: LLM_PATHS[i], fill: "#C4B5FD" }, mg);
+  }
+  const sh = mk("g", { transform: "translate(99,42) skewY(-28) scale(.92)", filter: D.glow }, g);
+  mk("path", { d: "M13 0 L26 5 L26 17 C26 27 20 33 13 36 C6 33 0 27 0 17 L0 5 Z", fill: "rgba(124,58,237,.34)", stroke: "#C4B5FD", "stroke-width": 1.6, "stroke-linejoin": "round" }, sh);
+  mk("path", { d: "M9 15 v-4 a4 4 0 0 1 8 0 v4", fill: "none", stroke: "#E9E2FF", "stroke-width": 1.7 }, sh);
+  mk("rect", { x: 6.5, y: 15, width: 13, height: 11, rx: 2.4, fill: "#E9E2FF" }, sh);
+  mk("circle", { cx: 13, cy: 20, r: 1.7, fill: "#12121C" }, sh);
+  if (o.led !== false) mk("circle", { cx: 14, cy: 138, r: 3, fill: "#C4B5FD", class: "led", filter: D.glow }, g);
+  return g;
+}
+/* poste client : laptop isométrique sur socle, écran lumineux, clavier, LED */
+function drawLaptop(parent, D, x, y, s) {
+  const g = mk("g", { transform: "translate(" + x + "," + y + ") scale(" + s + ")" }, parent);
+  drawPlinth(g, D, -12, 30, 1, 84);
+  mk("path", { d: "M0 26 L44 26 L62 16 L18 16 Z", fill: D.top, stroke: "rgba(196,181,253,.4)", "stroke-width": 1, "stroke-linejoin": "round" }, g);
+  mk("path", { d: "M0 26 L44 26 L44 29 L0 29 Z", fill: "#0A0A14", stroke: "rgba(255,255,255,.08)", "stroke-width": .7 }, g);
+  for (let i = 0; i < 3; i++) mk("line", { x1: 8 + i * 3, y1: 23 - i * 2.4, x2: 40 + i * 3, y2: 23 - i * 2.4, stroke: "rgba(196,181,253,.3)", "stroke-width": 1 }, g);
+  mk("path", { d: "M18 16 L62 16 L62 -16 L18 -16 Z", fill: "#0B0B16", stroke: "rgba(196,181,253,.55)", "stroke-width": 1.2, "stroke-linejoin": "round" }, g);
+  mk("path", { d: "M21 13 L59 13 L59 -13 L21 -13 Z", fill: "rgba(124,58,237,.30)" }, g);
+  mk("line", { x1: 24, y1: -8, x2: 46, y2: -8, stroke: "#C4B5FD", "stroke-width": 1.6, opacity: .9 }, g);
+  mk("line", { x1: 24, y1: -3, x2: 54, y2: -3, stroke: "rgba(196,181,253,.55)", "stroke-width": 1.4 }, g);
+  mk("line", { x1: 24, y1: 2, x2: 40, y2: 2, stroke: "rgba(196,181,253,.4)", "stroke-width": 1.4 }, g);
+  mk("rect", { x: 46, y: 0, width: 10, height: 8, rx: 1.5, fill: "rgba(167,139,250,.5)" }, g);
+  mk("circle", { cx: 5, cy: 24, r: 1.8, fill: "#C4B5FD", class: "led", filter: D.glow }, g);
+  return g;
+}
+const heroSrv = document.getElementById("herosrv");
+if (heroSrv) { const D = svgDefs(heroSrv, "hs"); drawServer(heroSrv, D, 0, 0, 1, {}); }
 
 /* ticker */
 const items = T.ticker;
@@ -1131,79 +1236,153 @@ const cio = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .6 });
 document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
 
-/* scène preuve : le câble perce le dôme, on le débranche, le dôme se scelle, l'IA continue */
+/* scène preuve : deux plateaux, un même câble réseau. Débranché, le cloud ne répond plus, le serveur souverain continue */
 const svg = document.getElementById("perim");
-const NS = "http://www.w3.org/2000/svg";
-const GX = 430, GY = 336, R = 150;
-const MX = 352, MY = 244, MW = 156, MH = 86, PY = 300;
-const BX = GX - Math.sqrt(R * R - 36 * 36), BY = PY, JX = 232, JY = 262;
-function el(n, a, p) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
-function txt(x, y, s, fill, anchor, size, p) { const t = el("text", { x, y, fill, "text-anchor": anchor || "middle", "font-size": size || 11 }, p); t.textContent = s; return t; }
-const defs = el("defs", {});
-const glow = el("filter", { id: "glow", x: "-80%", y: "-80%", width: "260%", height: "260%" }, defs);
-el("feGaussianBlur", { stdDeviation: "3.4", result: "b" }, glow);
-const fm = el("feMerge", {}, glow); el("feMergeNode", { in: "b" }, fm); el("feMergeNode", { in: "SourceGraphic" }, fm);
-const dgrad = el("radialGradient", { id: "domefill", cx: "50%", cy: "100%", r: "100%" }, defs);
-el("stop", { offset: "0%", "stop-color": "#7C3AED", "stop-opacity": ".40" }, dgrad);
-el("stop", { offset: "100%", "stop-color": "#7C3AED", "stop-opacity": "0" }, dgrad);
-const bgrad = el("linearGradient", { id: "bodyg", x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
-el("stop", { offset: "0%", "stop-color": "#191932" }, bgrad);
-el("stop", { offset: "100%", "stop-color": "#050507" }, bgrad);
-const dmask = el("mask", { id: "dmask" }, defs);
-el("rect", { x: 0, y: 0, width: 620, height: 400, fill: "#fff" }, dmask);
-const hole = el("circle", { cx: BX, cy: BY, r: 17, fill: "#000" }, dmask);
+const narrow = matchMedia("(max-width:760px)");
+let cut = false, k = 0, target = 0, sparkT = 0, S = null;
+const prog = { p: reduce ? .7 : 0 };
 
-/* dôme souverain + sol */
-const domeD = "M" + (GX - R) + " " + GY + "A" + R + " " + R + " 0 0 1 " + (GX + R) + " " + GY;
-const dg = el("g", { mask: "url(#dmask)" });
-const dfill = el("path", { d: domeD + "Z", fill: "url(#domefill)", opacity: .5 }, dg);
-const arc = el("path", { d: domeD, fill: "none", stroke: "#A78BFA", "stroke-width": 1.6, opacity: .8, filter: "url(#glow)" }, dg);
-el("path", { d: "M" + (GX - R + 11) + " " + GY + "A" + (R - 11) + " " + (R - 11) + " 0 0 1 " + (GX + R - 11) + " " + GY, fill: "none", stroke: "#8B5CF6", "stroke-width": 1, opacity: .3 }, dg);
-el("line", { x1: GX - R - 26, y1: GY, x2: GX + R + 26, y2: GY, stroke: "rgba(139,92,246,.32)", "stroke-width": 1 });
-const bring = el("circle", { cx: BX, cy: BY, r: 13, fill: "none", stroke: "#C4B5FD", "stroke-width": 1.2, opacity: .8, filter: "url(#glow)" });
+function cloudPlate(g, w, h, D) {
+  const u = w / 520, v = h / 330, cx = 260 * u;
+  tx(g, 26 * u, 40 * v, T.diag.cloud, "#9A9AA6", 12, "start");
+  const cg = mk("g", { transform: "translate(" + cx + "," + 96 * v + ") scale(" + u + ")" }, g);
+  const CD = "M-80 30 C-100 30 -108 14 -98 2 C-104 -14 -88 -28 -72 -22 C-66 -46 -38 -58 -16 -46 C-2 -62 30 -60 40 -40 C62 -44 80 -26 74 -8 C92 -2 92 24 72 30 Z";
+  const cloudBack = mk("path", { d: CD, transform: "translate(9,7)", fill: "#0A0A15", stroke: "rgba(167,139,250,.28)", "stroke-width": 1.2, "stroke-linejoin": "round" }, cg);
+  const cloud = mk("path", { d: CD, fill: "rgba(124,58,237,.14)", stroke: "#A78BFA", "stroke-width": 1.6, "stroke-linejoin": "round" }, cg);
+  mk("path", { d: "M-66 -22 C-60 -44 -38 -55 -16 -44 C-2 -59 28 -57 38 -39", fill: "none", stroke: "rgba(233,226,255,.4)", "stroke-width": 1 }, cg);
+  const net = mk("g", {}, cg);
+  const N = [[-40, -8], [-10, -26], [22, -8], [-22, 12], [14, 16], [46, 2]];
+  [[0, 1], [1, 2], [0, 3], [3, 4], [2, 4], [2, 5], [4, 5]].forEach(e => mk("line", { x1: N[e[0]][0], y1: N[e[0]][1], x2: N[e[1]][0], y2: N[e[1]][1], stroke: "rgba(196,181,253,.45)", "stroke-width": 1 }, net));
+  N.forEach(p => mk("circle", { cx: p[0], cy: p[1], r: 3.4, fill: "#C4B5FD" }, net));
+  const cross = mk("g", { opacity: 0 }, cg);
+  mk("circle", { cx: 0, cy: -6, r: 26, fill: "#0B0B12", stroke: "#6A6A78", "stroke-width": 1.4 }, cross);
+  mk("line", { x1: -10, y1: -16, x2: 10, y2: 4, stroke: "#9A9AA6", "stroke-width": 2 }, cross);
+  mk("line", { x1: 10, y1: -16, x2: -10, y2: 4, stroke: "#9A9AA6", "stroke-width": 2 }, cross);
+  tx(g, cx, 172 * v, T.diag.foreign, "#6A6A78", 10, "middle", "tiny");
+  drawLaptop(g, D, 88 * u, 232 * v, .95 * u);
+  drawLaptop(g, D, 326 * u, 232 * v, .95 * u);
+  tx(g, cx, 292 * v, T.diag.posts, "#6A6A78", 10, "middle", "tiny");
+  const d1 = "M" + 126 * u + " " + 217 * v + " C" + 150 * u + " " + 180 * v + " " + 190 * u + " " + 150 * v + " " + 232 * u + " " + 126 * v;
+  const d2 = "M" + 364 * u + " " + 217 * v + " C" + 340 * u + " " + 180 * v + " " + 320 * u + " " + 150 * v + " " + 288 * u + " " + 126 * v;
+  const streams = [d1, d2].map(d => mk("path", { d, fill: "none", stroke: "rgba(196,181,253,.55)", "stroke-width": 1.3, class: "flow" }, g));
+  const dx = 420 * u, dy = 168 * v, dw = 76 * u, dh = 52 * v;
+  const doc = mk("g", {}, g);
+  mk("rect", { x: dx, y: dy, width: dw, height: dh, rx: 7 * u, fill: "#0B0B12", stroke: "rgba(255,255,255,.14)", "stroke-width": 1 }, doc);
+  for (let i = 0; i < 3; i++) mk("line", { x1: dx + 10 * u, y1: dy + (13 + i * 12) * v, x2: dx + dw - (i === 2 ? 30 : 10) * u, y2: dy + (13 + i * 12) * v, stroke: "rgba(196,181,253,.35)", "stroke-width": 1.4 }, doc);
+  streams.push(mk("path", { d: "M" + 352 * u + " " + 104 * v + " C" + 400 * u + " " + 118 * v + " " + 430 * u + " " + 140 * v + " " + 452 * u + " " + 168 * v, fill: "none", stroke: "rgba(196,181,253,.4)", "stroke-width": 1.2, class: "flow" }, g));
+  tx(g, dx + dw / 2, 236 * v, T.diag.pieces, "#6A6A78", 10, "middle", "tiny");
+  const guides = [d1, d2].map(d => mk("path", { d, fill: "none", stroke: "none" }, g));
+  const pk = [{ gi: 0, t: 0 }, { gi: 0, t: .5 }, { gi: 1, t: .25 }, { gi: 1, t: .75 }].map(p => ({ ...p, c: mk("circle", { r: 3, fill: "#C4B5FD", opacity: reduce ? 0 : .95, filter: D.glow }, g) }));
+  const dot = mk("circle", { cx: 16 * u, cy: 314 * v, r: 4, fill: "#C4B5FD", filter: D.glow }, g);
+  const st = tx(g, 26 * u, 318 * v, T.diag.leaks, "#C4B5FD", 11, "start");
+  return { cloud, cloudBack, net, cross, doc, guides, pk, st, dot, streams };
+}
 
-/* services externes, hors dôme */
-txt(60, 122, T.diag.out, "#6A6A78", "start", 10).setAttribute("class", "tiny");
-const OUT = [{ x: 92, y: 180, lab: T.diag.usa }, { x: 72, y: 262, lab: T.diag.chine }, { x: 92, y: 344, lab: T.diag.saas }];
-const links = OUT.map(o => {
-  const g = el("g", {});
-  const branch = el("line", { x1: JX, y1: JY, x2: o.x, y2: o.y, stroke: "#8B5CF6", "stroke-width": 1.2, opacity: .5 }, g);
-  const guide = el("path", { fill: "none", stroke: "none" }, g);
-  const node = el("circle", { cx: o.x, cy: o.y, r: 5, fill: "#0B0B12", stroke: "#A78BFA", "stroke-width": 1.3 }, g);
-  const lab = txt(o.x + 14, o.y + 4, o.lab, "#9A9AA6", "start", 12, g);
-  const pk = [0, .5].map(t => ({ c: el("circle", { r: 2.8, fill: "#C4B5FD", opacity: reduce ? 0 : .95, filter: "url(#glow)" }, g), t }));
-  return { o, branch, guide, node, lab, pk };
-});
-el("circle", { cx: JX, cy: JY, r: 3, fill: "#A78BFA", opacity: .8 });
-const trunk = el("path", { fill: "none", stroke: "#A78BFA", "stroke-width": 2.4, opacity: .7, "stroke-linecap": "round", filter: "url(#glow)" });
+function sovPlate(g, w, h, D) {
+  const u = w / 520, v = h / 330, cx = 260 * u, cy = 272 * v, rx = 210 * u, ry = 190 * v;
+  tx(g, 26 * u, 40 * v, T.diag.sov, "#A78BFA", 12, "start");
+  const fill = mk("path", { d: "M" + (cx - rx) + " " + cy + "A" + rx + " " + ry + " 0 0 1 " + (cx + rx) + " " + cy + "Z", fill: D.halo, opacity: .3 }, g);
+  const arc = mk("path", { d: "M" + (cx - rx) + " " + cy + "A" + rx + " " + ry + " 0 0 1 " + (cx + rx) + " " + cy, fill: "none", stroke: "#A78BFA", "stroke-width": 1.6, opacity: .8, filter: D.glow }, g);
+  mk("path", { d: "M" + (cx - rx + 11 * u) + " " + cy + "A" + (rx - 11 * u) + " " + (ry - 11 * v) + " 0 0 1 " + (cx + rx - 11 * u) + " " + cy, fill: "none", stroke: "#8B5CF6", "stroke-width": 1, opacity: .3 }, g);
+  mk("line", { x1: cx - rx - 20 * u, y1: cy, x2: cx + rx + 20 * u, y2: cy, stroke: "rgba(139,92,246,.32)", "stroke-width": 1 }, g);
+  const plab = tx(g, cx, 68 * v, T.diag.perim, "#A78BFA", 11);
+  const s = .72 * u;
+  drawServer(g, D, cx - 63 * s, cy - 159 * s, s, {});
+  const ly = cy - 29.6 * u;
+  drawLaptop(g, D, cx - 165 * u, ly, .8 * u);
+  drawLaptop(g, D, cx + 92 * u, ly, .8 * u);
+  const d1 = "M" + (cx - 115 * u) + " " + (ly - 8 * u) + " C" + (cx - 85 * u) + " " + (ly - 8 * u) + " " + (cx - 70 * u) + " " + (cy - 16 * u) + " " + (cx - 30 * u) + " " + (cy - 16 * u);
+  const d2 = "M" + (cx + 106 * u) + " " + (ly - 8 * u) + " C" + (cx + 85 * u) + " " + (ly - 8 * u) + " " + (cx + 70 * u) + " " + (cy - 16 * u) + " " + (cx + 30 * u) + " " + (cy - 16 * u);
+  [d1, d2].forEach(d => mk("path", { d, fill: "none", stroke: "#8B5CF6", "stroke-width": 1.6, opacity: .6 }, g));
+  const guides = [d1, d2].map(d => mk("path", { d, fill: "none", stroke: "none" }, g));
+  const pk = [{ gi: 0, t: 0 }, { gi: 0, t: .5 }, { gi: 1, t: .25 }, { gi: 1, t: .75 }].map(p => ({ ...p, c: mk("circle", { r: 2.6, fill: "#C4B5FD", opacity: reduce ? 0 : .9, filter: D.glow }, g) }));
+  const badge = mk("g", { transform: "translate(" + (cx + rx * .62) + "," + (cy - ry * .72) + ") scale(" + u + ")" }, g);
+  mk("circle", { cx: 0, cy: 0, r: 14, fill: "rgba(124,58,237,.28)", stroke: "#C4B5FD", "stroke-width": 1.4, filter: D.glow }, badge);
+  mk("path", { d: "M-6 0 L-2 5 L7 -6", fill: "none", stroke: "#C4B5FD", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" }, badge);
+  const dot = mk("circle", { cx: 16 * u, cy: 314 * v, r: 4, fill: "#C4B5FD", filter: D.glow }, g);
+  const st = tx(g, 26 * u, 318 * v, T.diag.stays, "#C4B5FD", 11, "start");
+  return { arc, fill, plab, st, dot, badge, guides, pk };
+}
 
-/* fiche débranchable */
-const plug = el("g", {});
-el("rect", { x: -20, y: -9, width: 20, height: 18, rx: 3, fill: "#12121C", stroke: "#C4B5FD", "stroke-width": 1.2 }, plug);
-el("line", { x1: -6, y1: -5, x2: -6, y2: 5, stroke: "#8B5CF6", "stroke-width": 1.2 }, plug);
-el("line", { x1: -11, y1: -5, x2: -11, y2: 5, stroke: "#8B5CF6", "stroke-width": 1.2 }, plug);
+function buildScene() {
+  svg.textContent = "";
+  const small = narrow.matches, D = svgDefs(svg, small ? "pm" : "pd");
+  const W = small ? 310 : 520, H = small ? 290 : 330;
+  const L = small ? { x: 30, y: 0 } : { x: 0, y: 20 }, R = small ? { x: 30, y: 380 } : { x: 640, y: 20 };
+  svg.setAttribute("viewBox", small ? "0 0 340 700" : "0 0 1160 470");
+  [L, R].forEach(p => mk("rect", { x: p.x, y: p.y, width: W, height: H, rx: 24, fill: "rgba(255,255,255,.022)", stroke: "rgba(255,255,255,.10)", "stroke-width": 1 }, svg));
+  const A = cloudPlate(mk("g", { transform: "translate(" + L.x + "," + L.y + ")" }, svg), W, H, D);
+  const B = sovPlate(mk("g", { transform: "translate(" + R.x + "," + R.y + ")" }, svg), W, H, D);
 
-/* la machine locale, toujours active */
-const mac = el("g", {});
-el("rect", { x: MX, y: MY, width: MW, height: MH, rx: 12, fill: "url(#bodyg)", stroke: "#C4B5FD", "stroke-width": 1.2, filter: "url(#glow)" }, mac);
-el("line", { x1: MX + 16, y1: MY + 1.5, x2: MX + MW - 16, y2: MY + 1.5, stroke: "rgba(196,181,253,.5)", "stroke-width": 1 }, mac);
-el("rect", { x: MX + 16, y: MY + 16, width: MW - 32, height: 34, rx: 6, fill: "#050507", stroke: "rgba(139,92,246,.35)", "stroke-width": 1 }, mac);
-const eqg = el("g", { class: "eq" }, mac);
-for (let i = 0; i < 9; i++) el("rect", { x: MX + 26 + i * 12, y: MY + 24, width: 5, height: 18, rx: 2, fill: "#A78BFA", opacity: .85, style: "animation-delay:" + (i * .11).toFixed(2) + "s" }, eqg);
-el("circle", { cx: MX + 22, cy: MY + 68, r: 3.4, fill: "#C4B5FD", class: "led", filter: "url(#glow)" }, mac);
-txt(MX + MW / 2 + 10, MY + 72, T.diag.analyse, "#9A9AA6", "middle", 10, mac).setAttribute("class", "tiny");
-el("rect", { x: MX - 5, y: PY - 7, width: 7, height: 14, rx: 2, fill: "#0B0B12", stroke: "#8B5CF6", "stroke-width": 1 }, mac);
-txt(GX, 234, T.diag.org, "#F4F4F6", "middle", 12);
-const t2 = txt(GX, GY + 30, T.diag.on, "#A78BFA", "middle", 12);
-const plab = txt(GX, 170, T.diag.perim, "#A78BFA", "middle", 12);
+  const vsx = small ? 185 : 580, vsy = small ? 335 : 185;
+  if (small) {
+    mk("line", { x1: 62, y1: vsy, x2: vsx - 30, y2: vsy, stroke: "rgba(255,255,255,.12)", "stroke-width": 1 }, svg);
+    mk("line", { x1: vsx + 30, y1: vsy, x2: 330, y2: vsy, stroke: "rgba(255,255,255,.12)", "stroke-width": 1 }, svg);
+  } else {
+    mk("line", { x1: vsx, y1: 30, x2: vsx, y2: vsy - 30, stroke: "rgba(255,255,255,.12)", "stroke-width": 1 }, svg);
+    mk("line", { x1: vsx, y1: vsy + 30, x2: vsx, y2: 340, stroke: "rgba(255,255,255,.12)", "stroke-width": 1 }, svg);
+  }
+  mk("circle", { cx: vsx, cy: vsy, r: 25, fill: "#0B0B12", stroke: "rgba(139,92,246,.45)", "stroke-width": 1.2 }, svg);
+  tx(svg, vsx, vsy + 4, T.diag.vs, "#C4B5FD", 13);
 
-/* étincelle à la déconnexion */
-const spark = el("g", { opacity: 0, filter: "url(#glow)" });
-for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; el("line", { x1: Math.cos(a) * 4, y1: Math.sin(a) * 4, x2: Math.cos(a) * 14, y2: Math.sin(a) * 14, stroke: "#C4B5FD", "stroke-width": 1.6 }, spark); }
+  const sx = small ? 14 : 580, sy = small ? 340 : 404, sw = small ? 24 : 34, sh = small ? 18 : 24;
+  const trunk = mk("path", { fill: "none", stroke: "#A78BFA", "stroke-width": 2.2, opacity: .8, "stroke-linecap": "round" }, svg);
+  const branchL = mk("path", { fill: "none", stroke: "#A78BFA", "stroke-width": 2.2, opacity: .75, "stroke-linecap": "round", filter: D.glow }, svg);
+  const branchR = mk("path", { fill: "none", stroke: "#8B5CF6", "stroke-width": 2, opacity: .5, "stroke-linecap": "round" }, svg);
+  let outd;
+  if (small) {
+    trunk.setAttribute("d", "M14 145 L14 " + (sy - sh / 2));
+    branchL.setAttribute("d", "M30 145 L14 145");
+    branchR.setAttribute("d", "M30 525 L14 525 L14 " + (sy + sh / 2));
+    outd = "M30 145 L14 145 L14 " + (sy - sh / 2);
+  } else {
+    trunk.setAttribute("d", "M580 " + (sy - sh / 2) + " L580 372");
+    branchL.setAttribute("d", "M580 372 C520 372 420 350 260 350");
+    branchR.setAttribute("d", "M580 372 C640 372 760 350 900 350");
+    outd = "M260 350 C420 350 520 372 580 372 L580 " + (sy - sh / 2);
+  }
+  const outguide = mk("path", { d: outd, fill: "none", stroke: "none" }, svg);
+  const outpk = [0, .33, .66].map(t => ({ c: mk("circle", { r: 3, fill: "#C4B5FD", opacity: reduce ? 0 : .95, filter: D.glow }, svg), t }));
+  const socket = mk("rect", { x: sx - sw / 2, y: sy - sh / 2, width: sw, height: sh, rx: 4, fill: "#12121C", stroke: "rgba(196,181,253,.55)", "stroke-width": 1.2 }, svg);
+  mk("line", { x1: sx - 5, y1: sy - 3, x2: sx - 5, y2: sy + 3, stroke: "#8B5CF6", "stroke-width": 1.4 }, svg);
+  mk("line", { x1: sx + 5, y1: sy - 3, x2: sx + 5, y2: sy + 3, stroke: "#8B5CF6", "stroke-width": 1.4 }, svg);
+  const p0 = [sx, sy - sh / 2 - 6];
+  const plug = mk("g", {}, svg);
+  mk("rect", { x: -11, y: -9, width: 22, height: 16, rx: 3, fill: "#12121C", stroke: "#C4B5FD", "stroke-width": 1.2 }, plug);
+  mk("line", { x1: -4, y1: 7, x2: -4, y2: 12, stroke: "#C4B5FD", "stroke-width": 1.4 }, plug);
+  mk("line", { x1: 4, y1: 7, x2: 4, y2: 12, stroke: "#C4B5FD", "stroke-width": 1.4 }, plug);
+  const spark = mk("g", { opacity: 0, filter: D.glow }, svg);
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; mk("line", { x1: Math.cos(a) * 5, y1: Math.sin(a) * 5, x2: Math.cos(a) * 16, y2: Math.sin(a) * 16, stroke: "#C4B5FD", "stroke-width": 1.6 }, spark); }
+  return { A, B, trunk, branchL, branchR, outguide, outpk, socket, plug, spark, p0 };
+}
 
-let cut = false, prog = { p: reduce ? .7 : 0 }, k = 0, target = 0, sparkT = 0;
-const C0 = [[JX, JY], [274, 262], [300, 300], [MX, PY]];
-const C1 = [[JX, JY], [268, 278], [272, 346], [300, 332]];
+function applyState() {
+  const A = S.A, B = S.B;
+  A.cloud.setAttribute("stroke", cut ? "#4A4A56" : "#A78BFA");
+  A.cloud.setAttribute("fill", cut ? "rgba(255,255,255,.03)" : "rgba(124,58,237,.14)");
+  A.cloudBack.setAttribute("stroke", cut ? "rgba(255,255,255,.08)" : "rgba(167,139,250,.28)");
+  A.streams.forEach(s => s.setAttribute("opacity", cut ? .12 : 1));
+  A.net.setAttribute("opacity", cut ? .2 : 1);
+  A.cross.setAttribute("opacity", cut ? 1 : 0);
+  A.doc.setAttribute("opacity", cut ? .45 : 1);
+  A.st.textContent = cut ? T.diag.dead : T.diag.leaks;
+  A.st.setAttribute("fill", cut ? "#6A6A78" : "#C4B5FD");
+  A.dot.setAttribute("fill", cut ? "#6A6A78" : "#C4B5FD");
+  A.pk.forEach(p => p.c.setAttribute("opacity", cut || reduce ? 0 : .95));
+  B.plab.textContent = cut ? T.diag.sealed : T.diag.perim;
+  B.st.textContent = cut ? T.diag.still : T.diag.stays;
+  B.arc.setAttribute("opacity", cut ? 1 : .8);
+  B.fill.setAttribute("opacity", cut ? .42 : .3);
+  S.branchL.setAttribute("stroke", cut ? "#4A4A56" : "#A78BFA");
+  S.branchL.setAttribute("opacity", cut ? .3 : .75);
+  S.branchR.setAttribute("stroke", cut ? "#4A4A56" : "#8B5CF6");
+  S.branchR.setAttribute("opacity", cut ? .3 : .5);
+  S.trunk.setAttribute("stroke", cut ? "#4A4A56" : "#A78BFA");
+  S.trunk.setAttribute("opacity", cut ? .35 : .8);
+  S.socket.setAttribute("stroke", cut ? "#4A4A56" : "rgba(196,181,253,.55)");
+  S.outpk.forEach(p => p.c.setAttribute("opacity", cut || reduce ? 0 : .95));
+}
+
 const cable = document.getElementById("cable"), cablelab = document.getElementById("cablelab");
 cable.addEventListener("click", () => {
   cut = !cut; target = cut ? 1 : 0;
@@ -1211,41 +1390,24 @@ cable.addEventListener("click", () => {
   cable.setAttribute("aria-pressed", String(cut));
   cable.innerHTML = (cut ? T.cable.on : T.cable.off) + ' <span class="ic">⏻</span>';
   cablelab.innerHTML = cut ? T.cable.read0 : T.cable.read26;
-  t2.textContent = cut ? T.diag.still : T.diag.on;
-  t2.setAttribute("fill", cut ? "#C4B5FD" : "#A78BFA");
-  plab.textContent = cut ? T.diag.sealed : T.diag.perim;
-  plab.setAttribute("fill", cut ? "#C4B5FD" : "#A78BFA");
-  trunk.setAttribute("opacity", cut ? .3 : .7);
-  trunk.setAttribute("stroke", cut ? "#6A6A78" : "#A78BFA");
-  links.forEach(L => {
-    L.node.setAttribute("stroke", cut ? "#4A4A56" : "#A78BFA");
-    L.lab.setAttribute("fill", cut ? "#4A4A56" : "#9A9AA6");
-    L.branch.setAttribute("opacity", cut ? .16 : .5);
-    L.pk.forEach(p => p.c.setAttribute("opacity", cut || reduce ? 0 : .95));
-  });
+  applyState();
 });
-function lerp(p, q, t) { return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; }
+S = buildScene(); applyState();
+narrow.addEventListener("change", () => { S = buildScene(); applyState(); });
 (function tick() {
   k = reduce ? target : k + (target - k) * .12;
-  const P = C0.map((p, i) => lerp(p, C1[i], k));
-  const px = P[3][0], py = P[3][1];
-  trunk.setAttribute("d", "M" + P[0][0] + " " + P[0][1] + "C" + P[1][0] + " " + P[1][1] + " " + P[2][0] + " " + P[2][1] + " " + px + " " + py);
-  plug.setAttribute("transform", "translate(" + px + "," + py + ") rotate(" + (k * 16).toFixed(2) + ")");
-  hole.setAttribute("r", (17 * (1 - k)).toFixed(2));
-  bring.setAttribute("opacity", (.8 * (1 - k)).toFixed(3));
-  arc.setAttribute("opacity", (.72 + .28 * k).toFixed(3));
-  dfill.setAttribute("opacity", (.42 + prog.p * .3 + k * .22).toFixed(3));
+  S.plug.setAttribute("transform", "translate(" + (S.p0[0] + 14 * k).toFixed(2) + "," + (S.p0[1] + 26 * k).toFixed(2) + ") rotate(" + (k * 20).toFixed(2) + ")");
+  S.B.fill.setAttribute("opacity", ((cut ? .40 : .28) + prog.p * .16).toFixed(3));
   if (!cut && !reduce) {
-    links.forEach(L => {
-      L.guide.setAttribute("d", "M" + px + " " + py + "C" + P[2][0] + " " + P[2][1] + " " + P[1][0] + " " + P[1][1] + " " + P[0][0] + " " + P[0][1] + "L" + L.o.x + " " + L.o.y);
-      const len = L.guide.getTotalLength();
-      L.pk.forEach(p => { p.t = (p.t + .0042) % 1; const q = L.guide.getPointAtLength(p.t * len); p.c.setAttribute("cx", q.x); p.c.setAttribute("cy", q.y); });
-    });
+    const len = S.outguide.getTotalLength();
+    S.outpk.forEach(p => { p.t = (p.t + .005) % 1; const q = S.outguide.getPointAtLength(p.t * len); p.c.setAttribute("cx", q.x); p.c.setAttribute("cy", q.y); });
+    S.A.pk.forEach(p => { p.t = (p.t + .009) % 1; const gd = S.A.guides[p.gi], q = gd.getPointAtLength(p.t * gd.getTotalLength()); p.c.setAttribute("cx", q.x); p.c.setAttribute("cy", q.y); });
   }
+  if (!reduce) S.B.pk.forEach(p => { p.t = (p.t + .007) % 1; const gd = S.B.guides[p.gi], q = gd.getPointAtLength(p.t * gd.getTotalLength()); p.c.setAttribute("cx", q.x); p.c.setAttribute("cy", q.y); });
   if (sparkT > 0) {
     sparkT = Math.max(0, sparkT - .04);
-    spark.setAttribute("opacity", sparkT.toFixed(3));
-    spark.setAttribute("transform", "translate(" + MX + "," + PY + ") scale(" + (1 + (1 - sparkT) * .8).toFixed(2) + ")");
+    S.spark.setAttribute("opacity", sparkT.toFixed(3));
+    S.spark.setAttribute("transform", "translate(" + S.p0[0] + "," + S.p0[1] + ") scale(" + (1 + (1 - sparkT) * .8).toFixed(2) + ")");
   }
   requestAnimationFrame(tick);
 })();
