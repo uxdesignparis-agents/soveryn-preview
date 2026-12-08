@@ -47,6 +47,7 @@ a{color:inherit}
 .gridlines span:last-child{border-right:1px solid var(--hair-v)}
 /* faisceau lumineux global, dérivé de la ref */
 /* le faisceau déborde volontairement : il est clipé par .bgfx, sinon il crée un scroll horizontal sur iOS */
+.svgdefs{position:absolute;width:0;height:0;overflow:hidden}
 .bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .beam{position:absolute;z-index:0;pointer-events:none;width:120vmax;height:120vmax;left:50%;top:-30vmax;transform:translateX(-30%) rotate(18deg);background:conic-gradient(from 200deg at 30% 40%, transparent 0deg, rgba(124,58,237,.16) 14deg, rgba(139,92,246,.30) 26deg, rgba(167,139,250,.16) 40deg, transparent 60deg);filter:blur(40px);opacity:.9;animation:beamdrift 26s var(--ease) infinite alternate}
 @keyframes beamdrift{from{transform:translateX(-34%) rotate(14deg)}to{transform:translateX(-22%) rotate(24deg)}}
@@ -107,6 +108,7 @@ section{padding:120px 0;position:relative;z-index:2}
 
 /* ===== hero : statement + faisceau émetteur ===== */
 .hero{padding:168px 0 0;position:relative;z-index:2}
+.hero .wrap{position:relative;z-index:2}
 .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-bottom:72px}
 .hero h1{margin:22px 0 24px}
 .hero h1 .line{display:block;overflow:hidden}
@@ -125,16 +127,20 @@ section{padding:120px 0;position:relative;z-index:2}
 /* visuel hero : node pill + cône lumineux + écu pixel */
 .emit{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:8px}
 .emithead{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
-.emit .cone{position:absolute;left:50%;top:64px;width:min(420px,92%);height:calc(100% - 96px);transform:translateX(-50%);background:conic-gradient(from 180deg at 50% 0%, transparent -30deg, rgba(124,58,237,.5) -8deg, rgba(167,139,250,.65) 0deg, rgba(124,58,237,.5) 8deg, transparent 30deg);filter:blur(26px);animation:conepulse 7s var(--ease) infinite alternate}
-@keyframes conepulse{from{opacity:.7;filter:blur(30px)}to{opacity:1;filter:blur(18px)}}
+/* l'onde vidéo remplace le serveur. Le GIF ne remplit que la bande y=128..392 de sa frame
+   658x494 : on recadre dessus (object-position 55.6%) pour supprimer ses bandes noires, et on
+   fond les quatre bords au masque linéaire croisé pour qu'aucun cadre ne soit visible. */
+.emit .srvwave{position:relative;z-index:2;width:calc(100% + 48px);max-width:none;aspect-ratio:658/264;object-fit:cover;object-position:50% 55.6%;margin:-10px auto 0;pointer-events:none;filter:url(#wavekey);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 13%,#000 87%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 13%,#000 87%,transparent 100%);
+  mask-composite:intersect}
 .emit .node{position:relative;z-index:2;display:inline-flex;align-items:center;gap:14px;border:1px solid var(--hair-v);border-radius:999px;padding:16px 26px;background:rgba(11,11,18,.7);backdrop-filter:blur(8px);font-size:18px;font-weight:600;letter-spacing:-.01em}
 .emit .node .plus{color:var(--vio2);font-size:22px}
 .emit .node .bar{width:1.5px;height:30px;background:linear-gradient(180deg,transparent,var(--vio1),transparent);box-shadow:0 0 14px var(--vio2)}
 .emit .word{position:relative;z-index:2;font-size:clamp(22px,2.6vw,34px);font-weight:600;letter-spacing:-.02em;background:linear-gradient(100deg,#fff,var(--vio2) 55%,var(--vio4));-webkit-background-clip:text;background-clip:text;color:transparent}
-.emit .srv{position:relative;width:340px;height:auto;margin:14px auto 0;z-index:2;overflow:visible;animation:srvfloat 7s var(--ease) infinite alternate}
 .srv .flow{stroke-dasharray:3 6;animation:dashmove 1.5s linear infinite}
 @keyframes dashmove{to{stroke-dashoffset:-18}}
-@keyframes srvfloat{from{transform:translateY(0)}to{transform:translateY(-9px)}}
 .srv text{font-family:var(--sans);font-weight:600;letter-spacing:.08em}
 .srv .think .star{transform-box:fill-box;transform-origin:center;animation:thinkstar 1.5s var(--ease) infinite}
 @keyframes thinkstar{0%,100%{opacity:.3;transform:scale(.62) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
@@ -196,8 +202,11 @@ section{padding:120px 0;position:relative;z-index:2}
 .stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(72% 62% at 68% 44%,rgba(124,58,237,.20),transparent 70%)}
 #perim{width:100%;height:auto;display:block;position:relative}
 #perim text{font-family:var(--sans);font-weight:600;letter-spacing:.08em}
-#perim .eq rect{transform-box:fill-box;transform-origin:center bottom;animation:eq 1.15s var(--ease) infinite alternate}
-@keyframes eq{from{transform:scaleY(.26)}to{transform:scaleY(1)}}
+#perim .think .star{transform-box:fill-box;transform-origin:center;animation:thinkstar 1.5s var(--ease) infinite}
+#perim .shimmer{animation:shimmersweep 2.6s linear infinite}
+#perim .llm{animation:llmpulse 2.4s var(--ease) infinite}
+#perim .slot_led{animation:slotblink 3.4s var(--ease) infinite}
+#perim .boxled{animation:slotblink 3.4s var(--ease) infinite}
 #perim .led{animation:corepulse 2.6s var(--ease) infinite}
 @keyframes corepulse{0%,100%{opacity:.4}50%{opacity:1}}
 .stagebar{position:relative;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 2px 18px;margin-top:4px;border-top:1px solid var(--hair)}
@@ -213,13 +222,15 @@ section{padding:120px 0;position:relative;z-index:2}
 /* marques de modèles */
 .heroright{position:relative}
 .brands{margin-top:26px;padding-top:20px;border-top:1px solid var(--hair)}
-.brandbox{position:relative;z-index:2;width:100%;margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.brandbox .cap{font-family:var(--micro);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris2);text-align:center}
-.brandbox .row{display:flex;flex-direction:row;justify-content:center;align-items:stretch;flex-wrap:wrap;gap:6px}
-.brandbox .brand{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:7px;row-gap:1px;align-items:center;padding:7px 10px;border-radius:14px}
-.brandbox .brand svg{grid-row:1/3;width:17px;height:17px}
-.brandbox .brand b{font-size:12.5px}
-.brandbox .brand i{font-size:9px}
+.brandbox{position:relative;z-index:2;width:calc(100% + 48px);max-width:none;margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.brandbox .cap{font-family:var(--micro);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris2);text-align:center}
+/* 5 modèles : en ligne horizontale ils ne tiennent pas dans la colonne, on passe en pastilles
+   verticales de largeur égale (marque au-dessus, nom, éditeur/pays). */
+.brandbox .row{display:grid;grid-template-columns:repeat(5,1fr);align-items:stretch;gap:8px;width:100%}
+.brandbox .brand{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;padding:11px 6px;border-radius:14px}
+.brandbox .brand svg{width:26px;height:26px}
+.brandbox .brand b{font-size:14px}
+.brandbox .brand i{font-size:9.5px;white-space:nowrap}
 .brand{display:inline-flex;align-items:center;gap:11px;line-height:1.2;padding:6px 14px 6px 11px;border:1px solid var(--hair);border-radius:999px;background:rgba(18,18,28,.6);transition:border-color .4s var(--ease),transform .4s var(--ease),background .4s var(--ease)}
 .brand:hover{border-color:var(--hair-v);transform:translateY(-3px);background:rgba(124,58,237,.10)}
 .brand svg{width:19px;height:19px;fill:var(--vio1);flex:0 0 auto}
@@ -505,7 +516,6 @@ footer p{font-size:12px}
 }
 /* le cône du hero déborde du viewport entre 961 et 1200 px */
 @media(min-width:961px) and (max-width:1200px){
-  .emit .cone{width:calc(100% - 120px)}
 }
 .couches>*{min-width:0}
 @media(max-width:960px){
@@ -537,10 +547,15 @@ footer p{font-size:12px}
   html{scroll-behavior:auto}
   .reveal{transform:none;transition:opacity .2s ease}
   .sheet a{transform:none;transition:opacity .2s ease}
-  .ticker .track,.beam,.emit .cone,.cols i,#perim .front,#perim .pulse,.emit .srv,.srv .think .star,.srv .shimmer,.srv .llm,.srv .led,.srv .slot_led,.srv .flow{animation:none}
+  .ticker .track,.beam,.cols i,#perim .front,#perim .pulse,.srv .think .star,.srv .shimmer,.srv .llm,.srv .led,.srv .slot_led,.srv .flow,#perim .think .star,#perim .shimmer,#perim .llm,#perim .slot_led,#perim .led,#perim .boxled{animation:none}
   .statement .big .w{color:var(--text)}
   .cursor{display:none}
   *{transition-duration:.01ms !important}
+}
+/* sous 1200 px la colonne de droite touche le bord du wrap : le débord de 48 px créerait
+   un scroll horizontal, on le supprime. */
+@media(max-width:1200px){
+  .emit .srvwave,.brandbox{width:100%}
 }
 @media(max-width:960px){
   .wrap{padding:0 22px}
@@ -558,8 +573,7 @@ footer p{font-size:12px}
   .hero{padding-top:128px}
   .hero .grid{grid-template-columns:1fr;gap:40px;padding-bottom:52px}
   .emit{padding-top:6px}
-  .emit .cone{top:56px;width:min(300px,92%);height:calc(100% - 84px)}
-  .emit .srv{width:240px;margin-top:10px}
+  .emit .srvwave{width:100%;margin-top:-6px}
   .stats{grid-template-columns:1fr 1fr}
   .stats div{padding:20px 18px 20px 0}
   .stats div+div{padding-left:18px}
@@ -584,8 +598,11 @@ footer p{font-size:12px}
   .stage{padding:10px 10px 0}
   #perim text{font-size:13px}
   #perim .tiny{font-size:10.5px}
-  .brandbox{margin-top:8px}
-  .brandbox .row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .brandbox{width:100%;margin-top:12px;gap:10px}
+  .brandbox .row{grid-template-columns:1fr 1fr;gap:8px}
+  .brandbox .brand{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:9px;row-gap:2px;align-items:center;justify-content:start;text-align:left;padding:9px 11px}
+  .brandbox .brand svg{grid-row:1/3;width:22px;height:22px}
+  .brandbox .brand:last-child{grid-column:1/-1;grid-template-columns:auto auto;justify-content:center}
   .brand{padding:8px 13px 8px 11px;gap:9px}
   .brand svg{width:17px;height:17px}
   .brand b{font-size:12.5px}
@@ -622,6 +639,7 @@ footer p{font-size:12px}
 </style>
 <link href="https://soveryn.com/" hreflang="fr" rel="alternate"/><link href="https://soveryn.com/en/" hreflang="en" rel="alternate"/><link href="https://soveryn.com/zh/" hreflang="zh-Hant-HK" rel="alternate"/><link href="https://soveryn.com/" hreflang="x-default" rel="alternate"/><style>:root{--sans:"Archivo","PingFang HK","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;--micro:"Syncopate","PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif}h1,h2,h3,.sheet a,.fact h3,.steps h3{letter-spacing:0}.micro,.cap,.phead,.lang a,.mtx .r.h>div{letter-spacing:.08em}h1{font-size:clamp(28px,3.4vw,46px);line-height:1.32}h2{line-height:1.32}.statement .big{line-height:1.5}@media(min-width:961px){.mtx .r{grid-template-columns:1.4fr 1.2fr .9fr .8fr .95fr 1.05fr}.mtx .r>div:nth-child(2){white-space:nowrap}}</style></head>
 <body>
+<svg aria-hidden="true" class="svgdefs" focusable="false" height="0" width="0"><filter color-interpolation-filters="sRGB" id="wavekey"><fecolormatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.8 1.8 1.8 0 0"></fecolormatrix></filter></svg>
 <div aria-hidden="true" class="bgfx"><div class="beam"></div></div>
 <div aria-hidden="true" class="gridlines"><span></span><span></span><span></span><span></span></div>
 <div aria-hidden="true" class="progress" id="progress"></div>
@@ -680,17 +698,19 @@ footer p{font-size:12px}
 </div>
 <div class="heroright">
 <div class="emit reveal">
-<div class="cone"></div>
 <div class="emithead">
 <div class="node"><span class="plus">✦</span> Soveryn <span class="bar"></span></div>
 <div class="word">主權 AI</div>
 </div>
-<svg aria-label="插圖：Soveryn 伺服器置於你的處所內，盾牌與掛鎖，由主權光束照亮。" class="srv" id="herosrv" role="img" viewbox="-38 -22 200 200"></svg>
+<video aria-hidden="true" class="srvwave" id="srvwave" loop="" muted="" playsinline="" poster="../assets/onde-poster.jpg" preload="auto" tabindex="-1">
+<source src="../assets/onde-soveryn.mp4" type="video/mp4"/>
+</video>
 <div class="brandbox reveal">
 <div class="cap">開放權重模型 · 本地部署</div>
 <div class="row">
 <span class="brand"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M17.143 3.429v3.428h-3.429v3.429h-3.428V6.857H6.857V3.43H3.43v13.714H0v3.428h10.286v-3.428H6.857v-3.429h3.429v3.429h3.429v-3.429h3.428v3.429h-3.428v3.428H24v-3.428h-3.43V3.429z"></path></svg><b>Mistral</b><i>Mistral AI · 法國</i></span>
 <span class="brand"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M23.919 14.545 20.817 9.17l1.47-2.544a.56.56 0 0 0 0-.566l-1.633-2.83a.57.57 0 0 0-.49-.283h-6.207L12.487.402a.57.57 0 0 0-.49-.284H8.732a.56.56 0 0 0-.49.284L5.139 5.775h-2.94a.56.56 0 0 0-.49.284L.077 8.887a.56.56 0 0 0 0 .567L3.18 14.83l-1.47 2.545a.56.56 0 0 0 0 .566l1.634 2.83a.57.57 0 0 0 .49.283h6.205l1.47 2.545a.57.57 0 0 0 .49.284h3.266a.57.57 0 0 0 .49-.284l3.104-5.375h2.94a.57.57 0 0 0 .49-.283l1.634-2.828a.55.55 0 0 0-.004-.568M8.733.686l1.634 2.828-1.634 2.828H21.8L20.164 9.17H7.425L5.63 6.06Zm1.306 19.801-6.205-.002 1.634-2.83h3.265L2.201 6.344h3.267q3.182 5.517 6.367 11.032zm10.124-5.66L18.53 12l-6.532 11.315-1.634-2.83c2.129-3.673 4.25-7.351 6.373-11.028h3.592l3.102 5.374z"></path></svg><b>Qwen</b><i>阿里巴巴 · 中國</i></span>
+<span class="brand"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M23.748 4.651c-.254-.124-.364.113-.512.233-.051.04-.094.09-.137.137-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.155-.708-.311-.955-.65-.172-.24-.219-.509-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.094.172.187.129.323-.082.28-.18.553-.266.833-.055.179-.137.218-.328.14a5.5 5.5 0 0 1-1.737-1.179c-.857-.828-1.631-1.743-2.597-2.46a12 12 0 0 0-.689-.47c-.985-.957.13-1.743.387-1.836.27-.098.094-.433-.778-.428-.872.003-1.67.295-2.687.685a3 3 0 0 1-.465.136 9.6 9.6 0 0 0-2.883-.101c-1.885.21-3.39 1.1-4.497 2.622C.082 8.776-.231 10.854.152 13.02c.403 2.284 1.568 4.175 3.36 5.653 1.857 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.132-.284 4.994-1.86.47.234.962.328 1.78.398.629.058 1.235-.031 1.705-.129.735-.155.684-.836.418-.961-2.155-1.004-1.682-.595-2.112-.926 1.095-1.295 2.768-3.598 3.284-6.733.05-.346.115-.834.108-1.114-.004-.171.035-.238.23-.257a4.2 4.2 0 0 0 1.545-.475c1.397-.763 1.96-2.016 2.093-3.517.02-.23-.004-.467-.247-.588M11.58 18.168c-2.088-1.642-3.101-2.183-3.52-2.16-.39.024-.32.472-.234.763.09.288.207.487.371.74.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.168-1.361-.801-2.5-1.86-3.301-3.306-.775-1.393-1.225-2.888-1.299-4.482-.02-.385.094-.522.477-.592a4.7 4.7 0 0 1 1.53-.038c2.131.311 3.946 1.264 5.467 2.774.868.86 1.525 1.887 2.202 2.89.72 1.066 1.494 2.082 2.48 2.915.348.291.626.513.892.677-.802.09-2.14.109-3.055-.615zm1.001-6.44a.306.306 0 0 1 .415-.287.3.3 0 0 1 .113.074.3.3 0 0 1 .086.214c0 .17-.136.307-.308.307a.303.303 0 0 1-.306-.307m3.11 1.596c-.2.081-.4.151-.591.16a1.25 1.25 0 0 1-.798-.254c-.274-.23-.47-.358-.551-.758a1.7 1.7 0 0 1 .015-.588c.07-.327-.007-.537-.238-.727-.188-.156-.426-.199-.689-.199a.6.6 0 0 1-.254-.078.253.253 0 0 1-.114-.358 1 1 0 0 1 .192-.21c.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.392.451.462.576.685.915.176.264.336.536.446.848.066.194-.02.353-.25.45"></path></svg><b>DeepSeek</b><i>DeepSeek · 中國</i></span>
 <span class="brand"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"></path></svg><b>Llama</b><i>Meta · 美國</i></span>
 <span class="brand"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"></path></svg><b>Gemma</b><i>Google · 美國</i></span>
 </div>
@@ -716,7 +736,7 @@ footer p{font-size:12px}
 <h2 class="reveal">敏感又機密的資料，本來就不應該<em>放在別人的伺服器。</em></h2>
 <p class="lede reveal" style="margin-top:18px">每一次丟上雲端的提問，都把合約、工業圖紙、財務資料或客戶檔案送到別人的基礎設施。而按人頭計的月費，年復一年把 IT 預算越推越高。</p>
 <div class="facts">
-<div class="fact reveal"><span class="n">01</span><div class="txt"><h3>主權，可以當場驗證</h3><p>所有東西都在你辦公室內運行。網線拔掉，機器照樣運作。這不是承諾，是我們在你面前做的一次測試。</p></div></div>
+<div class="fact reveal"><span class="n">01</span><div class="txt"><h3>主權，可以當場驗證</h3><p>所有東西都在你辦公室內運行。寬頻路由器拔除，機器照樣運作。這不是承諾，是我們在你面前做的一次測試。</p></div></div>
 <div class="fact reveal"><span class="n">02</span><div class="txt"><h3>不做人頭授權</h3><p>硬件一次買斷。沒有逐個員工的月費，沒有按人頭收一世的租。機器是你的。</p></div></div>
 <div class="fact reveal"><span class="n">03</span><div class="txt"><h3>開放權重模型，可審查</h3><p>Mistral、Qwen、Llama、Gemma：我們裝的是塞得進你記憶體、又講你語言的那一條血統。不是市場上最大的模型，而是在你辦公室跑得動的那個，開放權重，與外網隔絕。</p></div></div>
 </div>
@@ -727,14 +747,14 @@ footer p{font-size:12px}
 <div class="wrap">
 <div class="sec-head reveal"><span class="n">02</span><span class="micro">現場驗證</span></div>
 <h2 class="reveal">唯一可以拔掉網線，<em>當場驗證安全的 AI。</em></h2>
-<p class="lede reveal" style="margin-top:18px">上門評估時，我們當着你團隊的面，把主機的網線實體拔除，然後才開始分析你的文件。這是唯一能證明 AI 真正離網隔離、而不只是裝在你處所的方法。不是營銷說法，是即時的技術驗證。</p>
+<p class="lede reveal" style="margin-top:18px">上門評估時，我們當着你團隊的面，把辦公室的寬頻路由器實體拔除，然後才開始分析你的文件。這是唯一能證明 AI 真正離網隔離、而不只是裝在你處所的方法。不是營銷說法，是即時的技術驗證。</p>
 <div class="stagewrap" id="stagewrap">
 <div class="preuve">
 <div class="reveal">
 <div class="stage">
-<svg aria-label="動畫對比：左邊是雲端 AI，你的檔案送往海外伺服器；右邊是主權 AI，伺服器在你的範圍內運作。同一條網線供應兩者。拔掉後，雲端不再回應，主權伺服器繼續運作。" class="srv" id="perim" role="img" viewbox="0 0 1160 470"></svg>
+<svg aria-label="動畫對比：左邊是雲端 AI，你的檔案送往海外伺服器；右邊是主權 AI，伺服器在你的範圍內運作。同一部寬頻路由器供應兩者。拔除後，雲端不再回應，主權伺服器繼續運作。" class="srv" id="perim" role="img" viewbox="0 0 1160 470"></svg>
 <div class="stagebar">
-<button aria-pressed="false" class="pill" id="cable" type="button">拔掉網線 <span class="ic">⏻</span></button>
+<button aria-pressed="false" class="pill" id="cable" type="button">拔除寬頻路由器 <span class="ic">⏻</span></button>
 <span class="read" id="cablelab"><b>26 appels sortants</b> · données exposées</span>
 </div>
 </div>
@@ -745,7 +765,7 @@ footer p{font-size:12px}
 </div>
 </div>
 <div class="steps">
-<div class="reveal"><span class="n">01</span><div><h3>網線拔除</h3><p>當着你團隊的面，網絡已斷。任何對外連線都不可能發生。</p></div></div>
+<div class="reveal"><span class="n">01</span><div><h3>寬頻路由器已拔除</h3><p>當着你團隊的面，網絡已斷。任何對外連線都不可能發生。</p></div></div>
 <div class="reveal"><span class="n">02</span><div><h3>文件送入</h3><p>對方陳述書的掃描本、一套帳目、一份規格書。是你真實的檔案，不是玩具示範。</p></div></div>
 <div class="reveal"><span class="n">03</span><div><h3>成品交出</h3><p>一份 .docx 摘要報告，逐頁標明出處。是做完的工作，不是一段對話。</p></div></div>
 </div>
@@ -757,7 +777,7 @@ footer p{font-size:12px}
 <section class="statement" id="manifeste">
 <div class="wrap">
 <p class="big" id="manifeste-txt">每次回答都要<span class="hi">連上互聯網</span>的 AI，不算私有 AI，只是受合約保障。</p>
-<div class="sig micro">拔網線測試，當着你團隊面前做</div>
+<div class="sig micro">寬頻路由器拔除測試，當着你團隊面前進行</div>
 </div>
 </section>
 <section id="interface">
@@ -821,7 +841,7 @@ footer p{font-size:12px}
 </div>
 <div class="s-split">
 <div class="s-txt reveal">
-<h3>拔掉網線，答案照樣出來。</h3>
+<h3>寬頻路由器拔除，回應照樣送到。</h3>
 <p>審計期間，我們切斷網絡，再問同一個問題。模型、文件索引和介面都在這台電腦上：照常運作。</p>
 <ul>
 <li>不是影片，不是截圖：你的電腦，你的文件。</li>
@@ -1021,9 +1041,9 @@ footer p{font-size:12px}
 <p class="lede reveal" style="margin-top:18px">本地 AI、本地部署、離網隔離、開放權重：這些詞是甚麼意思，我們又承諾甚麼。</p>
 <div id="faqrows" style="margin-top:44px;max-width:880px">
 <div class="mrow reveal"><div class="top"><span class="n">01</span><h3>甚麼是本地主權 AI？</h3><span class="pm"></span></div><div class="body"><p>本地 AI 在你自己控制的主機上運行，不是在供應商的雲端。主權，就是它不靠任何外部服務都能運作：模型、你的資料、主機和維護，全部留在你的範圍內。Soveryn 把這台主機裝在你的辦公地方，法國或香港都可以。</p></div></div>
-<div class="mrow reveal"><div class="top"><span class="n">02</span><h3>本地部署與離網隔離，有甚麼分別？</h3><span class="pm"></span></div><div class="body"><p>本地部署，即是裝在你自己的處所。主機仍然可能連線到互聯網：更新、遙測、授權檢查。離網隔離，即是再沒有任何通往外部的路徑。後者才是我們當着你面前拔網線所證明的層次。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">02</span><h3>本地部署與離網隔離，有甚麼分別？</h3><span class="pm"></span></div><div class="body"><p>本地部署，即是裝在你自己的處所。主機仍然可能連線到互聯網：更新、遙測、授權檢查。離網隔離，即是再沒有任何通往外部的路徑。後者才是我們當着你面前拔除寬頻路由器所證明的層次。</p></div></div>
 <div class="mrow reveal"><div class="top"><span class="n">03</span><h3>ChatGPT 或 Claude 可以裝在本地嗎？</h3><span class="pm"></span></div><div class="body"><p>不可以。它們的模型無法下載：開發商沒有公開權重。我們裝的是開放權重模型，檔案是公開的：Mistral、Qwen、Llama、Gemma。這是 AI 能在你處所運行、又不對外連線的技術前提。</p></div></div>
-<div class="mrow reveal"><div class="top"><span class="n">04</span><h3>沒有互聯網，AI 還能運作嗎？</h3><span class="pm"></span></div><div class="body"><p>可以，這正是我們在評估時做的測試。拔掉網線之後，主機繼續分析你的文件，並產出摘要報告。模型、索引和介面都已預先裝好：使用時不需要任何連線。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">04</span><h3>沒有互聯網，AI 還能運作嗎？</h3><span class="pm"></span></div><div class="body"><p>可以，這正是我們在評估時做的測試。寬頻路由器拔除之後，主機繼續分析你的文件，並產出摘要報告。模型、索引和介面都已預先裝好：使用時不需要任何連線。</p></div></div>
 <div class="mrow reveal"><div class="top"><span class="n">05</span><h3>跑一個開放權重模型，需要甚麼硬件？</h3><span class="pm"></span></div><div class="body"><p>視乎模型和你文件的長度。Ministral 3 8B 用 16 GB 記憶體即可，Qwen3 32B 要 48 GB，Llama 4 Scout 要 128 GB。上面的對照表逐個模型列出最低記憶體。實際配置在評估時確定。</p></div></div>
 <div class="mrow reveal"><div class="top"><span class="n">06</span><h3>本地 AI 的成本，跟雲端授權怎樣比？</h3><span class="pm"></span></div><div class="body"><p>硬件一次買斷，屬於你：沒有按人頭計的授權，也沒有按用量計的訂閱。報價會把硬件，跟安裝、培訓及維護的服務分開列。20 分鐘評估先確定合適的規格，之後才談承諾。</p></div></div>
 <div class="mrow reveal"><div class="top"><span class="n">07</span><h3>使用時需要開發人員嗎？</h3><span class="pm"></span></div><div class="body"><p>不需要。安裝、設定你的文件範本、培訓，全部上門在半日內完成。你的團隊在介面上，用真實檔案工作。更新和跟進由我們負責。</p></div></div>
@@ -1040,7 +1060,7 @@ footer p{font-size:12px}
 <p class="lede reveal" style="margin-top:18px">你不用動手。我們上門裝機、設定你的文件範本、培訓團隊。之後的維護，由我們承擔。</p>
 <div class="steps2" style="margin-top:32px">
 <div class="reveal"><span class="n">01</span><div><h3>20 分鐘免費評估</h3><p>你的文件量、語言、法規限制。我們據此配置機型。</p></div></div>
-<div class="reveal"><span class="n">02</span><div><h3>上門安裝</h3><p>機器就位、模型裝好、檔案接上。當着團隊面前做拔網線測試。</p></div></div>
+<div class="reveal"><span class="n">02</span><div><h3>上門安裝</h3><p>機器就位、模型裝好、檔案接上。當着團隊面前做寬頻路由器拔除測試。</p></div></div>
 <div class="reveal"><span class="n">03</span><div><h3>培訓及維護</h3><p>團隊半日完成培訓。更新與跟進由 Soveryn 負責。</p></div></div>
 </div>
 </div>
@@ -1076,7 +1096,7 @@ footer p{font-size:12px}
 <script src="../assets/vendor/gsap.min.js"></script>
 <script src="../assets/vendor/ScrollTrigger.min.js"></script>
 <script id="i18n-data">
-window.T = {"ticker": ["敏感資料", "法律專業保密權", "專利及製造機密", "病人紀錄", "KYC/AML", "機密合約", "稅務資料及薪酬", "併購檔案"], "diag": {"cloud": "雲端 AI", "sov": "主權 AI", "foreign": "海外伺服器", "pieces": "你的檔案", "leaks": "資料正在外流", "dead": "沒有回應", "stays": "資料留在本地", "still": "仍然運行中", "perim": "主權範圍", "sealed": "範圍已封閉", "posts": "你的電腦", "vs": "VS", "think": "思考中"}, "cable": {"off": "拔掉網線", "on": "接回網線", "read0": "<b>0 次對外連線</b> · AI 繼續運作", "read26": "<b>26 次對外連線</b> · 資料外露"}, "menu": {"open": "開啟選單", "close": "關閉選單"}, "form": {"subject": "Soveryn 評估申請 · ", "body": "Soveryn 評估申請（20 分鐘）\n\n姓名：{nom}\n電郵：{email}\n專業領域：{prof}\n需要：{msg}", "doneMail": "請先過目，然後傳給我們。我們會在一個工作天內回覆，並安排評估時段。", "doneCopy": "請複製後傳給你的 Soveryn 聯絡人。直接電郵送出將於上線時啟用。", "copied": "已複製需求。", "copyFail": "複製失敗：請手動選取文字。"}};
+window.T = {"ticker": ["敏感資料", "法律專業保密權", "專利及製造機密", "病人紀錄", "KYC/AML", "機密合約", "稅務資料及薪酬", "併購檔案"], "diag": {"cloud": "雲端 AI", "sov": "主權 AI", "foreign": "海外伺服器", "pieces": "你的檔案", "leaks": "資料正在外流", "dead": "沒有回應", "stays": "資料留在本地", "still": "仍然運行中", "perim": "主權範圍", "sealed": "範圍已封閉", "posts": "你的電腦", "vs": "VS", "think": "思考中", "box": "寬頻路由器"}, "cable": {"off": "拔除寬頻路由器", "on": "接回寬頻路由器", "read0": "<b>0 次對外連線</b> · AI 繼續運作", "read26": "<b>26 次對外連線</b> · 資料外露"}, "menu": {"open": "開啟選單", "close": "關閉選單"}, "form": {"subject": "Soveryn 評估申請 · ", "body": "Soveryn 評估申請（20 分鐘）\n\n姓名：{nom}\n電郵：{email}\n專業領域：{prof}\n需要：{msg}", "doneMail": "請先過目，然後傳給我們。我們會在一個工作天內回覆，並安排評估時段。", "doneCopy": "請複製後傳給你的 Soveryn 聯絡人。直接電郵送出將於上線時啟用。", "copied": "已複製需求。", "copyFail": "複製失敗：請手動選取文字。"}};
 </script>
 <script>
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1157,17 +1177,31 @@ function drawServer(parent, D, x, y, s, opts) {
   mk("rect", { x: 10, y: 82, width: 76, height: 26, rx: 5, fill: "#04040A", stroke: "rgba(139,92,246,.4)", "stroke-width": .9 }, g);
   const scr = mk("g", { "clip-path": D.scr }, g);
   mk("rect", { x: 10, y: 82, width: 18, height: 26, fill: D.shim, class: "shimmer" }, scr);
-  tx(g, 48, 91, T.diag.think, "#A78BFA", 6.5, "middle");
   const th = mk("g", { class: "think" }, g);
-  [[38, .13], [48, .18], [58, .13]].forEach((c, i) => {
-    const sg = mk("g", { transform: "translate(" + c[0] + ",99) scale(" + c[1] + ")" }, th);
-    mk("path", { d: STAR_D, fill: "#C4B5FD", class: "star", style: "animation-delay:" + (i * .22).toFixed(2) + "s" }, sg);
-  });
-  for (let i = 0; i < LLM_PATHS.length; i++) {
-    const bx = 10 + i * 21;
-    mk("rect", { x: bx, y: 114, width: 18, height: 18, rx: 4, fill: "#04040A", stroke: "rgba(139,92,246,.38)", "stroke-width": .9 }, g);
-    const mg = mk("g", { transform: "translate(" + (bx + 3) + ",117) scale(.5)", class: "llm", style: "animation-delay:" + (i * .6).toFixed(2) + "s" }, g);
-    mk("path", { d: LLM_PATHS[i], fill: "#C4B5FD" }, mg);
+  /* mini = serveur de la scène preuve, ~65 px de large : un libellé y rend 4 px et un logo 8 px,
+     illisibles. On garde le pouls et 4 modules allumés, le détail ne vit que dans le hero. */
+  if (o.mini) {
+    [[34, .3], [48, .4], [62, .3]].forEach((c, i) => {
+      const sg = mk("g", { transform: "translate(" + c[0] + ",95) scale(" + c[1] + ")" }, th);
+      mk("path", { d: STAR_D, fill: "#C4B5FD", class: "star", style: "animation-delay:" + (i * .22).toFixed(2) + "s" }, sg);
+    });
+    for (let i = 0; i < 4; i++) {
+      const bx = 10 + i * 21;
+      mk("rect", { x: bx, y: 114, width: 18, height: 18, rx: 4, fill: "#04040A", stroke: "rgba(139,92,246,.38)", "stroke-width": .9 }, g);
+      mk("rect", { x: bx + 4, y: 121, width: 10, height: 4, rx: 2, fill: "#C4B5FD", class: "llm", style: "animation-delay:" + (i * .6).toFixed(2) + "s" }, g);
+    }
+  } else {
+    tx(g, 48, 91, T.diag.think, "#A78BFA", 7.5, "middle");
+    [[38, .13], [48, .18], [58, .13]].forEach((c, i) => {
+      const sg = mk("g", { transform: "translate(" + c[0] + ",99) scale(" + c[1] + ")" }, th);
+      mk("path", { d: STAR_D, fill: "#C4B5FD", class: "star", style: "animation-delay:" + (i * .22).toFixed(2) + "s" }, sg);
+    });
+    for (let i = 0; i < LLM_PATHS.length; i++) {
+      const bx = 10 + i * 21;
+      mk("rect", { x: bx, y: 114, width: 18, height: 18, rx: 4, fill: "#04040A", stroke: "rgba(139,92,246,.38)", "stroke-width": .9 }, g);
+      const mg = mk("g", { transform: "translate(" + (bx + 3) + ",117) scale(.5)", class: "llm", style: "animation-delay:" + (i * .6).toFixed(2) + "s" }, g);
+      mk("path", { d: LLM_PATHS[i], fill: "#C4B5FD" }, mg);
+    }
   }
   const sh = mk("g", { transform: "translate(99,42) skewY(-28) scale(.92)", filter: D.glow }, g);
   mk("path", { d: "M13 0 L26 5 L26 17 C26 27 20 33 13 36 C6 33 0 27 0 17 L0 5 Z", fill: "rgba(124,58,237,.34)", stroke: "#C4B5FD", "stroke-width": 1.6, "stroke-linejoin": "round" }, sh);
@@ -1193,8 +1227,22 @@ function drawLaptop(parent, D, x, y, s) {
   mk("circle", { cx: 5, cy: 24, r: 1.8, fill: "#C4B5FD", class: "led", filter: D.glow }, g);
   return g;
 }
-const heroSrv = document.getElementById("herosrv");
-if (heroSrv) { const D = svgDefs(heroSrv, "hs"); drawServer(heroSrv, D, 0, 0, 1, {}); }
+/* onde vidéo à la place du serveur : lecture seulement si le mouvement est accepté et la
+   vidéo visible ; sinon le poster fixe reste affiché (reduced-motion). */
+const srvwave = document.getElementById("srvwave");
+if (srvwave) {
+  const rmq = matchMedia("(prefers-reduced-motion: reduce)");
+  const sync = () => {
+    if (rmq.matches) { srvwave.pause(); return; }
+    const r = srvwave.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) srvwave.play().catch(() => {});
+    else srvwave.pause();
+  };
+  new IntersectionObserver(sync, { threshold: 0 }).observe(srvwave);
+  addEventListener("scroll", sync, { passive: true });
+  if (rmq.addEventListener) rmq.addEventListener("change", sync);
+  sync();
+}
 
 /* ticker */
 const items = T.ticker;
@@ -1215,7 +1263,7 @@ const cio = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .6 });
 document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
 
-/* scène preuve : deux plateaux, un même câble réseau. Débranché, le cloud ne répond plus, le serveur souverain continue */
+/* scène preuve : deux plateaux, une même box Internet en bas. Débranchée, le cloud ne répond plus, le serveur souverain continue */
 const svg = document.getElementById("perim");
 const narrow = matchMedia("(max-width:760px)");
 let cut = false, k = 0, target = 0, sparkT = 0, S = null;
@@ -1266,7 +1314,7 @@ function sovPlate(g, w, h, D) {
   mk("line", { x1: cx - rx - 20 * u, y1: cy, x2: cx + rx + 20 * u, y2: cy, stroke: "rgba(139,92,246,.32)", "stroke-width": 1 }, g);
   const plab = tx(g, cx, 68 * v, T.diag.perim, "#A78BFA", 11);
   const s = .72 * u;
-  drawServer(g, D, cx - 63 * s, cy - 159 * s, s, {});
+  drawServer(g, D, cx - 63 * s, cy - 159 * s, s, { mini: true });
   const ly = cy - 29.6 * u;
   drawLaptop(g, D, cx - 165 * u, ly, .8 * u);
   drawLaptop(g, D, cx + 92 * u, ly, .8 * u);
@@ -1304,35 +1352,53 @@ function buildScene() {
   mk("circle", { cx: vsx, cy: vsy, r: 25, fill: "#0B0B12", stroke: "rgba(139,92,246,.45)", "stroke-width": 1.2 }, svg);
   tx(svg, vsx, vsy + 4, T.diag.vs, "#C4B5FD", 13);
 
-  const sx = small ? 14 : 580, sy = small ? 340 : 404, sw = small ? 24 : 34, sh = small ? 18 : 24;
+  /* box Internet en bas : le réseau part d'elle et monte vers les deux plateaux.
+     Débrancher = retirer le connecteur du port de la box, donc vers le haut. */
+  const bx = small ? 20 : 580, by = small ? 344 : 428;
+  const bw = small ? 34 : 92, bh = small ? 18 : 34;
+  const pw = small ? 10 : 18, ph = small ? 6 : 8;
+  const ps = small ? .72 : 1, jy = small ? 145 : 360;
+  const btop = by - bh / 2;
+  const p0 = [bx, btop - ph - 9 * ps + 2];
+  const ctop = p0[1] - 9 * ps;
   const trunk = mk("path", { fill: "none", stroke: "#A78BFA", "stroke-width": 2.2, opacity: .8, "stroke-linecap": "round" }, svg);
   const branchL = mk("path", { fill: "none", stroke: "#A78BFA", "stroke-width": 2.2, opacity: .75, "stroke-linecap": "round", filter: D.glow }, svg);
   const branchR = mk("path", { fill: "none", stroke: "#8B5CF6", "stroke-width": 2, opacity: .5, "stroke-linecap": "round" }, svg);
   let outd;
   if (small) {
-    trunk.setAttribute("d", "M14 145 L14 " + (sy - sh / 2));
-    branchL.setAttribute("d", "M30 145 L14 145");
-    branchR.setAttribute("d", "M30 525 L14 525 L14 " + (sy + sh / 2));
-    outd = "M30 145 L14 145 L14 " + (sy - sh / 2);
+    trunk.setAttribute("d", "M" + bx + " " + ctop + " L" + bx + " " + jy);
+    branchL.setAttribute("d", "M30 " + jy + " L" + bx + " " + jy);
+    branchR.setAttribute("d", "M30 525 L" + bx + " 525 L" + bx + " " + (by + bh / 2));
+    outd = "M" + bx + " " + ctop + " L" + bx + " " + jy + " L30 " + jy;
   } else {
-    trunk.setAttribute("d", "M580 " + (sy - sh / 2) + " L580 372");
-    branchL.setAttribute("d", "M580 372 C520 372 420 350 260 350");
-    branchR.setAttribute("d", "M580 372 C640 372 760 350 900 350");
-    outd = "M260 350 C420 350 520 372 580 372 L580 " + (sy - sh / 2);
+    trunk.setAttribute("d", "M" + bx + " " + ctop + " L" + bx + " " + jy);
+    branchL.setAttribute("d", "M" + bx + " " + jy + " C520 " + jy + " 420 350 260 350");
+    branchR.setAttribute("d", "M" + bx + " " + jy + " C640 " + jy + " 760 350 900 350");
+    outd = "M" + bx + " " + ctop + " L" + bx + " " + jy + " C520 " + jy + " 420 350 260 350";
   }
   const outguide = mk("path", { d: outd, fill: "none", stroke: "none" }, svg);
   const outpk = [0, .33, .66].map(t => ({ c: mk("circle", { r: 3, fill: "#C4B5FD", opacity: reduce ? 0 : .95, filter: D.glow }, svg), t }));
-  const socket = mk("rect", { x: sx - sw / 2, y: sy - sh / 2, width: sw, height: sh, rx: 4, fill: "#12121C", stroke: "rgba(196,181,253,.55)", "stroke-width": 1.2 }, svg);
-  mk("line", { x1: sx - 5, y1: sy - 3, x2: sx - 5, y2: sy + 3, stroke: "#8B5CF6", "stroke-width": 1.4 }, svg);
-  mk("line", { x1: sx + 5, y1: sy - 3, x2: sx + 5, y2: sy + 3, stroke: "#8B5CF6", "stroke-width": 1.4 }, svg);
-  const p0 = [sx, sy - sh / 2 - 6];
+  /* boîtier : deux antennes, façade à voyants, port réseau sur le dessus */
+  const ant = small ? 9 : 18;
+  [[-1, bx - bw * .34], [1, bx + bw * .34]].forEach(a => {
+    mk("line", { x1: a[1], y1: btop, x2: a[1] + a[0] * ant * .5, y2: btop - ant, stroke: "rgba(196,181,253,.6)", "stroke-width": small ? 1.1 : 1.4, "stroke-linecap": "round" }, svg);
+    mk("circle", { cx: a[1] + a[0] * ant * .5, cy: btop - ant, r: small ? 1.3 : 1.8, fill: "#C4B5FD" }, svg);
+  });
+  const socket = mk("rect", { x: bx - bw / 2, y: btop, width: bw, height: bh, rx: small ? 4 : 6, fill: "#12121C", stroke: "rgba(196,181,253,.55)", "stroke-width": 1.2 }, svg);
+  mk("line", { x1: bx - bw / 2 + 3, y1: btop + 2.5, x2: bx + bw / 2 - 3, y2: btop + 2.5, stroke: "rgba(255,255,255,.07)", "stroke-width": 1 }, svg);
+  const leds = [];
+  const nl = small ? 3 : 5, lg = small ? 6 : 11, ly = by + (small ? 2 : 4);
+  for (let i = 0; i < nl; i++) leds.push(mk("circle", { cx: bx - (nl - 1) * lg / 2 + i * lg, cy: ly, r: small ? 1.5 : 2.2, fill: "#C4B5FD", class: "boxled", style: "animation-delay:" + (i * .4).toFixed(2) + "s" }, svg));
+  const port = mk("rect", { x: bx - pw / 2, y: btop - ph, width: pw, height: ph + 2, rx: 1.5, fill: "#0A0A15", stroke: "rgba(196,181,253,.55)", "stroke-width": 1 }, svg);
+  const boxlab = tx(svg, small ? 2 : bx, by + bh / 2 + (small ? 12 : 16), T.diag.box, "#6A6A78", small ? 7.5 : 10, small ? "start" : "middle", "tiny");
   const plug = mk("g", {}, svg);
-  mk("rect", { x: -11, y: -9, width: 22, height: 16, rx: 3, fill: "#12121C", stroke: "#C4B5FD", "stroke-width": 1.2 }, plug);
-  mk("line", { x1: -4, y1: 7, x2: -4, y2: 12, stroke: "#C4B5FD", "stroke-width": 1.4 }, plug);
-  mk("line", { x1: 4, y1: 7, x2: 4, y2: 12, stroke: "#C4B5FD", "stroke-width": 1.4 }, plug);
+  const plugIn = mk("g", { transform: "scale(" + ps + ")" }, plug);
+  mk("rect", { x: -11, y: -9, width: 22, height: 16, rx: 3, fill: "#12121C", stroke: "#C4B5FD", "stroke-width": 1.2 }, plugIn);
+  mk("line", { x1: -4, y1: 7, x2: -4, y2: 12, stroke: "#C4B5FD", "stroke-width": 1.4 }, plugIn);
+  mk("line", { x1: 4, y1: 7, x2: 4, y2: 12, stroke: "#C4B5FD", "stroke-width": 1.4 }, plugIn);
   const spark = mk("g", { opacity: 0, filter: D.glow }, svg);
   for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; mk("line", { x1: Math.cos(a) * 5, y1: Math.sin(a) * 5, x2: Math.cos(a) * 16, y2: Math.sin(a) * 16, stroke: "#C4B5FD", "stroke-width": 1.6 }, spark); }
-  return { A, B, trunk, branchL, branchR, outguide, outpk, socket, plug, spark, p0 };
+  return { A, B, trunk, branchL, branchR, outguide, outpk, socket, plug, spark, p0, leds, port, boxlab, sparkAt: [bx, btop - ph / 2] };
 }
 
 function applyState() {
@@ -1359,6 +1425,9 @@ function applyState() {
   S.trunk.setAttribute("stroke", cut ? "#4A4A56" : "#A78BFA");
   S.trunk.setAttribute("opacity", cut ? .35 : .8);
   S.socket.setAttribute("stroke", cut ? "#4A4A56" : "rgba(196,181,253,.55)");
+  S.port.setAttribute("stroke", cut ? "#4A4A56" : "rgba(196,181,253,.55)");
+  S.leds.forEach(l => l.setAttribute("fill", cut ? "#4A4A56" : "#C4B5FD"));
+  S.boxlab.setAttribute("fill", cut ? "#4A4A56" : "#6A6A78");
   S.outpk.forEach(p => p.c.setAttribute("opacity", cut || reduce ? 0 : .95));
 }
 
@@ -1375,7 +1444,7 @@ S = buildScene(); applyState();
 narrow.addEventListener("change", () => { S = buildScene(); applyState(); });
 (function tick() {
   k = reduce ? target : k + (target - k) * .12;
-  S.plug.setAttribute("transform", "translate(" + (S.p0[0] + 14 * k).toFixed(2) + "," + (S.p0[1] + 26 * k).toFixed(2) + ") rotate(" + (k * 20).toFixed(2) + ")");
+  S.plug.setAttribute("transform", "translate(" + (S.p0[0] + 13 * k).toFixed(2) + "," + (S.p0[1] - 32 * k).toFixed(2) + ") rotate(" + (-k * 18).toFixed(2) + ")");
   S.B.fill.setAttribute("opacity", ((cut ? .40 : .28) + prog.p * .16).toFixed(3));
   if (!cut && !reduce) {
     const len = S.outguide.getTotalLength();
@@ -1386,7 +1455,7 @@ narrow.addEventListener("change", () => { S = buildScene(); applyState(); });
   if (sparkT > 0) {
     sparkT = Math.max(0, sparkT - .04);
     S.spark.setAttribute("opacity", sparkT.toFixed(3));
-    S.spark.setAttribute("transform", "translate(" + S.p0[0] + "," + S.p0[1] + ") scale(" + (1 + (1 - sparkT) * .8).toFixed(2) + ")");
+    S.spark.setAttribute("transform", "translate(" + S.sparkAt[0] + "," + S.sparkAt[1] + ") scale(" + (1 + (1 - sparkT) * .8).toFixed(2) + ")");
   }
   requestAnimationFrame(tick);
 })();
