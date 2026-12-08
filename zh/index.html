@@ -196,7 +196,7 @@ section{padding:120px 0;position:relative;z-index:2}
 @keyframes colrise{from{opacity:.3;transform:scaleY(.7) skewX(-4deg)}to{opacity:.8;transform:scaleY(1) skewX(3deg)}}
 .stagewrap{margin-top:48px;position:relative;z-index:2}
 .preuve{display:block}
-.preuve .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:52px}
+.preuve .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:52px}
 .preuve .steps::before{left:26px;right:26px;top:26px;bottom:auto;width:auto;height:1px;background:linear-gradient(90deg,var(--hair-v),var(--hair))}
 .preuve .steps>div,.preuve .steps>div:last-child{grid-template-columns:1fr;gap:16px;padding:0;border:0}
 .preuve .steps>div>div{padding-top:0}
@@ -602,6 +602,10 @@ footer p{font-size:12px}
 .light .pipe{background:#FFFFFF}
 .light .pipe .row,.light .pipe .prog{background:rgba(21,21,36,.10)}
 .light .spot::before{background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(109,40,217,.10),transparent 64%)}
+.light .field input,.light .field select,.light .field textarea{background:#FFFFFF;border-color:var(--hair)}
+.light .field input:focus,.light .field select:focus,.light .field textarea:focus{border-color:var(--vio1);box-shadow:0 0 0 3px rgba(109,40,217,.12)}
+.light .field .err{color:#B91C1C}
+.light .done{background:#FFFFFF}
 /* les em sont en background-clip:text : avec vio1=vio3=vio4 le dégradé s'aplatit.
    Trois crans distincts, tous ≥ 5,5:1 sur crème (5,5 / 6,9 / 8,7). */
 .light h2 em{background:linear-gradient(100deg,#7C3AED,#6D28D9 60%,#5B21B6);-webkit-background-clip:text;background-clip:text}
@@ -757,6 +761,7 @@ footer.light img{filter:invert(1)}
 <a href="#constat">問題所在</a>
 <a href="#preuve">現場驗證</a>
 <a href="#interface">介面</a>
+<a href="#maitrise">風險控制</a>
 <a href="#comparatif">對比</a>
 <a href="#metiers">行業</a>
 <a href="#packs">方案</a>
@@ -775,11 +780,12 @@ footer.light img{filter:invert(1)}
 <a href="#constat"><i>01</i>問題所在</a>
 <a href="#preuve"><i>02</i>現場驗證</a>
 <a href="#interface"><i>03</i>介面</a>
-<a href="#comparatif"><i>03</i>對比</a>
-<a href="#metiers"><i>04</i>行業</a>
-<a href="#packs"><i>05</i>方案</a>
-<a href="#faq"><i>06</i>常見問題</a>
-<a href="#contact"><i>07</i>20 分鐘評估</a>
+<a href="#maitrise"><i>04</i>風險控制</a>
+<a href="#comparatif"><i>05</i>對比</a>
+<a href="#metiers"><i>06</i>行業</a>
+<a href="#packs"><i>07</i>方案</a>
+<a href="#faq"><i>08</i>常見問題</a>
+<a href="#contact"><i>09</i>20 分鐘評估</a>
 <div class="lang">
 <a class="" data-l="fr" href="../" hreflang="fr">FR</a>
 <a class="" data-l="en" href="../en/" hreflang="en">EN</a>
@@ -843,9 +849,9 @@ footer.light img{filter:invert(1)}
 <div class="wrap">
 <div class="sec-head reveal"><span class="n">01</span><span class="micro">問題所在</span></div>
 <h2 class="reveal">敏感又機密的資料，本來就不應該<em>放在別人的伺服器。</em></h2>
-<p class="lede reveal" style="margin-top:18px">每一次丟上雲端的提問，都把合約、工業圖紙、財務資料或客戶檔案送到別人的基礎設施。而按人頭計的月費，年復一年把 IT 預算越推越高。</p>
+<p class="lede reveal" style="margin-top:18px">你的團隊早已把合約與客戶檔案複製到公開 LLM。每個送往雲端工具的請求都暴露你的文件，而按使用者計費的月費令資訊預算逐年膨脹。</p>
 <div class="facts">
-<div class="fact reveal"><span class="n">01</span><div class="txt"><h3>主權，可以當場驗證</h3><p>所有東西都在你辦公室內運行。寬頻路由器拔除，機器照樣運作。這不是承諾，是我們在你面前做的一次測試。</p></div></div>
+<div class="fact reveal"><span class="n">01</span><div class="txt"><h3>未經管理的使用早已存在</h3><p>禁止無效：使用存在，只是看不見。我們提供同等生產力，在你端到端控制的範圍內，資料不流向第三方雲端。</p></div></div>
 <div class="fact reveal"><span class="n">02</span><div class="txt"><h3>不做人頭授權</h3><p>硬件一次買斷。沒有逐個員工的月費，沒有按人頭收一世的租。機器是你的。</p></div></div>
 <div class="fact reveal"><span class="n">03</span><div class="txt"><h3>開放權重模型，可審查</h3><p>Mistral、Qwen、Llama、Gemma：我們裝的是塞得進你記憶體、又講你語言的那一條血統。不是市場上最大的模型，而是在你辦公室跑得動的那個，開放權重，與外網隔絕。</p></div></div>
 </div>
@@ -855,7 +861,7 @@ footer.light img{filter:invert(1)}
 <div aria-hidden="true" class="cols"><i style="left:4%;animation-delay:0s"></i><i style="left:30%;animation-delay:2.4s"></i><i style="left:58%;animation-delay:1.1s"></i><i style="left:82%;animation-delay:3.3s"></i></div>
 <div class="wrap">
 <div class="sec-head reveal"><span class="n">02</span><span class="micro">現場驗證</span></div>
-<h2 class="reveal">唯一可以拔掉網線，<em>當場驗證安全的 AI。</em></h2>
+<h2 class="reveal">唯一可以讓你斷網、<em>驗證它不需雲端仍能運作的 AI。</em></h2>
 <p class="lede reveal" style="margin-top:18px">上門評估時，我們當着你團隊的面，把辦公室的寬頻路由器實體拔除，然後才開始分析你的文件。這是唯一能證明 AI 真正離網隔離、而不只是裝在你處所的方法。不是營銷說法，是即時的技術驗證。</p>
 <div class="stagewrap" id="stagewrap">
 <div class="preuve">
@@ -877,6 +883,7 @@ footer.light img{filter:invert(1)}
 <div class="reveal"><span class="n">01</span><div><h3>寬頻路由器已拔除</h3><p>當着你團隊的面，網絡已斷。任何對外連線都不可能發生。</p></div></div>
 <div class="reveal"><span class="n">02</span><div><h3>文件送入</h3><p>對方陳述書的掃描本、一套帳目、一份規格書。是你真實的檔案，不是玩具示範。</p></div></div>
 <div class="reveal"><span class="n">03</span><div><h3>成品交出</h3><p>一份 .docx 摘要報告，逐頁標明出處。是做完的工作，不是一段對話。</p></div></div>
+<div class="reveal"><span class="n">04</span><div><h3>預設封鎖</h3><p>不只示範當日：正常運作時沒有任何對外路徑。更新經與你驗證的通道進行，絕不經遙測。</p></div></div>
 </div>
 <div class="chips reveal"><span class="chip">Mistral · 法國</span><span class="chip">Qwen · 中國</span><span class="chip">Llama · Meta</span><span class="chip">Gemma · Google</span><span class="chip">0 次對外連線</span></div>
 </div>
@@ -1019,9 +1026,21 @@ footer.light img{filter:invert(1)}
 </div>
 </div>
 </section>
-<section class="light" id="comparatif">
+<section class="light" id="maitrise">
 <div class="wrap">
-<div class="sec-head reveal"><span class="n">04</span><span class="micro">財務總監對比表</span></div>
+<div class="sec-head reveal"><span class="n">04</span><span class="micro">風險控制</span></div>
+<h2 class="reveal">日常的效率增益，<em>給你的資訊總監的證明。</em></h2>
+<p class="lede reveal" style="margin-top:18px">拔除寬頻路由器證明的是不依賴雲端。其餘是你的日常：團隊保留同樣的操作與同樣省下的時間、檔案不外流，三條規則撐住整體——你的資安團隊可以驗證。</p>
+<div class="facts">
+<div class="fact reveal"><span class="n">01</span><div class="txt"><h3>正常運作時，什麼都不出去</h3><p>你的檔案日常留在你機構內，不只示範當日。對外流量預設封鎖、引擎隔離（容器或專屬 VLAN，視你的資訊架構而定）、零遙測：模型廠商收不到任何東西。</p></div></div>
+<div class="fact reveal"><span class="n">02</span><div class="txt"><h3>每個人只看到自己有權看的</h3><p>實習生不能透過聊天查詢人事資料庫：AI 尊重既有權限。連接器明確、唯讀，限於你核准的範圍；問答紀錄留在你機構內、按你的規則清除；現有帳號目錄的整合範圍，於評估階段界定。</p></div></div>
+<div class="fact reveal"><span class="n">03</span><div class="txt"><h3>沒有會老化的黑盒</h3><p>六個月後更換模型，不會弄壞你的檔案與習慣：引擎、介面、連接器分離。模型更新與安全修補，先與你驗證才上線。</p></div></div>
+</div>
+</div>
+</section>
+<section class="dark" id="comparatif">
+<div class="wrap">
+<div class="sec-head reveal"><span class="n">05</span><span class="micro">財務總監對比表</span></div>
 <h2 class="reveal">本地主權 AI <em>對決雲端月費。</em></h2>
 <p class="lede reveal" style="margin-top:18px">這是我們攤在財務總監、資訊科技總監和管理層面前的一張表。五個準則，不是一段說辭。</p>
 <div class="table reveal" id="table">
@@ -1036,9 +1055,9 @@ footer.light img{filter:invert(1)}
 <p class="tnote reveal">用 Copilot，你逐個員工交一世租，資料又經微軟雲端。用這台主機，AI 是你擁有的資產：之後怎樣用都不再收費，加多少人頭都一樣。</p>
 </div>
 </section>
-<section id="metiers">
+<section class="light" id="metiers">
 <div class="wrap">
-<div class="sec-head reveal"><span class="n">05</span><span class="micro">敏感行業</span></div>
+<div class="sec-head reveal"><span class="n">06</span><span class="micro">敏感行業</span></div>
 <h2 class="reveal">把執行工作交出去，<em>專業判斷留給自己。</em></h2>
 <div class="metiers">
 <div id="mrows">
@@ -1065,9 +1084,9 @@ footer.light img{filter:invert(1)}
 </div>
 </div>
 </section>
-<section class="light alt" id="souverainete">
+<section id="souverainete">
 <div class="wrap">
-<div class="sec-head reveal"><span class="n">06</span><span class="micro">四層控制</span></div>
+<div class="sec-head reveal"><span class="n">07</span><span class="micro">四層控制</span></div>
 <h2 class="reveal">四條模型血統，<em>不押注單一供應商。</em></h2>
 <p class="lede reveal" style="margin-top:18px">主權是一層一層守住的：模型、你的資料、機器、日常運作。四層都由你話事。</p>
 <div class="couches">
@@ -1142,9 +1161,9 @@ footer.light img{filter:invert(1)}
 </div>
 </div>
 </section>
-<section id="packs">
+<section class="light" id="packs">
 <div class="wrap">
-<div class="sec-head reveal"><span class="n">07</span><span class="micro">機型方案</span></div>
+<div class="sec-head reveal"><span class="n">08</span><span class="micro">機型方案</span></div>
 <h2 class="reveal">三款機型，<em>一次付清，沒有月費。</em></h2>
 <p class="lede reveal" style="margin-top:18px">配置在評估時決定：用戶人數、文件量、工作語言。硬件屬於你。</p>
 <div class="packs">
@@ -1172,9 +1191,9 @@ footer.light img{filter:invert(1)}
 </div>
 </div>
 </section>
-<section class="light" id="faq">
+<section class="dark" id="faq">
 <div class="wrap">
-<div class="sec-head reveal"><span class="n">08</span><span class="micro">常見問題</span></div>
+<div class="sec-head reveal"><span class="n">09</span><span class="micro">常見問題</span></div>
 <h2 class="reveal">簽約之前，客戶都會問<em>這些問題。</em></h2>
 <p class="lede reveal" style="margin-top:18px">本地 AI、本地部署、離網隔離、開放權重：這些詞是甚麼意思，我們又承諾甚麼。</p>
 <div id="faqrows" style="margin-top:44px;max-width:880px">
@@ -1183,23 +1202,25 @@ footer.light img{filter:invert(1)}
 <div class="mrow reveal"><div class="top"><span class="n">03</span><h3>ChatGPT 或 Claude 可以裝在本地嗎？</h3><span class="pm"></span></div><div class="body"><p>ChatGPT 與 Claude 這兩個產品不行：它們的模型無法下載，原廠不公開權重。我們安裝的是開放權重模型，檔案公開：Mistral、Qwen、DeepSeek、Llama、Gemma、Phi、gpt-oss 及 Granite。這裏有個分別要留意：<b>gpt-oss 是 OpenAI 以開放權重發佈的模型</b>，與 ChatGPT 不同。它在你的機器上執行，不需要 OpenAI 帳戶，也不會向 OpenAI 發出任何請求。原廠公開一個開放模型，並不會因此取得你資料的任何存取權。</p></div></div>
 <div class="mrow reveal"><div class="top"><span class="n">04</span><h3>沒有互聯網，AI 還能運作嗎？</h3><span class="pm"></span></div><div class="body"><p>可以，這正是我們在評估時做的測試。寬頻路由器拔除之後，主機繼續分析你的文件，並產出摘要報告。模型、索引和介面都已預先裝好：使用時不需要任何連線。</p></div></div>
 <div class="mrow reveal"><div class="top"><span class="n">05</span><h3>跑一個開放權重模型，需要甚麼硬件？</h3><span class="pm"></span></div><div class="body"><p>視模型與文件長度而定。Ministral 3 8B 可放進 16 GB 記憶體，Qwen3 32B 需要 48 GB，Llama 4 Scout 需要 128 GB。近期模型方面：OpenAI 公佈 gpt-oss-20b 可在 16 GB 內執行，gpt-oss-120b 可放進單張 80 GB GPU。上方矩陣列出每個模型的最低記憶體。實際配置在評估階段確定。</p></div></div>
-<div class="mrow reveal"><div class="top"><span class="n">06</span><h3>本地 AI 的成本，跟雲端授權怎樣比？</h3><span class="pm"></span></div><div class="body"><p>硬件一次買斷，屬於你：沒有按人頭計的授權，也沒有按用量計的訂閱。報價會把硬件，跟安裝、培訓及維護的服務分開列。20 分鐘評估先確定合適的規格，之後才談承諾。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">06</span><h3>本地 AI 的成本，跟雲端授權怎樣比？</h3><span class="pm"></span></div><div class="body"><p>硬體一次買斷、屬於你：沒有按使用者計費的授權、沒有按用量訂閱，成本固定、不隨請求量增加。報價將硬體與安裝、培訓、維護分開。20 分鐘評估先確定合適方案，再談任何承諾。</p></div></div>
 <div class="mrow reveal"><div class="top"><span class="n">07</span><h3>使用時需要開發人員嗎？</h3><span class="pm"></span></div><div class="body"><p>不需要。安裝、設定你的文件範本、培訓，全部上門在半日內完成。你的團隊在介面上，用真實檔案工作。更新和跟進由我們負責。</p></div></div>
 <div class="mrow reveal"><div class="top"><span class="n">08</span><h3>你的資料會用來訓練模型嗎？</h3><span class="pm"></span></div><div class="body"><p>不會。模型只是執行，不會再訓練，亦沒有任何東西離開主機。模型開發商收不到查詢、遙測或文件。你的檔案由輸入掃描到成品輸出，都留在你的範圍內。</p></div></div>
 <div class="mrow reveal"><div class="top"><span class="n">09</span><h3>這些模型全部支援法文嗎？</h3><span class="pm"></span></div><div class="body"><p>並非全部支援，而這是選型條件，不是細節。<b>微軟的 Phi 是為英文而設</b>：其模型說明書明確指出不支援多語言用途。我們只把它用於英文文件的推理工作。<b>IBM 的 Granite 列出十二種語言，包括法文</b>，上下文視窗達 128,000 tokens，適合長篇卷宗。<b>OpenAI 的 gpt-oss</b> 在 MMMLU 法文測驗中，120b 版本取得 84.6%，20b 版本取得 80.2%（高強度推理）。必須誠實說明：MMMLU 是翻譯而成的一般知識選擇題，並非法文法律文書撰寫測試。我們會在評估階段用你自身的文件驗證法文表現，任何無法應付你工作語言的模型都會被剔除。</p></div></div>
 <div class="mrow reveal"><div class="top"><span class="n">10</span><h3>你們如何為我的用途挑選模型？</h3><span class="pm"></span></div><div class="body"><p>按三個條件，依次為：文件的語言、文件的長度、機器的記憶體。用英文模型處理法文卷宗，會產出看似合理但錯誤的內容：這是我們首先要排除的風險。其次是上下文視窗，因為二百頁的卷宗一經切割就會有損失。最後是可用記憶體，它決定模型的大小。上方的用途表提供起點，評估階段會用你的文件確認。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">11</span><h3>開放權重模型比美國模型差嗎？</h3><span class="pm"></span></div><div class="body"><p>通用推理有時是。在你的任務上——綜合、萃取、文件檢索、結構化生成——選擇於評估階段用你的文件決定，而非排行榜。上方用法表給出有來源的數字（上下文、MMMLU 分數）及其限制：不能勝任你工作語言的模型會被排除。</p></div></div>
+<div class="mrow reveal"><div class="top"><span class="n">12</span><h3>如何稽核模型的行為？</h3><span class="pm"></span></div><div class="body"><p>三道防線：每個回答強制引用內部來源、輸入與輸出過濾、問答本地紀錄供你的內部稽核。幻覺與 prompt injection 視同一般資訊風險：範圍有限、權限最小、痕跡可用。</p></div></div>
 </div>
 </div>
 </section>
-<section id="contact">
+<section class="light" id="contact">
 <div class="wrap">
-<div class="sec-head reveal"><span class="n">09</span><span class="micro">安裝及評估</span></div>
+<div class="sec-head reveal"><span class="n">10</span><span class="micro">安裝及評估</span></div>
 <div class="install">
 <div>
 <h2 class="reveal">安裝、設定、培訓，<em>半日搞定。</em></h2>
-<p class="lede reveal" style="margin-top:18px">你不用動手。我們上門裝機、設定你的文件範本、培訓團隊。之後的維護，由我們承擔。</p>
+<p class="lede reveal" style="margin-top:18px">我們不會部署到整個資訊系統：先從隔離的試點範圍開始——一個部門、一類文件——你的資安團隊由第一天起參與。之後你無需經手：機器到府安裝、文件範本參數化、團隊培訓。維護由我們負責。</p>
 <div class="steps2" style="margin-top:32px">
-<div class="reveal"><span class="n">01</span><div><h3>20 分鐘免費評估</h3><p>你的文件量、語言、法規限制。我們據此配置機型。</p></div></div>
+<div class="reveal"><span class="n">01</span><div><h3>免費 20 分鐘評估，歡迎你的資安團隊參與</h3><p>你的數量、語言、法規約束、存取規則。我們據此決定方案規模。</p></div></div>
 <div class="reveal"><span class="n">02</span><div><h3>上門安裝</h3><p>機器就位、模型裝好、檔案接上。當着團隊面前做寬頻路由器拔除測試。</p></div></div>
 <div class="reveal"><span class="n">03</span><div><h3>培訓及維護</h3><p>團隊半日完成培訓。更新與跟進由 Soveryn 負責。</p></div></div>
 </div>
@@ -1225,7 +1246,7 @@ footer.light img{filter:invert(1)}
 </div>
 </div>
 </section>
-<footer class="light">
+<footer>
 <div class="wrap">
 <img alt="Soveryn" src="../assets/logo-horizontal-white.svg"/>
 <p>Soveryn · 本地主權 AI，裝在你自己的地方 · 法國及香港</p>
@@ -1655,7 +1676,7 @@ const sio = new IntersectionObserver(es => es.forEach(e => {
   linkEls.forEach(x => x.classList.toggle("on", x === a));
   moveInd(a);
 }), { rootMargin: "-45% 0px -50% 0px" });
-["constat", "preuve", "interface", "comparatif", "metiers", "packs", "faq"].forEach(id => { const n = document.getElementById(id); if (n) sio.observe(n); });
+["constat", "preuve", "interface", "maitrise", "comparatif", "metiers", "packs", "faq"].forEach(id => { const n = document.getElementById(id); if (n) sio.observe(n); });
 linkEls.forEach(a => a.addEventListener("mouseenter", () => moveInd(a)));
 document.getElementById("links").addEventListener("mouseleave", () => moveInd(linkEls.find(x => x.classList.contains("on"))));
 
