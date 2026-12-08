@@ -352,19 +352,30 @@ section{padding:120px 0;position:relative;z-index:2}
 .ops h3{font-size:19px;letter-spacing:-.02em}
 .ops p{font-size:13.5px;color:var(--gris);margin-top:4px}
 
-/* ===== structure : rail continu, chapitres, bandeau manifeste ===== */
-.rail{position:fixed;top:0;bottom:0;left:max(10px,calc(50% - 600px + 6px));width:1px;background:var(--hair);z-index:3;pointer-events:none}
-.rail i{position:absolute;top:0;left:0;width:100%;height:0;background:linear-gradient(180deg,var(--vio5),var(--vio3),var(--vio1));box-shadow:0 0 10px rgba(139,92,246,.6)}
-.rail b{position:absolute;left:-3.5px;width:8px;height:8px;border-radius:50%;background:var(--noir);border:1px solid var(--hair-v);transform:translateY(-50%);transition:background .5s var(--ease),border-color .5s var(--ease),box-shadow .5s var(--ease)}
-.rail b.on{background:var(--vio2);border-color:var(--vio1);box-shadow:0 0 12px rgba(167,139,250,.9)}
+/* ===== structure : bandeau manifeste ===== */
 .statement{padding:156px 0;position:relative;z-index:2;overflow:hidden;background:linear-gradient(180deg,var(--noir),#0A0714 46%,var(--noir))}
 .statement::before{content:"";position:absolute;left:50%;top:50%;width:130%;height:340px;transform:translate(-50%,-50%);background:radial-gradient(60% 50% at 50% 50%,rgba(91,33,182,.30),transparent 70%);filter:blur(30px);pointer-events:none}
-.statement .big{position:relative;font-size:clamp(27px,4.1vw,54px);font-weight:600;letter-spacing:-.03em;line-height:1.18;max-width:22ch}
+.statement .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center}
+.statement .big{position:relative;font-size:clamp(27px,3.5vw,46px);font-weight:600;letter-spacing:-.03em;line-height:1.18;max-width:22ch}
 .statement .big .w{color:#3A3A46;transition:color .45s var(--ease)}
 .statement .big .w.lit{color:var(--text)}
 .statement .big .w.hi.lit{color:var(--vio1)}
 .statement .sig{position:relative;margin-top:34px;display:flex;align-items:center;gap:14px;color:var(--gris2)}
 .statement .sig::before{content:"";width:44px;height:1px;background:var(--hair-v)}
+/* carte « clause barrée » : extrait type de CGU cloud, rayé puis remplacé au scrub */
+.cc{background:var(--noir2);border:1px solid var(--hair-v);border-radius:4px;padding:26px 26px 22px;box-shadow:0 24px 60px -40px rgba(21,21,36,.35)}
+.cc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--gris2);padding-bottom:14px;border-bottom:1px solid var(--hair)}
+.cc-tag{color:var(--vio1);border:1px solid var(--hair-v);border-radius:999px;padding:4px 10px;font-size:8px;letter-spacing:.16em;white-space:nowrap}
+.cc-skel{margin:16px 0 4px}
+.cc-skel i{display:block;height:8px;border-radius:4px;background:rgba(21,21,36,.10);margin:8px 0}
+.cc-cloud{font-size:15.5px;font-weight:500;line-height:1.5;margin-top:12px;color:var(--text)}
+.cc-cloud .strike{background:linear-gradient(var(--vio2),var(--vio2)) no-repeat 0 58%;background-size:0% 2.5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cc-sep{height:1px;background:var(--hair);margin:18px 0 16px;opacity:0}
+.cc-localrow{display:flex;align-items:center;justify-content:space-between;gap:18px;opacity:0;transform:translateY(10px)}
+.cc-local{font-size:15.5px;font-weight:600;line-height:1.5;color:var(--text);max-width:24ch}
+.cc-seal{flex:0 0 auto;width:46px;height:46px;opacity:0}
+.cc-foot{margin-top:14px;color:var(--vio1);font-size:8.5px;letter-spacing:.2em;opacity:0}
+.cc-cap{margin-top:12px;color:var(--gris2);font-size:8.5px;letter-spacing:.18em}
 
 /* cartes spotlight (packs, critère, pipeline) */
 .spot{position:relative;isolation:isolate}
@@ -571,8 +582,8 @@ footer p{font-size:12px}
    #FBFBF8 dominant, #F5F4EF alterné, #151524 pour le texte). Variantes tonales, pas une
    inversion : le violet descend de 1-2 crans pour tenir 4,5:1 sur crème (mesuré : texte
    17,4:1, secondaire 7,1:1, micro 5,1:1, violet 6,9:1, blanc sur bouton 7,1:1).
-   Le hero, la preuve, le manifeste, l'interface, la souveraineté et le contact restent
-   noirs : l'onde vidéo et les maquettes produit sont dessinées pour un fond noir. ---- */
+   Le hero, la preuve, l'interface et le contact restent noirs : l'onde vidéo et les
+   maquettes produit sont dessinées pour un fond noir. ---- */
 .light{
   --noir:#FBFBF8; --noir2:#FFFFFF; --noir3:#F5F4EF;
   --text:#151524; --gris:#55555F; --gris2:#6A6A78;
@@ -588,6 +599,8 @@ footer p{font-size:12px}
 .light .packs .card.feat{background:linear-gradient(180deg,#F3EEFF,#FFFFFF)}
 .light .trow{border-bottom-color:rgba(21,21,36,.10)}
 .light .table .panelbg{background:linear-gradient(180deg,rgba(109,40,217,.10),rgba(109,40,217,.03))}
+.light .pipe{background:#FFFFFF}
+.light .pipe .row,.light .pipe .prog{background:rgba(21,21,36,.10)}
 .light .spot::before{background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(109,40,217,.10),transparent 64%)}
 /* les em sont en background-clip:text : avec vio1=vio3=vio4 le dégradé s'aplatit.
    Trois crans distincts, tous ≥ 5,5:1 sur crème (5,5 / 6,9 / 8,7). */
@@ -666,12 +679,15 @@ footer.light img{filter:invert(1)}
   .stats div+div{padding-left:18px}
   .stats div:nth-child(3){border-left:0;padding-left:0}
   .stats div:nth-child(n+3){border-top:1px solid var(--hair)}
-  .rail{display:none}
   .fact{grid-template-columns:58px 1fr;gap:18px;padding:28px 0}
   .fact:nth-child(2),.fact:nth-child(3){margin-left:0}
   .fact .n{font-size:40px}
   .fact h3{font-size:21px}
   .statement{padding:96px 0}
+  .statement .wrap{grid-template-columns:1fr;gap:36px}
+  .cc{padding:20px 18px 18px}
+  .cc-cloud,.cc-local{font-size:13.5px}
+  .cc-seal{width:38px;height:38px}
   .packs{grid-template-columns:1fr;gap:16px}
   .table .panelbg{display:none}
   .steps::before,.ops::before,.install .steps2::before{left:21px}
@@ -734,7 +750,6 @@ footer.light img{filter:invert(1)}
 <div aria-hidden="true" class="bgfx"><div class="beam"></div></div>
 <div aria-hidden="true" class="gridlines"><span></span><span></span><span></span><span></span></div>
 <div aria-hidden="true" class="progress" id="progress"></div>
-<div aria-hidden="true" class="rail" id="rail"><i id="railfill"></i></div>
 <div aria-hidden="true" class="cursor" id="cursor"></div>
 <nav class="nav" id="nav">
 <a aria-label="Soveryn，主頁" href="#top"><img alt="Soveryn" src="../assets/logo-horizontal-white.svg"/></a>
@@ -870,8 +885,28 @@ footer.light img{filter:invert(1)}
 </section>
 <section class="statement light alt" id="manifeste">
 <div class="wrap">
+<div>
 <p class="big" id="manifeste-txt">每次回答都要<span class="hi">連上互聯網</span>的 AI，不算私有 AI，只是受合約保障。</p>
 <div class="sig micro">寬頻路由器拔除測試，當着你團隊面前進行</div>
+</div>
+<div>
+<div class="cc" id="cc-manifeste">
+<div class="cc-head"><span class="micro">摘錄 · 使用條款</span><span class="cc-tag micro">雲端服務</span></div>
+<div class="cc-skel"><i style="width:82%"></i><i style="width:64%"></i></div>
+<p class="cc-cloud"><span class="strike">每次回答都要經過我們的伺服器。</span></p>
+<div class="cc-sep"></div>
+<div class="cc-localrow">
+<p class="cc-local">每次回答都留在你的機構內。</p>
+<svg aria-hidden="true" class="cc-seal" viewbox="0 0 100 100">
+<path d="M15,6 H85 V44 C85,68 71,84 50,95 C29,84 15,68 15,44 Z" fill="none" stroke="#6D28D9" stroke-width="6"></path>
+<path d="M45,18 C47.9,33.6 53.4,39.1 69,42 C53.4,44.9 47.9,50.4 45,66 C42.1,50.4 36.6,44.9 21,42 C36.6,39.1 42.1,33.6 45,18 Z" fill="#6D28D9"></path>
+<path d="M64,54 C65.2,60.5 67.5,62.8 74,64 C67.5,65.2 65.2,67.5 64,74 C62.8,67.5 60.5,65.2 54,64 C60.5,62.8 62.8,60.5 64,54 Z" fill="#6D28D9"></path>
+</svg>
+</div>
+<p class="cc-foot micro">Soveryn · 完全離線</p>
+</div>
+<p class="cc-cap micro">雲端服務使用條款之典型摘錄。</p>
+</div>
 </div>
 </section>
 <section id="interface">
@@ -1642,6 +1677,31 @@ const mt = document.getElementById("manifeste-txt"), mwords = [];
   });
 })(mt, false);
 
+/* carte clause barrée : même scrub que les mots, un seul onUpdate */
+const cc = document.getElementById("cc-manifeste");
+const ccEls = cc && {
+  strike: cc.querySelector(".strike"), cloud: cc.querySelector(".cc-cloud"),
+  sep: cc.querySelector(".cc-sep"), row: cc.querySelector(".cc-localrow"),
+  seal: cc.querySelector(".cc-seal"), foot: cc.querySelector(".cc-foot")
+};
+const ccClamp = v => Math.max(0, Math.min(1, v));
+const ccEase = v => 1 - Math.pow(1 - v, 3);
+function ccApply(t) {
+  if (!ccEls) return;
+  const s = ccClamp((t - .45) / .25);
+  ccEls.strike.style.backgroundSize = (s * 100) + "% 2.5px";
+  const c = [21, 21, 36].map((v, i) => Math.round(v + ([106, 106, 120][i] - v) * s));
+  ccEls.cloud.style.color = "rgb(" + c.join(",") + ")";
+  const l = ccClamp((t - .7) / .3);
+  ccEls.sep.style.opacity = l;
+  ccEls.row.style.opacity = l;
+  ccEls.row.style.transform = "translateY(" + ((1 - ccEase(l)) * 10) + "px)";
+  const e = ccEase(ccClamp((t - .78) / .22));
+  ccEls.seal.style.opacity = e;
+  ccEls.seal.style.transform = "scale(" + (1.6 - .6 * e) + ") rotate(" + (-10 + 6 * e) + "deg)";
+  ccEls.foot.style.opacity = e;
+}
+
 /* GSAP : hero, titres en wipe, manifeste scrub, pin preuve, grisage cloud */
 if (window.gsap && window.ScrollTrigger && !reduce) {
   gsap.registerPlugin(ScrollTrigger);
@@ -1654,10 +1714,6 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
       scrollTrigger: { trigger: h, start: "top 88%" }
     });
   });
-  ScrollTrigger.create({
-    trigger: "#manifeste", start: "top 82%", end: "bottom 66%",
-    onUpdate: s => { const n = Math.ceil(s.progress * mwords.length); mwords.forEach((w, i) => w.classList.toggle("lit", i < n)); }
-  });
   if (matchMedia("(min-width: 961px)").matches) {
     gsap.to(prog, {
       p: 1, ease: "none",
@@ -1668,24 +1724,14 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
       scrollTrigger: { trigger: "#table", start: "top 75%", end: "bottom 55%", scrub: 1 }
     });
   } else { prog.p = .7; }
-} else { prog.p = .7; mwords.forEach(w => w.classList.add("lit")); }
-
-/* rail continu : progression + jalons de chapitre */
-const rail = document.getElementById("rail"), railfill = document.getElementById("railfill");
-const chapters = ["constat", "preuve", "manifeste", "interface", "comparatif", "metiers", "souverainete", "packs", "faq", "contact"]
-  .map(id => document.getElementById(id)).filter(Boolean);
-chapters.forEach(s => { const b = document.createElement("b"); rail.appendChild(b); s._dot = b; });
-function placeDots() {
-  const h = document.documentElement.scrollHeight;
-  chapters.forEach(s => { s._dot.style.top = (s.offsetTop / h * 100) + "%"; });
-}
-placeDots(); addEventListener("resize", placeDots);
-function railScroll() {
-  const h = document.documentElement.scrollHeight - innerHeight;
-  railfill.style.height = ((h > 0 ? scrollY / h : 0) * 100) + "%";
-  chapters.forEach(s => s._dot.classList.toggle("on", scrollY + innerHeight * .42 >= s.offsetTop));
-}
-addEventListener("scroll", railScroll, { passive: true }); railScroll();
+  // après le pin : créé avant, ses start/end ignorent le spacer de #preuve
+  // et le scrub s'achève avant que la section entre à l'écran
+  ScrollTrigger.create({
+    trigger: "#manifeste", start: "top 82%", end: "bottom 66%",
+    onUpdate: s => { const n = Math.ceil(s.progress * mwords.length); mwords.forEach((w, i) => w.classList.toggle("lit", i < n)); ccApply(s.progress); }
+  });
+  ScrollTrigger.refresh();
+} else { prog.p = .7; mwords.forEach(w => w.classList.add("lit")); ccApply(1); }
 
 /* spotlight au pointeur sur les cartes */
 document.querySelectorAll(".spot").forEach(c => {
