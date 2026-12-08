@@ -106,9 +106,12 @@ section{padding:120px 0;position:relative;z-index:2}
 .sheet.on a:nth-child(8){transition-delay:.42s}
 
 /* ===== hero : statement + faisceau émetteur ===== */
-/* pas de z-index ici : le hero ne doit pas créer de contexte d'empilement, sinon l'onde en
-   mix-blend-mode:screen ne voit pas le halo .beam derrière elle et son noir redevient un cadre. */
-.hero{padding:168px 0 0;position:relative}
+/* Fond noir uni : le hero est opaque, il masque le faisceau .beam et les gridlines fixes.
+   L'onde est la seule source de lumière de l'écran, et son noir n'a plus de fond plus clair
+   derrière lui : plus aucun cadre possible, quel que soit le moteur.
+   Pas de z-index : le hero ne doit pas créer de contexte d'empilement, sinon l'onde en
+   mix-blend-mode:screen ne voit pas ce fond noir et son noir redevient un cadre. */
+.hero{padding:168px 0 0;position:relative;background:var(--noir)}
 .hero .wrap{position:relative}
 .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-bottom:72px}
 .hero h1{margin:22px 0 24px}
