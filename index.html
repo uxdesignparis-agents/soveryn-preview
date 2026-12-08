@@ -111,7 +111,9 @@ section{padding:120px 0;position:relative;z-index:2}
    Pas de z-index : le hero ne doit pas créer de contexte d'empilement, sinon l'onde en
    mix-blend-mode:screen ne voit pas ce fond noir et son noir redevient un cadre. */
 .hero{padding:168px 0 0;position:relative;background:var(--noir)}
-.hero .wrap{position:relative}
+/* z-index:auto explicite : la règle globale .wrap porte z-index:2, et ne pas la déclarer ici
+   la laisserait s'appliquer. Ce z-index isolerait le backdrop et annulerait le screen. */
+.hero .wrap{position:relative;z-index:auto}
 .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-bottom:72px}
 .hero h1{margin:22px 0 24px}
 .hero h1 .line{display:block;overflow:hidden}
